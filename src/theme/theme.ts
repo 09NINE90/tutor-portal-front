@@ -26,37 +26,37 @@ declare module '@mui/material/Button' {
 export const theme = createTheme({
     palette: {
         primary: {
-            main: '#7986cb', // Мягкий лавандовый
-            light: '#aab6fe',
-            dark: '#49599a',
+            main: '#2e7d32', // Глубокий зеленый (цвет листвы)
+            light: '#60ad5e',
+            dark: '#005005',
         },
         secondary: {
-            main: '#4db6ac', // Мягкий бирюзовый
-            light: '#82e9de',
-            dark: '#00867d',
+            main: '#ff8a65', // Теплый коралловый/персиковый
+            light: '#ffbb93',
+            dark: '#c75b39',
         },
         error: {
-            main: '#e57373', // Приглушенный красный
-            light: '#ffa4a2',
-            dark: '#af4448',
+            main: '#d84315', // Терракотовый
+            light: '#ff784e',
+            dark: '#9f0000',
         },
         warning: {
-            main: '#ffd54f', // Светлый янтарь
-            light: '#ffff81',
-            dark: '#c8a415',
+            main: '#ff8f00', // Темный янтарь
+            light: '#ffc046',
+            dark: '#c56000',
         },
         info: {
-            main: '#64b5f6', // Небесно-голубой
-            light: '#9be7ff',
-            dark: '#2286c3',
+            main: '#00897b', // Цвет морской волны
+            light: '#4ebaaa',
+            dark: '#005b4f',
         },
         success: {
-            main: '#81c784', // Мятный зеленый
-            light: '#b2fab4',
-            dark: '#519657',
+            main: '#689f38', // Оливково-зеленый
+            light: '#99d066',
+            dark: '#387002',
         },
         background: {
-            default: '#fce4ec', // Очень светлый розовый (теплый и нежный)
+            default: '#f1f8e9', // Очень светлый салатовый (свежий)
             paper: '#ffffff',
         },
         // Кастомный цвет
