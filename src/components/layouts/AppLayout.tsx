@@ -9,8 +9,10 @@ import {
     useScrollTrigger,
     Slide,
     useTheme,
-    useMediaQuery
+    useMediaQuery, Badge
 } from '@mui/material';
+import {MobileNavBar} from "@/components/layouts/MobileNavBar";
+import Image from 'next/image'
 
 interface Props {
     children: React.ReactNode;
@@ -43,6 +45,12 @@ export function AppLayout({children}: Props) {
                     }}
                 >
                     <Toolbar>
+                        <Image
+                            src="/web-app-manifest-192x192.png"
+                            width={50}
+                            height={50}
+                            alt="Logo"
+                        />
                         <Typography variant="h6" component="div" sx={{flexGrow: 1}}>
                             Teacher Portal
                         </Typography>
@@ -69,8 +77,7 @@ export function AppLayout({children}: Props) {
                 {children}
             </Box>
 
-            {/* Mobile Bottom Navigation */}
-            {/*{isMobile && <MobileNavBar />}*/}
+            {isMobile && <MobileNavBar/>}
         </Box>
     );
 }

@@ -8,12 +8,12 @@ interface Props {
 
 export default function Post({post}: Props) {
     return (
-        <Card variant="outlined" sx={{mt: 2}}>
+        <Card variant="outlined">
             <CardContent>
                 <Typography variant="h3">Post {post.title}</Typography>
                 <Typography variant="body1">{post.content}</Typography>
                 <Typography variant="subtitle2">{post.author}</Typography>
-                <Link href={`/blog/${post.id}`}>{post.title}</Link>
+                <Link target="_blank" href={`/blog/${post.id}`}>{post.title}</Link>
             </CardContent>
         </Card>
     )

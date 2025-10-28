@@ -7,7 +7,7 @@ export default async function Page() {
     const posts = await getPosts();
 
     return (
-        <Box sx={{px: {xs: 2, md: 15}}}>
+        <Box sx={{display: 'flex', flexDirection: 'column', gap: 3, px: {xs: 2, md: 15}}}>
             {posts.map((post) => (
                 <div key={post.id}>
                     <Post post={post}/>
