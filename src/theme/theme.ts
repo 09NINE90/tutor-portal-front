@@ -25,39 +25,44 @@ declare module '@mui/material/Button' {
 
 export const theme = createTheme({
     palette: {
+        mode: 'light',
         primary: {
-            main: '#2e7d32', // Глубокий зеленый (цвет листвы)
+            main: '#2e7d32',
             light: '#60ad5e',
             dark: '#005005',
         },
         secondary: {
-            main: '#ff8a65', // Теплый коралловый/персиковый
+            main: '#ff8a65',
             light: '#ffbb93',
             dark: '#c75b39',
         },
         error: {
-            main: '#d84315', // Терракотовый
+            main: '#d84315',
             light: '#ff784e',
             dark: '#9f0000',
         },
         warning: {
-            main: '#ff8f00', // Темный янтарь
+            main: '#ff8f00',
             light: '#ffc046',
             dark: '#c56000',
         },
         info: {
-            main: '#00897b', // Цвет морской волны
+            main: '#00897b',
             light: '#4ebaaa',
             dark: '#005b4f',
         },
         success: {
-            main: '#689f38', // Оливково-зеленый
+            main: '#689f38',
             light: '#99d066',
             dark: '#387002',
         },
         background: {
-            default: '#f1f8e9', // Очень светлый салатовый (свежий)
+            default: '#f1f8e9',
             paper: '#ffffff',
+        },
+        text: {
+            primary: '#121212',
+            secondary: '#1e1e1e',
         },
         // Кастомный цвет
         example: {

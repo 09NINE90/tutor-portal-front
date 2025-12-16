@@ -1,0 +1,146 @@
+'use client';
+
+import {
+    Box,
+    Paper,
+    Typography,
+    TextField,
+    Button,
+    Stack,
+    Alert,
+} from '@mui/material';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import axios from 'axios';
+import { AUTH_API_BASE } from '@/app/config';
+import { setAccessToken } from '@/app/lib/apiClient';
+
+type FieldErrors = {
+    email?: string[];
+    password?: string[];
+};
+
+export default function RegisterPage() {
+    const router = useRouter();
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setError(null);
+        setLoading(true);
+        try {
+            const res = await axios.post(
+                `${AUTH_API_BASE}/register`,
+                { email, password },
+                { withCredentials: true }
+            );
+            setAccessToken(res.data.accessToken ?? null);
+            router.push('/profile');
+        } catch (err) {
+            // @ts-ignore
+            const data = err.response?.data;
+            if (data?.error === 'VALIDATION_ERROR' && data.fieldErrors) {
+                setFieldErrors(data.fieldErrors as FieldErrors);
+                setError('Исправьте ошибки в форме.');
+            } else {
+                setError('Не удалось зарегистрироваться. Возможно, email уже используется.');
+            }
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <Box
+            sx={{
+                minHeight: '100vh',
+                bgcolor: 'background.default',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                p: 2,
+            }}
+        >
+            <Paper
+                elevation={6}
+                sx={{
+                    width: '100%',
+                    maxWidth: 420,
+                    p: 4,
+                    borderRadius: 3,
+                }}
+            >
+                <Typography variant="h4" component="h1" gutterBottom>
+                    Регистрация
+                </Typography>
+                {/*<Typography variant="body2" color="text.secondary" mb={3}>*/}
+                {/*    Создайте аккаунт, чтобы пользоваться Teacher Portal.*/}
+                {/*</Typography>*/}
+
+                <Box component="form" onSubmit={handleSubmit} noValidate>
+                    <Stack spacing={2.5}>
+
+                        {error && (
+                            <Alert severity="error" variant="outlined">
+                                {error}
+                            </Alert>
+                        )}
+
+                        <TextField
+                            label="Email"
+                            type="email"
+                            fullWidth
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            autoComplete="email"
+                            error={!!fieldErrors.email}
+                            helperText={fieldErrors.email?.[0] ?? ''}
+                        />
+
+                        <TextField
+                            label="Пароль"
+                            type="password"
+                            fullWidth
+                            required
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            autoComplete="new-password"
+                            error={!!fieldErrors.password}
+                            helperText={fieldErrors.password?.[0] ?? ''}
+                        />
+
+                        <Button
+                            type="submit"
+                            variant="contained"
+                            color="primary"
+                            fullWidth
+                            disabled={loading}
+                        >
+                            {loading ? 'Регистрируем...' : 'Зарегистрироваться'}
+                        </Button>
+
+                        <Button
+                            variant="text"
+                            fullWidth
+                            onClick={() => router.push('/auth/login')}
+                            sx={{
+                                color: 'primary.light',
+                                '&:hover': {
+                                    color: 'primary.dark',
+                                    backgroundColor: 'transparent',
+                                },
+                            }}
+                        >
+                            Уже есть аккаунт? Войти
+                        </Button>
+                    </Stack>
+                </Box>
+            </Paper>
+        </Box>
+    );
+}
