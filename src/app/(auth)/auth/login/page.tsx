@@ -39,7 +39,7 @@ export default function LoginPage() {
                 { withCredentials: true }
             );
             setAccessToken(res.data.accessToken ?? null);
-            router.push('/profile');
+            router.push('/courses');
         } catch (err) {
             // @ts-ignore
             const data = err.response?.data;

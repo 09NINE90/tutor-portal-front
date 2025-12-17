@@ -18,6 +18,7 @@ export default function ProfilePage() {
             }
         })();
     }, []);
+
     if (error) {
         throw error;
     }

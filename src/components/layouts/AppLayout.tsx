@@ -15,9 +15,12 @@ import {
 } from '@mui/material';
 import {MobileNavBar} from "@/components/layouts/MobileNavBar";
 import Image from 'next/image'
-import {useRouter} from "next/navigation";
+import {usePathname, useRouter} from "next/navigation";
 import {useThemeCustom} from "@/components/ThemeRegistry/EmotionCache";
 import {Brightness4, Brightness7} from "@mui/icons-material";
+import Link from 'next/link';
+import { Link as MuiLink } from '@mui/material';
+import { navItems } from "../routes/navItems";
 
 interface Props {
     children: React.ReactNode;
@@ -38,10 +41,16 @@ export function AppLayout({children}: Props) {
     const {mode, toggleTheme} = useThemeCustom();
     const isMobile = useMediaQuery(theme.breakpoints.down('md'));
     const router = useRouter();
+    const pathname = usePathname();
 
     const handleLogoClick = () => {
-        router.push('/');
+        router.push('/courses');
     };
+
+    const isActive = (href: string) =>
+        href === '/'
+            ? pathname === '/'
+            : pathname.startsWith(href);
 
     return (
         <Box sx={{display: 'flex', flexDirection: 'column', minHeight: '100vh'}}>
@@ -52,7 +61,8 @@ export function AppLayout({children}: Props) {
                         zIndex: (theme) => theme.zIndex.drawer + 1,
                         backgroundColor: 'background.paper',
                         color: 'text.primary',
-                        boxShadow: 3
+                        boxShadow: 3,
+                        maxHeight: '100vh'
                     }}
                 >
                     <Toolbar>
@@ -75,10 +85,31 @@ export function AppLayout({children}: Props) {
                             </Typography>
                         </Box>
                         {!isMobile && (
-                            <Box sx={{display: 'flex', gap: 2}}>
-                                <Typography variant="body1">Dashboard</Typography>
-                                <Typography variant="body1">Lessons</Typography>
-                                <Typography variant="body1">Students</Typography>
+                            <Box sx={{ display: 'flex', gap: 2 }}>
+                                {navItems.map(item => (
+                                    <MuiLink
+                                        key={item.href}
+                                        component={Link}
+                                        href={item.href}
+                                        underline="none"
+                                        color="text.primary"
+                                        sx={{
+                                            typography: 'body1',
+                                            px: 1,
+                                            py: 0.5,
+                                            borderRadius: 1,
+                                            color: isActive(item.href)
+                                                ? 'primary.main'
+                                                : 'text.secondary',
+                                            '&:hover': {
+                                                bgcolor: 'action.hover',
+                                                color: 'primary.main',
+                                            },
+                                        }}
+                                    >
+                                        {item.label}
+                                    </MuiLink>
+                                ))}
                             </Box>
                         )}
                         <Tooltip title={`Переключить на ${mode === 'light' ? 'тёмную' : 'светлую'} тему`}>
@@ -101,7 +132,8 @@ export function AppLayout({children}: Props) {
                     pt: {xs: 8, md: 9},
                     pb: {xs: 8, md: 2},
                     bgcolor: 'background.default',
-                    minHeight: '100vh'
+                    minHeight: '100vh',
+                    overflowY: 'auto'
                 }}
             >
                 {children}

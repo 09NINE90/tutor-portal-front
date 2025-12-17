@@ -1,6 +1,6 @@
 export interface ICourse {
     id: string;
     title: string;
-    description: string;
-    image: string;
+    description: string | null;
+    imageUrl: string | null;
 }

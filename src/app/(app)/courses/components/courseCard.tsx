@@ -50,7 +50,7 @@ export default function CourseCard({course}: Props) {
                 <CardMedia
                     component="img"
                     height="200"
-                    image={course.image}
+                    image={course.imageUrl ? course.imageUrl : '/course_default.png'}
                     alt={course.title}
                     sx={{
                         transition: 'opacity 0.5s ease, transform 0.3s ease',

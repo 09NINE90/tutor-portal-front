@@ -8,14 +8,31 @@ import {
     Badge
 } from '@mui/material';
 import {
-    Dashboard as DashboardIcon,
-    MenuBook as LessonsIcon,
-    People as StudentsIcon,
     Notifications as NotificationsIcon
 } from '@mui/icons-material';
+import {usePathname, useRouter} from "next/navigation";
+import {navItems} from "@/components/routes/navItems";
+import {
+    MenuBook as CoursesIcon,
+    Person as ProfileIcon,
+} from '@mui/icons-material';
+
+const iconMap = {
+    courses: <CoursesIcon/>,
+    profile: <ProfileIcon/>,
+} as const;
 
 export function MobileNavBar() {
-    const [value, setValue] = React.useState(0);
+    const router = useRouter();
+    const pathname = usePathname();
+
+    const currentIndex = navItems.findIndex(i => pathname.startsWith(i.href));
+    const [value, setValue] = React.useState(currentIndex === -1 ? 0 : currentIndex);
+
+    const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+        setValue(newValue);
+        router.push(navItems[newValue].href);
+    };
 
     return (
         <Paper
@@ -31,9 +48,7 @@ export function MobileNavBar() {
             <BottomNavigation
                 showLabels
                 value={value}
-                onChange={(event, newValue) => {
-                    setValue(newValue);
-                }}
+                onChange={handleChange}
                 sx={{
                     '& .MuiBottomNavigationAction-root': {
                         minWidth: 'auto',
@@ -41,23 +56,18 @@ export function MobileNavBar() {
                     }
                 }}
             >
-                <BottomNavigationAction
-                    label="Dashboard"
-                    icon={<DashboardIcon />}
-                />
-                <BottomNavigationAction
-                    label="Lessons"
-                    icon={<LessonsIcon />}
-                />
-                <BottomNavigationAction
-                    label="Students"
-                    icon={<StudentsIcon />}
-                />
+                {navItems.map(item => (
+                    <BottomNavigationAction
+                        key={item.href}
+                        label={item.label}
+                        icon={iconMap[item.icon as keyof typeof iconMap]}
+                    />
+                ))}
                 <BottomNavigationAction
                     label="Alerts"
                     icon={
                         <Badge badgeContent={98} color="error">
-                            <NotificationsIcon />
+                            <NotificationsIcon/>
                         </Badge>
                     }
                 />
