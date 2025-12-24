@@ -9,16 +9,24 @@ import {
     Typography,
     Box,
 } from "@mui/material";
+import {useRouter} from "next/navigation";
 
 export interface Props {
     course: ICourse;
 }
 
 export default function CourseCard({course}: Props) {
+    const router = useRouter();
     const [isHovered, setIsHovered] = useState(false);
+
+    const handleClick = (e: React.MouseEvent) => {
+        e.preventDefault();
+        router.push(`/course/${course.id}`);
+    };
 
     return (
         <Card
+            onClick={handleClick}
             sx={{
                 height: '100%',
                 display: 'flex',
