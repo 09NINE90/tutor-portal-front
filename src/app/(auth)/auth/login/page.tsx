@@ -9,11 +9,11 @@ import {
     Stack,
     Alert,
 } from '@mui/material';
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import React, {useState} from 'react';
+import {useRouter} from 'next/navigation';
 import axios from 'axios';
-import { AUTH_API_BASE } from '@/app/config';
-import { setAccessToken } from '@/app/lib/apiClient';
+import {AUTH_API_BASE} from '@/app/config';
+import {setAccessToken} from "@/app/lib/apiFactory";
 
 type FieldErrors = {
     email?: string[];
@@ -35,8 +35,8 @@ export default function LoginPage() {
         try {
             const res = await axios.post(
                 `${AUTH_API_BASE}/login`,
-                { email, password },
-                { withCredentials: true }
+                {email, password},
+                {withCredentials: true}
             );
             setAccessToken(res.data.accessToken ?? null);
             router.push('/courses');
@@ -46,11 +46,10 @@ export default function LoginPage() {
             if (data?.error === 'VALIDATION_ERROR' && data.fieldErrors) {
                 setFieldErrors(data.fieldErrors as FieldErrors);
                 setError('Исправьте ошибки в форме.');
-            }
-            else if(data?.error === 'AUTH_INVALID_CREDENTIALS') {
+            } else if (data?.error === 'AUTH_INVALID_CREDENTIALS') {
                 setFieldErrors({})
                 setError('Неверные данные для входа.');
-            }else {
+            } else {
                 setFieldErrors({})
                 setError('Не удалось войти.');
             }

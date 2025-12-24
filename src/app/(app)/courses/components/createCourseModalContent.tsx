@@ -1,7 +1,7 @@
 import {Box, Button, TextField} from "@mui/material";
 import React, {useState} from "react";
 import {useRouter} from "next/navigation";
-import {api} from "@/app/lib/apiClient";
+import {coursesApi} from "@/app/lib/apiClient";
 
 interface CreateCourseModalContentProps {
     onClose: () => void;
@@ -26,7 +26,7 @@ export default function CreateCourseModalContent({
         setLoading(true);
         setError(null);
         try {
-            await api.post('/course', {
+            await coursesApi.post('/create', {
                 title: courseName,
                 description: courseDescription,
                 imageUrl: imageUrl || null

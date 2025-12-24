@@ -27,7 +27,8 @@ export default function CourseCard({course}: Props) {
                 position: 'relative',
                 overflow: 'hidden',
                 '&:hover': {
-                    transform: 'translateY(-8px)',
+                    cursor: 'pointer',
+                    transform: 'translateY(-5px)',
                     boxShadow: '0 12px 28px rgba(0, 0, 0, 0.15)',
                 },
                 '&::before': {
@@ -37,10 +38,13 @@ export default function CourseCard({course}: Props) {
                     left: 0,
                     right: 0,
                     height: '4px',
-                    background: 'linear-gradient(45deg, #2196F3, #21CBF3)',
+                    background: (theme) => theme.palette.primary.main,
                     transform: isHovered ? 'scaleX(1)' : 'scaleX(0)',
                     transition: 'transform 0.3s ease',
                     zIndex: 1,
+                },
+                '&:hover::before': {
+                    background: 'primary.dark',
                 }
             }}
             onMouseEnter={() => setIsHovered(true)}
@@ -62,8 +66,8 @@ export default function CourseCard({course}: Props) {
                             bottom: 0,
                             left: 0,
                             right: 0,
-                            height: '40%',
-                            background: 'linear-gradient(transparent, rgba(0,0,0,0.1))',
+                            height: '60%',
+                            background: (theme) => `linear-gradient(to top, ${theme.palette.primary.dark}, transparent)`,
                             opacity: isHovered ? 1 : 0,
                             transition: 'opacity 0.3s ease',
                         }

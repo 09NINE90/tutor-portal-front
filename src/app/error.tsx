@@ -6,15 +6,14 @@ import {
     Button,
     Stack,
     Chip,
-    Paper,
 } from '@mui/material';
 import {
-    WifiOff,
     Login,
     Refresh,
     ErrorOutline,
 } from '@mui/icons-material';
 import { useRouter } from 'next/navigation';
+import {PORTAL_TITLE} from "@/constants";
 
 export default function Error({
                                   error,
@@ -24,6 +23,10 @@ export default function Error({
     reset: () => void;
 }) {
     const router = useRouter();
+
+    const handleBack = () => {
+        router.back();
+    };
 
     const apiError = (error as any).response?.data || null;
     const status: number = apiError?.status ?? 500;
@@ -65,7 +68,7 @@ export default function Error({
                     variant="h6"
                     sx={{ fontWeight: 700, letterSpacing: 0.5 }}
                 >
-                    Teacher Portal
+                    {PORTAL_TITLE}
                 </Typography>
                 <Stack direction="row" spacing={1} alignItems="center">
                     <ErrorOutline fontSize="small" />
@@ -161,6 +164,15 @@ export default function Error({
                                 sx={{ py: 1.3, fontWeight: 600 }}
                             >
                                 Попробовать снова
+                            </Button>
+
+                            <Button
+                                onClick={handleBack}
+                                color="secondary"
+                                fullWidth
+                                variant="outlined"
+                            >
+                                Назад
                             </Button>
 
                             {isAuthError && (

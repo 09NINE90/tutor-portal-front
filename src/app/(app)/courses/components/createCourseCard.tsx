@@ -12,6 +12,12 @@ export default function CreateCourseCard({onClick}: { onClick: () => void }) {
                 borderStyle: 'dashed',
                 borderColor: 'primary.main',
                 color: 'primary.main',
+                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                '&:hover': {
+                    cursor: 'pointer',
+                    transform: 'translateY(-5px)',
+                    boxShadow: '0 12px 28px rgba(0, 0, 0, 0.15)',
+                },
             }}
         >
             <CardActionArea

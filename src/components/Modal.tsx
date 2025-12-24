@@ -1,12 +1,11 @@
 'use client';
 
-import React, {ReactNode, useEffect} from 'react';
+import React, {type ReactNode, useEffect} from 'react';
 import {
     Box,
     Modal as MUIModal,
     Fade,
-    BackdropProps,
-    ModalProps,
+    type BackdropProps,
     Backdrop,
     Typography
 } from '@mui/material';
@@ -26,6 +25,11 @@ interface ModalProps {
     disableEscapeKeyDown?: boolean;
 }
 
+interface SizeStyles {
+    maxWidth: number | string;
+    maxHeight: number | string;
+}
+
 const Modal: React.FC<ModalProps> = ({
                                          open,
                                          onClose,
@@ -40,19 +44,19 @@ const Modal: React.FC<ModalProps> = ({
                                          disableBackdropClick = false,
                                          disableEscapeKeyDown = false
                                      }) => {
-    const getSizeStyles = (size: string) => {
-        const sizes = {
+    const getSizeStyles = (size: 'sm' | 'md' | 'lg' | 'xl' | 'auto'): SizeStyles => {
+        const sizes: Record<string, SizeStyles> = {
             sm: {maxWidth: 400, maxHeight: 300},
             md: {maxWidth: 600, maxHeight: 500},
             lg: {maxWidth: 900, maxHeight: 700},
             xl: {maxWidth: 1200, maxHeight: '90vh'},
-            auto: {}
+            auto: {maxWidth: 'auto', maxHeight: 'auto'}
         };
-        return sizes[size as keyof typeof sizes];
-    };
 
-    const modalWidth = width || getSizeStyles(size).maxWidth;
-    const modalHeight = height || getSizeStyles(size).maxHeight;
+        return sizes[size] || sizes.auto;
+    };
+    const modalWidth = width ?? getSizeStyles(size).maxWidth;
+    const modalHeight = height ?? getSizeStyles(size).maxHeight;
 
 
     useEffect(() => {
@@ -134,7 +138,8 @@ const Modal: React.FC<ModalProps> = ({
                                         cursor: 'pointer',
                                         color: 'text.secondary',
                                         '&:hover': {
-                                            color: 'text.primary'
+                                            color: 'text.primary',
+                                            bgcolor: 'action.hover'
                                         },
                                         width: 32,
                                         height: 32,
@@ -142,9 +147,6 @@ const Modal: React.FC<ModalProps> = ({
                                         alignItems: 'center',
                                         justifyContent: 'center',
                                         borderRadius: '50%',
-                                        '&:hover': {
-                                            bgcolor: 'action.hover'
-                                        }
                                     }}
                                 >
                                     ×

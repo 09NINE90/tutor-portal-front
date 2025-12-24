@@ -19,8 +19,11 @@ import {usePathname, useRouter} from "next/navigation";
 import {useThemeCustom} from "@/components/ThemeRegistry/EmotionCache";
 import {Brightness4, Brightness7} from "@mui/icons-material";
 import Link from 'next/link';
-import { Link as MuiLink } from '@mui/material';
-import { navItems } from "../routes/navItems";
+import {Link as MuiLink} from '@mui/material';
+import {navItems} from "../routes/navItems";
+import LogoutIcon from '@mui/icons-material/Logout';
+import {logoutUser} from "@/app/lib/apiClient";
+import {PORTAL_TITLE} from "@/constants";
 
 interface Props {
     children: React.ReactNode;
@@ -47,6 +50,13 @@ export function AppLayout({children}: Props) {
         router.push('/courses');
     };
 
+    const handleLogoutClick = async () => {
+        const isLogout = await logoutUser();
+        if (isLogout) {
+            router.push('/auth/login');
+        }
+    }
+
     const isActive = (href: string) =>
         href === '/'
             ? pathname === '/'
@@ -70,22 +80,23 @@ export function AppLayout({children}: Props) {
                             display: 'flex',
                             alignItems: 'center',
                             flexGrow: 1,
-                            '&:hover': {cursor: 'pointer'}
+                            '&:hover': {cursor: 'pointer'},
+                            gap: 1
                         }}
                              onClick={handleLogoClick}
                         >
                             <Image
-                                src="/logo.png"
-                                width={50}
-                                height={50}
+                                src="/logo_2.png"
+                                width={40}
+                                height={40}
                                 alt="Logo"
                             />
                             <Typography variant="h5" component="div" sx={{flexGrow: 1}}>
-                                Teacher Portal
+                                {PORTAL_TITLE}
                             </Typography>
                         </Box>
                         {!isMobile && (
-                            <Box sx={{ display: 'flex', gap: 2 }}>
+                            <Box sx={{display: 'flex', gap: 2}}>
                                 {navItems.map(item => (
                                     <MuiLink
                                         key={item.href}
@@ -115,10 +126,29 @@ export function AppLayout({children}: Props) {
                         <Tooltip title={`Переключить на ${mode === 'light' ? 'тёмную' : 'светлую'} тему`}>
                             <IconButton
                                 onClick={toggleTheme}
-                                color="inherit"
-                                sx={{ml: 1}}
+                                sx={{
+                                    ml: 1,
+                                    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                                    '&:hover': {
+                                        scale: 1.15
+                                    }
+                                }}
                             >
-                                {mode === 'light' ? <Brightness4/> : <Brightness7/>}
+                                {mode === 'light' ? <Brightness4 sx={{color: 'text.primary'}}/> :
+                                    <Brightness7 sx={{color: 'text.primary'}}/>}
+                            </IconButton>
+                        </Tooltip>
+                        <Tooltip title="Выйти">
+                            <IconButton
+                                onClick={handleLogoutClick}
+                                sx={{
+                                    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                                    '&:hover': {
+                                        scale: 1.15
+                                    }
+                                }}
+                            >
+                                <LogoutIcon sx={{color: 'text.primary', transform: 'rotate(180deg)'}}/>
                             </IconButton>
                         </Tooltip>
                     </Toolbar>
@@ -133,7 +163,7 @@ export function AppLayout({children}: Props) {
                     pb: {xs: 8, md: 2},
                     bgcolor: 'background.default',
                     minHeight: '100vh',
-                    overflowY: 'auto'
+                    overflowY: 'auto',
                 }}
             >
                 {children}

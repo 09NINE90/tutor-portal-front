@@ -4,11 +4,11 @@ import Grid from '@mui/material/Grid';
 import CourseCard from "@/app/(app)/courses/components/courseCard";
 import React, {useEffect, useState} from "react";
 import EmptyState from "@/app/(app)/courses/components/emptyCourses";
-import {api} from "@/app/lib/apiClient";
 import type {ICourse} from "@/types/course.interface";
 import CourseGridSkeleton from "@/app/(app)/courses/components/courseGridSkeleton";
 import CreateCourseCard from "@/app/(app)/courses/components/createCourseCard";
 import ModalCourse from "@/app/(app)/courses/components/modalCourse";
+import {coursesApi} from "@/app/lib/apiClient";
 
 export default function Page() {
     const [openCreateModal, setOpenCreateModal] = useState(false);
@@ -17,8 +17,10 @@ export default function Page() {
     const [loading, setLoading] = useState(true);
 
     const refreshCourses = async () => {
+        setError(null);
+        setLoading(true);
         try {
-            const res = await api.get<ICourse[]>('/courses');
+            const res = await coursesApi.get<ICourse[]>('');
             setCourses(res.data);
         } catch (err) {
             setError(err);
@@ -30,12 +32,6 @@ export default function Page() {
         refreshCourses();
     }, []);
 
-    if (courses.length === 0 && !loading) {
-        return (
-            <EmptyState refreshCourses={refreshCourses}/>
-        )
-    }
-
     if (error) {
         throw error;
     }
@@ -44,6 +40,12 @@ export default function Page() {
         return (
             <CourseGridSkeleton/>
         );
+    }
+
+    if (courses.length === 0) {
+        return (
+            <EmptyState refreshCourses={refreshCourses}/>
+        )
     }
 
     return (

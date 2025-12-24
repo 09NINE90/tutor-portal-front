@@ -1,0 +1,1 @@
+export const PORTAL_TITLE: string = "Репетитор.ру"
