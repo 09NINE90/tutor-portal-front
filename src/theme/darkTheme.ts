@@ -52,8 +52,8 @@ export const darkTheme = createTheme({
             dark: '#689f38',
         },
         background: {
-            default: '#121212',
-            paper: '#1e1e1e',
+            default: '#0d1117',
+            paper: '#161b22',
         },
         text: {
             primary: '#e0e0e0',

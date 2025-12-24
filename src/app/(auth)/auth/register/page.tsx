@@ -9,11 +9,11 @@ import {
     Stack,
     Alert,
 } from '@mui/material';
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import {useState} from 'react';
+import {useRouter} from 'next/navigation';
 import axios from 'axios';
-import { AUTH_API_BASE } from '@/app/config';
-import { setAccessToken } from '@/app/lib/apiClient';
+import {AUTH_API_BASE} from '@/app/config';
+import {setAccessToken} from "@/app/lib/apiFactory";
 
 type FieldErrors = {
     email?: string[];
@@ -35,11 +35,11 @@ export default function RegisterPage() {
         try {
             const res = await axios.post(
                 `${AUTH_API_BASE}/register`,
-                { email, password },
-                { withCredentials: true }
+                {email, password},
+                {withCredentials: true}
             );
             setAccessToken(res.data.accessToken ?? null);
-            router.push('/profile');
+            router.push('/courses');
         } catch (err) {
             // @ts-ignore
             const data = err.response?.data;
