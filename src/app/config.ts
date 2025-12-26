@@ -3,4 +3,4 @@ export const USER_API_BASE = process.env.USER_API_BASE ?? 'http://localhost:8081
 export const COURSES_API_BASE = process.env.COURSES_API_BASE ?? 'http://localhost:8082/api/courses';
 
 // NEXT_PUBLIC только для публичных API (без cookies)
-export const NEXT_PUBLIC_COURSES_API_BASE = process.env.NEXT_PUBLIC_COURSES_API_BASE ?? 'http://localhost:8082/api/courses';
+// export const NEXT_PUBLIC_COURSES_API_BASE = process.env.NEXT_PUBLIC_COURSES_API_BASE ?? 'http://localhost:8082/api/courses';
