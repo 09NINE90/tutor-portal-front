@@ -10,6 +10,7 @@ import {
     Box,
 } from "@mui/material";
 import {useRouter} from "next/navigation";
+import {truncateText} from "@/utils/truncateText";
 
 export interface Props {
     course: ICourse;
@@ -108,10 +109,12 @@ export default function CourseCard({course}: Props) {
                         display: '-webkit-box',
                         WebkitLineClamp: 3,
                         WebkitBoxOrient: 'vertical',
-                        overflow: 'hidden'
+                        overflow: 'hidden',
+                        whiteSpace: 'pre-line',
+                        overflowWrap: 'break-word',
                     }}
                 >
-                    {course.description}
+                    {truncateText(course.description, 70)}
                 </Typography>
             </CardContent>
         </Card>

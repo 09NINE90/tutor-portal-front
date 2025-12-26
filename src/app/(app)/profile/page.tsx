@@ -4,7 +4,6 @@ import React, {useEffect, useState} from 'react';
 import {usersApi} from '@/app/lib/apiClient';
 import {Avatar, Box, Chip, Divider, Paper, Stack, Typography} from "@mui/material";
 import Grid from "@mui/material/Grid";
-import {theme} from "@theme/theme";
 import {toLocaleDate} from "@/utils/dateTimeUtils";
 
 interface UserProfileResponse {
