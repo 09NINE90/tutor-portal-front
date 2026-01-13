@@ -1,4 +1,4 @@
-export function truncateText(text: string | null, maxLength: number, ellipsis: string = '...'): string {
+export function truncateText(text: string | null | undefined, maxLength: number, ellipsis: string = '...'): string {
     if (!text) {
         return '';
     }

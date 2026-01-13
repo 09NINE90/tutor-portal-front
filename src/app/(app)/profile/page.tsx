@@ -1,11 +1,18 @@
 'use client';
 
-import React, {type ChangeEvent, useEffect, useRef, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {usersApi} from '@/app/lib/apiClient';
-import {Avatar, Box, Chip, Divider, Paper, Skeleton, Stack, Typography} from "@mui/material";
+import {
+    Box,
+    Chip,
+    Divider,
+    Paper,
+    Stack,
+    Typography
+} from "@mui/material";
 import Grid from "@mui/material/Grid";
 import {toLocaleDate} from "@/utils/dateTimeUtils";
-import {CloudUpload} from "@mui/icons-material";
+import AvatarUpload from "@/app/(app)/profile/components/AvatarUpload";
 
 interface UserProfileResponse {
     id: string;
@@ -38,9 +45,7 @@ export default function ProfilePage() {
     const [error, setError] = useState<any>(null);
     const [loading, setLoading] = useState(true);
     const [uploading, setUploading] = useState(false);
-    const [dragOver, setDragOver] = useState(false);
     const [previewImage, setPreviewImage] = useState<string | null>(null);
-    const fileInputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
         loadProfile();
@@ -59,40 +64,6 @@ export default function ProfilePage() {
     };
 
     const firstNameInitial = profileData.firstName ? profileData.firstName[0].toUpperCase() : profileData.email[0]?.toUpperCase() || '?';
-    const avatarSrc = previewImage || profileData.avatarUrl || '/profile.jpg';
-
-    const handleAvatarClick = () => {
-        fileInputRef.current?.click();
-    };
-
-    const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-
-        await uploadAvatar(file);
-    };
-
-    const handleDrop = async (e: React.DragEvent<HTMLDivElement>) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setDragOver(false);
-        const file = e.dataTransfer.files[0];
-        if (file && file.type.startsWith('image/')) {
-            await uploadAvatar(file);
-        }
-    };
-
-    const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setDragOver(true);
-    };
-
-    const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setDragOver(false);
-    };
 
     const uploadAvatar = async (file: File) => {
         if (!file.type.startsWith('image/') || file.size > 5 * 1024 * 1024) {
@@ -104,10 +75,10 @@ export default function ProfilePage() {
         formData.append('image', file);
 
         setUploading(true);
-        setPreviewImage(URL.createObjectURL(file));
 
         try {
             const data: UploadResponse = await usersApi.post(`/upload-avatar`, formData);
+            setPreviewImage(URL.createObjectURL(file));
             setProfileData(prev => ({...prev, avatarUrl: data.imageUrl}));
             console.log('✅ Avatar uploaded:', data.imageUrl);
         } catch (err) {
@@ -162,85 +133,12 @@ export default function ProfilePage() {
                         <Stack spacing={3}>
                             {/* Аватар и базовая информация */}
                             <Stack direction="row" spacing={3} alignItems="center">
-                                <Box
-                                    sx={{
-                                        position: 'relative',
-                                        cursor: 'pointer',
-                                        '&.drag-over': {
-                                            transform: 'scale(1.05)',
-                                            '& .upload-overlay': { opacity: 1 },
-                                        },
-                                        '&:hover:not(.drag-over)': {
-                                            transform: 'scale(1.05)',
-                                            '& .upload-overlay': { opacity: 0.8 }
-                                        }
-                                    }}
-                                    className={dragOver ? 'drag-over' : ''}
-                                    onClick={handleAvatarClick}
-                                    onDrop={handleDrop}
-                                    onDragOver={handleDragOver}
-                                    onDragLeave={handleDragLeave}
-                                >
-                                    <Avatar
-                                        src={avatarSrc}
-                                        sx={{
-                                            width: {xs: 64, md: 80},
-                                            height: {xs: 64, md: 80},
-                                            bgcolor: 'primary.main',
-                                            fontSize: {xs: '1.5rem', md: '2rem'},
-                                            fontWeight: 700
-                                        }}
-                                    >
-                                        {firstNameInitial}
-                                    </Avatar>
-
-                                    {/* Overlay для загрузки */}
-                                    <Paper
-                                        className="upload-overlay"
-                                        sx={{
-                                            position: 'absolute',
-                                            top: 0,
-                                            left: 0,
-                                            right: 0,
-                                            bottom: 0,
-                                            borderRadius: '50%',
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            justifyContent: 'center',
-                                            bgcolor: 'rgba(0,0,0,0.6)',
-                                            color: 'white',
-                                            opacity: 0,
-                                            transition: 'opacity 0.2s',
-                                            gap: 1,
-                                            pointerEvents: 'none'
-                                        }}
-                                    >
-                                        <CloudUpload fontSize="small"/>
-                                        <Typography variant="caption">Изменить фото</Typography>
-                                    </Paper>
-
-                                    {/* Progress */}
-                                    {uploading && (
-                                        <Skeleton
-                                            variant="circular"
-                                            sx={{
-                                                position: 'absolute',
-                                                top: 0,
-                                                left: 0,
-                                                width: {xs: 64, md: 80},
-                                                height: {xs: 64, md: 80},
-                                                zIndex: 2
-                                            }}
-                                        />
-                                    )}
-                                </Box>
-
-                                <input
-                                    ref={fileInputRef}
-                                    type="file"
-                                    accept="image/*"
-                                    onChange={handleFileChange}
-                                    style={{display: 'none'}}
+                                <AvatarUpload
+                                    avatarUrl={previewImage || profileData.avatarUrl || null}
+                                    firstNameInitial={firstNameInitial}
+                                    uploading={uploading}
+                                    onAvatarChange={uploadAvatar}
+                                    size="medium"
                                 />
 
                                 <Box flex={1}>
