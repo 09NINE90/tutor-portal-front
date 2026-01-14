@@ -12,6 +12,10 @@ export function setAccessToken(token: string | null) {
     else localStorage.removeItem('accessToken');
 }
 
+export function getAccessToken() {
+    return localStorage.getItem('accessToken') ? localStorage.getItem('accessToken') : null
+}
+
 export function createApiClient(baseURL: string): AxiosInstance {
     const api = axios.create({
         baseURL,

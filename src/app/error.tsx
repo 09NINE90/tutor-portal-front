@@ -14,6 +14,7 @@ import {
 } from '@mui/icons-material';
 import { useRouter } from 'next/navigation';
 import {PORTAL_TITLE} from "@/constants";
+import {useEffect} from "react";
 
 export default function Error({
                                   error,
@@ -37,6 +38,14 @@ export default function Error({
         'Не удалось загрузить данные профиля';
 
     const isAuthError = status === 401 || status === 403;
+
+    useEffect(() => {
+        if (isAuthError) {
+            router.push('/auth/login');
+        } else {
+            return;
+        }
+    }, [isAuthError]);
 
     return (
         <Box

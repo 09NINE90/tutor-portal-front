@@ -2,10 +2,17 @@
 
 import React, {useEffect, useState} from 'react';
 import {usersApi} from '@/app/lib/apiClient';
-import {Avatar, Box, Chip, Divider, Paper, Stack, Typography} from "@mui/material";
+import {
+    Box,
+    Chip,
+    Divider,
+    Paper,
+    Stack,
+    Typography
+} from "@mui/material";
 import Grid from "@mui/material/Grid";
-import {theme} from "@theme/theme";
 import {toLocaleDate} from "@/utils/dateTimeUtils";
+import AvatarUpload from "@/app/(app)/profile/components/AvatarUpload";
 
 interface UserProfileResponse {
     id: string;
@@ -17,6 +24,10 @@ interface UserProfileResponse {
     birthDate?: Date | null;
     gender?: string;
     avatarUrl?: string;
+}
+
+interface UploadResponse {
+    imageUrl: string;
 }
 
 export default function ProfilePage() {
@@ -33,20 +44,62 @@ export default function ProfilePage() {
     });
     const [error, setError] = useState<any>(null);
     const [loading, setLoading] = useState(true);
+    const [uploading, setUploading] = useState(false);
+    const [previewImage, setPreviewImage] = useState<string | null>(null);
 
     useEffect(() => {
-        (async () => {
-            try {
-                setLoading(true);
-                const res = await usersApi.get('/profile');
-                setProfileData(res.data);
-            } catch (err) {
-                setError(err);
-            } finally {
-                setLoading(false);
-            }
-        })();
+        loadProfile();
     }, []);
+
+    const loadProfile = async () => {
+        try {
+            setLoading(true);
+            const res = await usersApi.get('/profile');
+            setProfileData(res.data);
+        } catch (err) {
+            setError(err);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const firstNameInitial = profileData.firstName ? profileData.firstName[0].toUpperCase() : profileData.email[0]?.toUpperCase() || '?';
+
+    const uploadAvatar = async (file: File) => {
+        if (!file.type.startsWith('image/') || file.size > 5 * 1024 * 1024) {
+            alert('Выберите изображение до 5MB');
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('image', file);
+
+        setUploading(true);
+
+        try {
+            const data: UploadResponse = await usersApi.post(`/upload-avatar`, formData);
+            setPreviewImage(URL.createObjectURL(file));
+            setProfileData(prev => ({...prev, avatarUrl: data.imageUrl}));
+            console.log('✅ Avatar uploaded:', data.imageUrl);
+        } catch (err) {
+            console.error('Upload error:', err);
+            alert('Ошибка загрузки: ' + err);
+            setPreviewImage(null);
+        } finally {
+            setUploading(false);
+        }
+    };
+
+    const formatBirthDate = (dateString: Date | null | undefined) => {
+        if (!dateString) return 'Не указана';
+        try {
+            return toLocaleDate(dateString);
+        } catch {
+            return 'Не указана';
+        }
+    };
+
+    const fullName = `${profileData.lastName} ${profileData.firstName} ${profileData.middleName || ''}`.trim();
 
     if (error) {
         throw error;
@@ -60,22 +113,9 @@ export default function ProfilePage() {
         );
     }
 
-    const fullName = `${profileData.lastName} ${profileData.firstName} ${profileData.middleName || ''}`.trim();
-    const firstNameInitial = profileData.firstName ? profileData.firstName[0].toUpperCase() : profileData.email[0]?.toUpperCase() || '?';
-    const avatarSrc = profileData.avatarUrl || '/profile.jpg';
-
-    const formatBirthDate = (dateString: Date | null | undefined) => {
-        if (!dateString) return 'Не указана';
-        try {
-            return toLocaleDate(dateString);
-        } catch {
-            return 'Не указана';
-        }
-    };
-
     return (
         <Box sx={{
-            minHeight: '100vh',
+            minHeight: '100%',
             bgcolor: 'background.default',
             py: {xs: 1, sm: 2, md: 4}
         }}>
@@ -93,18 +133,13 @@ export default function ProfilePage() {
                         <Stack spacing={3}>
                             {/* Аватар и базовая информация */}
                             <Stack direction="row" spacing={3} alignItems="center">
-                                <Avatar
-                                    src={avatarSrc}
-                                    sx={{
-                                        width: {xs: 64, md: 80},
-                                        height: {xs: 64, md: 80},
-                                        bgcolor: 'primary.main',
-                                        fontSize: {xs: '1.5rem', md: '2rem'},
-                                        fontWeight: 700
-                                    }}
-                                >
-                                    {firstNameInitial}
-                                </Avatar>
+                                <AvatarUpload
+                                    avatarUrl={previewImage || profileData.avatarUrl || null}
+                                    firstNameInitial={firstNameInitial}
+                                    uploading={uploading}
+                                    onAvatarChange={uploadAvatar}
+                                    size="medium"
+                                />
 
                                 <Box flex={1}>
                                     <Typography variant="h4" fontWeight={700} gutterBottom sx={{mb: 0.5}}>

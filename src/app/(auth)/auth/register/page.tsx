@@ -7,7 +7,7 @@ import {
     TextField,
     Button,
     Stack,
-    Alert,
+    Alert, FormHelperText, InputLabel, Select, FormControl, MenuItem, type SelectChangeEvent,
 } from '@mui/material';
 import {useState} from 'react';
 import {useRouter} from 'next/navigation';
@@ -18,12 +18,22 @@ import {setAccessToken} from "@/app/lib/apiFactory";
 type FieldErrors = {
     email?: string[];
     password?: string[];
+    firstName?: string[];
+    lastName?: string[];
+    middleName?: string[];
+    birthDate?: string[];
+    gender?: string[];
 };
 
 export default function RegisterPage() {
     const router = useRouter();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [firstName, setFirstName] = useState('');
+    const [lastName, setLastName] = useState('');
+    const [middleName, setMiddleName] = useState('');
+    const [birthDate, setBirthDate] = useState('');
+    const [gender, setGender] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -35,7 +45,16 @@ export default function RegisterPage() {
         try {
             const res = await axios.post(
                 `${AUTH_API_BASE}/register`,
-                {email, password},
+                {
+                    email,
+                    password,
+                    firstName,
+                    lastName,
+                    middleName: middleName || null,
+                    birthDate: birthDate || null,
+                    gender: gender || 'UNKNOWN',
+                    avatarUrl: null
+                },
                 {withCredentials: true}
             );
             setAccessToken(res.data.accessToken ?? null);
@@ -54,6 +73,10 @@ export default function RegisterPage() {
         }
     };
 
+    const handleGenderChange = (event: SelectChangeEvent) => {
+        setGender(event.target.value);
+    };
+
     return (
         <Box
             sx={{
@@ -69,7 +92,7 @@ export default function RegisterPage() {
                 elevation={6}
                 sx={{
                     width: '100%',
-                    maxWidth: 420,
+                    maxWidth: 480,
                     p: 4,
                     borderRadius: 3,
                 }}
@@ -77,13 +100,9 @@ export default function RegisterPage() {
                 <Typography variant="h4" component="h1" gutterBottom>
                     Регистрация
                 </Typography>
-                {/*<Typography variant="body2" color="text.secondary" mb={3}>*/}
-                {/*    Создайте аккаунт, чтобы пользоваться Teacher Portal.*/}
-                {/*</Typography>*/}
 
                 <Box component="form" onSubmit={handleSubmit} noValidate>
                     <Stack spacing={2.5}>
-
                         {error && (
                             <Alert severity="error" variant="outlined">
                                 {error}
@@ -113,6 +132,65 @@ export default function RegisterPage() {
                             error={!!fieldErrors.password}
                             helperText={fieldErrors.password?.[0] ?? ''}
                         />
+
+                        <TextField
+                            label="Имя"
+                            fullWidth
+                            required
+                            value={firstName}
+                            onChange={(e) => setFirstName(e.target.value)}
+                            error={!!fieldErrors.firstName}
+                            helperText={fieldErrors.firstName?.[0] ?? ''}
+                        />
+
+                        <TextField
+                            label="Фамилия"
+                            fullWidth
+                            required
+                            value={lastName}
+                            onChange={(e) => setLastName(e.target.value)}
+                            error={!!fieldErrors.lastName}
+                            helperText={fieldErrors.lastName?.[0] ?? ''}
+                        />
+
+                        <TextField
+                            label="Отчество"
+                            fullWidth
+                            value={middleName}
+                            onChange={(e) => setMiddleName(e.target.value)}
+                            error={!!fieldErrors.middleName}
+                            helperText={fieldErrors.middleName?.[0] ?? ''}
+                        />
+
+                        <TextField
+                            label="Дата рождения"
+                            type="date"
+                            fullWidth
+                            required
+                            value={birthDate}
+                            onChange={(e) => setBirthDate(e.target.value)}
+                            error={!!fieldErrors.birthDate}
+                            helperText={fieldErrors.birthDate?.[0] ?? ''}
+                        />
+
+                        <FormControl fullWidth error={!!fieldErrors.gender}>
+                            <InputLabel shrink>Пол</InputLabel>
+                            <Select
+                                value={gender}
+                                label="Пол"
+                                onChange={handleGenderChange}
+                                displayEmpty
+                            >
+                                <MenuItem value="">
+                                    <em>Не выбран</em>
+                                </MenuItem>
+                                <MenuItem value="MALE">Мужской</MenuItem>
+                                <MenuItem value="FEMALE">Женский</MenuItem>
+                            </Select>
+                            {fieldErrors.gender && (
+                                <FormHelperText>{fieldErrors.gender[0]}</FormHelperText>
+                            )}
+                        </FormControl>
 
                         <Button
                             type="submit"

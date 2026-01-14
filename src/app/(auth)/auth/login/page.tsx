@@ -9,11 +9,11 @@ import {
     Stack,
     Alert,
 } from '@mui/material';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import axios from 'axios';
 import {AUTH_API_BASE} from '@/app/config';
-import {setAccessToken} from "@/app/lib/apiFactory";
+import {getAccessToken, setAccessToken} from "@/app/lib/apiFactory";
 
 type FieldErrors = {
     email?: string[];
@@ -57,6 +57,15 @@ export default function LoginPage() {
             setLoading(false);
         }
     };
+
+    useEffect(() => {
+        const token = getAccessToken();
+        if (token) {
+            router.push('/courses')
+        } else {
+            return;
+        }
+    }, []);
 
     return (
         <Box

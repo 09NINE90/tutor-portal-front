@@ -1,4 +1,4 @@
-import {Card, CardActionArea, CardContent, Typography, Box} from '@mui/material';
+import {Card, CardActionArea, Typography} from '@mui/material';
 
 export default function CreateCourseCard({onClick}: { onClick: () => void }) {
     return (

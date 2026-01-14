@@ -3,8 +3,6 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
     output: 'standalone',
 
-    telemetry: false,
-
     experimental: {
         optimizePackageImports: ['@mui/material', '@mui/icons-material'],
     },
