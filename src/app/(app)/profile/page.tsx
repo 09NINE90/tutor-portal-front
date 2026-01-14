@@ -115,7 +115,7 @@ export default function ProfilePage() {
 
     return (
         <Box sx={{
-            minHeight: '100vh',
+            minHeight: '100%',
             bgcolor: 'background.default',
             py: {xs: 1, sm: 2, md: 4}
         }}>

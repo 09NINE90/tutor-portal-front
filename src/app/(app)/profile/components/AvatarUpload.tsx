@@ -1,6 +1,6 @@
 'use client';
 
-import React, {useCallback, useRef, useState} from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {Avatar, Box, Paper, Skeleton, Typography} from "@mui/material";
 import {CloudUpload} from "@mui/icons-material";
 import AvatarConfirmDialog from "./AvatarConfirmDialog";
@@ -27,11 +27,20 @@ export default function AvatarUpload({
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [confirmFile, setConfirmFile] = useState<File | null>(null);
     const [confirmPreview, setConfirmPreview] = useState<string | null>(null);
+    const [imageLoaded, setImageLoaded] = useState(false);
 
     const sizes = {
         small: {width: 64, height: 64, fontSize: '1.5rem'},
         medium: {width: 80, height: 80, fontSize: '2rem'},
         large: {width: 120, height: 120, fontSize: '2.5rem'}
+    };
+
+    useEffect(() => {
+        setImageLoaded(false);
+    }, [avatarUrl]);
+
+    const handleImageLoad = () => {
+        setImageLoaded(true);
     };
 
     const handleAvatarClick = useCallback(() => {
@@ -97,34 +106,73 @@ export default function AvatarUpload({
                     setDragOver(false);
                 }}
             >
+                {!imageLoaded && avatarUrl && (
+                    <Skeleton
+                        variant="circular"
+                        sx={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            width: sizes[size].width,
+                            height: sizes[size].width,
+                            zIndex: 1
+                        }}
+                        animation="wave"
+                    />
+                )}
+
                 <Avatar
                     src={avatarUrl || ''}
+                    onLoad={handleImageLoad}
                     sx={{
                         width: sizes[size].width,
                         height: sizes[size].width,
                         bgcolor: 'background.paper',
                         fontSize: sizes[size].fontSize,
-                        fontWeight: 700
+                        fontWeight: 700,
+                        opacity: (imageLoaded && !uploading) ? 1 : 0,
+                        transition: 'opacity 0.4s ease-in-out',
+                        position: 'relative',
+                        zIndex: 2
                     }}
                 >
                     {firstNameInitial}
                 </Avatar>
 
                 <Paper className="upload-overlay" sx={{
-                    position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
-                    borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    bgcolor: 'rgba(0,0,0,0.6)', color: 'white', opacity: 0, transition: 'opacity 0.2s',
-                    gap: 1, pointerEvents: 'none'
-                }}>
+                    position: 'absolute',
+                    top: 0, left: 0, right: 0, bottom: 0,
+                    borderRadius: '50%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    bgcolor: 'rgba(0,0,0,0.6)',
+                    color: 'white',
+                    opacity: 0,
+                    transition: 'opacity 0.2s',
+                    gap: 1,
+                    pointerEvents: 'none',
+                    zIndex: 3
+                }}
+                >
                     <CloudUpload fontSize="small"/>
-                    <Typography variant="caption">Изменить фото</Typography>
+                    <Typography variant="caption">
+                        Изменить фото
+                    </Typography>
                 </Paper>
 
                 {uploading && (
-                    <Skeleton variant="circular" sx={{
-                        position: 'absolute', top: 0, left: 0,
-                        width: sizes[size].width, height: sizes[size].width, zIndex: 2
-                    }}/>
+                    <Skeleton
+                        variant="circular"
+                        sx={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            width: sizes[size].width,
+                            height: sizes[size].width,
+                            zIndex: 4
+                        }}
+                    />
                 )}
             </Box>
 

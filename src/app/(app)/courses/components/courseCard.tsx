@@ -7,7 +7,7 @@ import {
     CardContent,
     CardMedia,
     Typography,
-    Box,
+    Box, Skeleton,
 } from "@mui/material";
 import {useRouter} from "next/navigation";
 import {truncateText} from "@/utils/truncateText";
@@ -18,6 +18,7 @@ export interface Props {
 
 export default function CourseCard({course}: Props) {
     const router = useRouter();
+    const [loaded, setLoaded] = useState(false);
     const [isHovered, setIsHovered] = useState(false);
 
     const handleClick = (e: React.MouseEvent) => {
@@ -60,13 +61,33 @@ export default function CourseCard({course}: Props) {
             onMouseLeave={() => setIsHovered(false)}
         >
             <Box sx={{position: 'relative'}}>
+                {!loaded && (
+                    <Skeleton
+                        variant="rectangular"
+                        sx={{
+                            position: 'absolute',
+                            inset: 0,
+                            width: '100%',
+                            height: '100%',
+                            borderRadius: 1
+                        }}
+                        animation="wave"
+                    />
+                )}
+
                 <CardMedia
                     component="img"
                     height="200"
                     image={course.imageUrl ? course.imageUrl : '/course_default.png'}
                     alt={course.title}
+                    onLoad={() => setLoaded(true)}
                     sx={{
-                        transition: 'opacity 0.5s ease, transform 0.3s ease',
+                        width: '100%',
+                        height: 200,
+                        objectFit: 'cover',
+                        display: 'block',
+                        transition: 'opacity 0.4s ease, transform 0.3s ease',
+                        opacity: loaded ? 1 : 0,
                         transform: isHovered ? 'scale(1.05)' : 'scale(1)',
                         position: 'relative',
                         '&::after': {
@@ -76,7 +97,8 @@ export default function CourseCard({course}: Props) {
                             left: 0,
                             right: 0,
                             height: '60%',
-                            background: (theme) => `linear-gradient(to top, ${theme.palette.primary.dark}, transparent)`,
+                            background: (theme) =>
+                                `linear-gradient(to top, ${theme.palette.primary.dark}, transparent)`,
                             opacity: isHovered ? 1 : 0,
                             transition: 'opacity 0.3s ease',
                         }
