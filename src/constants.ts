@@ -1,1 +1,1 @@
-export const PORTAL_TITLE: string = "Репетитор.ру"
+export const PORTAL_TITLE: string = "Класс.ру"
