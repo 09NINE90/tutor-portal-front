@@ -20,7 +20,7 @@ export default function Page() {
         setError(null);
         setLoading(true);
         try {
-            const res = await coursesApi.get<ICourse[]>('');
+            const res = await coursesApi.get<ICourse[]>('/dashboard');
             setCourses(res.data);
         } catch (err) {
             setError(err);
