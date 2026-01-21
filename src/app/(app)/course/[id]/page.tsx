@@ -1,13 +1,26 @@
 'use client';
 
 import {useParams, useRouter} from "next/navigation";
-import {Avatar, Box, Button, Card, CardContent, CardMedia, Skeleton, Typography, useMediaQuery} from "@mui/material";
+import {
+    Avatar,
+    Box,
+    Button,
+    Card,
+    CardContent,
+    Typography,
+    useMediaQuery
+} from "@mui/material";
 import React, {useEffect, useState} from "react";
-import {coursesApi} from "@/app/lib/apiClient";
+import {coursesApi, tasksApi} from "@/app/lib/apiClient";
 import type {ICourse} from "@/types/course.interface";
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import {theme} from "@theme/theme";
 import CoursePageSkeleton from "@/app/(app)/course/[id]/components/coursePageSkeleton";
+import type {TaskDto} from "@/types/task.interface";
+import CourseTasksList from "@/app/(app)/course/[id]/components/courseTasksList";
+import {normalizeApiError} from "@/utils/normalizeApiError";
+import type {ApiError} from "@/types/apiError.interface";
+import CreateTaskModal from "@/app/(app)/course/[id]/components/CreateTaskModal";
 
 const DEFAULT_COURSE_IMAGE = "/course_default.png";
 
@@ -23,13 +36,15 @@ export default function CoursePage() {
         description: '',
         imageUrl: ''
     });
+    const [tasks, setTasks] = useState<TaskDto[]>([]);
     const [error, setError] = useState<any>(null);
     const [loading, setLoading] = useState(true);
+    const [tasksError, setTasksError] = useState<ApiError | null>(null);
+    const [tasksLoading, setTasksLoading] = useState(true);
+    const [createTaskOpen, setCreateTaskOpen] = useState(false);
 
     const refreshCourse = async () => {
-        if (!id) {
-            return
-        }
+        if (!id) return;
         setError(null);
         setLoading(true);
         try {
@@ -42,9 +57,29 @@ export default function CoursePage() {
         }
     }
 
+    const refreshTasks = async () => {
+        if (!id) return;
+        try {
+            setTasksLoading(true);
+            setTasksError(null);
+            const res = await tasksApi.get<TaskDto[]>(`/${id}`);
+            setTasks(res.data);
+        } catch (err) {
+            setTasksError(normalizeApiError(err));
+        } finally {
+            setTasksLoading(false);
+        }
+    };
+
     useEffect(() => {
         refreshCourse();
     }, []);
+
+    useEffect(() => {
+        if (course.id) {
+            refreshTasks();
+        }
+    }, [course.id]);
 
     const handleBack = () => {
         router.back();
@@ -144,6 +179,18 @@ export default function CoursePage() {
                         </Typography>
                     </CardContent>
                 </Card>
+                <CourseTasksList
+                    tasks={tasks}
+                    tasksError={tasksError}
+                    tasksLoading={tasksLoading}
+                    setCreateTaskOpen={setCreateTaskOpen}
+                />
+                <CreateTaskModal
+                    open={createTaskOpen}
+                    setOpen={setCreateTaskOpen}
+                    courseId={id}
+                    refreshTasks={refreshTasks}
+                />
             </Box>
         </Box>
     );

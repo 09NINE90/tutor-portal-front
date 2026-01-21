@@ -3,8 +3,15 @@
 import Link from 'next/link';
 import {Button, Container, Stack, Typography} from '@mui/material';
 import {ArrowBack} from '@mui/icons-material';
+import {useRouter} from "next/navigation";
 
 export default function NotFound() {
+    const router = useRouter();
+
+    const handleBack = () => {
+        router.back();
+    };
+
     return (
         <Container maxWidth="sm" sx={{py: 8, textAlign: 'center'}}>
             <Typography variant="h2" fontWeight={700} gutterBottom>
@@ -22,7 +29,7 @@ export default function NotFound() {
                         Перейти к курсам
                     </Button>
                 </Link>
-                <Button variant="outlined" startIcon={<ArrowBack/>}  size="large">
+                <Button variant="outlined" onClick={handleBack} startIcon={<ArrowBack/>}  size="large">
                     Вернуться назад
                 </Button>
             </Stack>

@@ -9,11 +9,17 @@ import {
     Stack,
     Alert, FormHelperText, InputLabel, Select, FormControl, MenuItem, type SelectChangeEvent,
 } from '@mui/material';
-import {useState} from 'react';
+import React, {useState} from 'react';
 import {useRouter} from 'next/navigation';
 import axios from 'axios';
 import {AUTH_API_BASE} from '@/app/config';
 import {setAccessToken} from "@/app/lib/apiFactory";
+import {normalizeApiError} from "@/utils/normalizeApiError";
+import {AdapterDateFns} from "@mui/x-date-pickers/AdapterDateFns";
+import {ru} from "date-fns/locale";
+import {format, parseISO} from "date-fns";
+import {LocalizationProvider} from "@mui/x-date-pickers/LocalizationProvider";
+import {DatePicker} from "@mui/x-date-pickers";
 
 type FieldErrors = {
     email?: string[];
@@ -60,8 +66,7 @@ export default function RegisterPage() {
             setAccessToken(res.data.accessToken ?? null);
             router.push('/courses');
         } catch (err) {
-            // @ts-ignore
-            const data = err.response?.data;
+            const data = normalizeApiError(err);
             if (data?.error === 'VALIDATION_ERROR' && data.fieldErrors) {
                 setFieldErrors(data.fieldErrors as FieldErrors);
                 setError('Исправьте ошибки в форме.');
@@ -162,17 +167,22 @@ export default function RegisterPage() {
                             helperText={fieldErrors.middleName?.[0] ?? ''}
                         />
 
-                        <TextField
-                            label="Дата рождения"
-                            type="date"
-                            fullWidth
-                            required
-                            value={birthDate}
-                            onChange={(e) => setBirthDate(e.target.value)}
-                            error={!!fieldErrors.birthDate}
-                            helperText={fieldErrors.birthDate?.[0] ?? ''}
-                        />
-
+                        <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ru}>
+                            <DatePicker
+                                label="Дата рождения"
+                                value={birthDate ? parseISO(birthDate) : null}
+                                onChange={(date) => setBirthDate(date ? format(date, "yyyy-MM-dd") : '')}
+                                maxDate={new Date()}
+                                slotProps={{
+                                    textField: {
+                                        fullWidth: true,
+                                        required: true,
+                                        error: !!fieldErrors?.birthDate,
+                                        helperText: fieldErrors?.birthDate?.[0] ?? ''
+                                    }
+                                }}
+                            />
+                        </LocalizationProvider>
                         <FormControl fullWidth error={!!fieldErrors.gender}>
                             <InputLabel shrink>Пол</InputLabel>
                             <Select

@@ -14,6 +14,7 @@ import {useRouter} from 'next/navigation';
 import axios from 'axios';
 import {AUTH_API_BASE} from '@/app/config';
 import {getAccessToken, setAccessToken} from "@/app/lib/apiFactory";
+import {normalizeApiError} from "@/utils/normalizeApiError";
 
 type FieldErrors = {
     email?: string[];
@@ -41,8 +42,7 @@ export default function LoginPage() {
             setAccessToken(res.data.accessToken ?? null);
             router.push('/courses');
         } catch (err) {
-            // @ts-ignore
-            const data = err.response?.data;
+            const data = normalizeApiError(err);
             if (data?.error === 'VALIDATION_ERROR' && data.fieldErrors) {
                 setFieldErrors(data.fieldErrors as FieldErrors);
                 setError('Исправьте ошибки в форме.');
