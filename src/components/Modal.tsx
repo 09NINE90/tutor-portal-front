@@ -1,6 +1,6 @@
 'use client';
 
-import React, {type ReactNode, useEffect} from 'react';
+import React, {type ReactNode} from 'react';
 import {
     Box,
     Modal as MUIModal,
@@ -59,16 +59,6 @@ const Modal: React.FC<ModalProps> = ({
     const modalHeight = height ?? getSizeStyles(size).maxHeight;
 
 
-    useEffect(() => {
-        if (open) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'unset';
-        }
-        return () => {
-            document.body.style.overflow = 'unset';
-        };
-    }, [open]);
 
     return (
         <MUIModal

@@ -1,0 +1,279 @@
+'use client';
+
+import {
+    Box,
+    Button,
+    TextField,
+    Stack,
+    FormControlLabel,
+    Switch,
+    Alert,
+    Typography,
+    LinearProgress, Slider
+} from '@mui/material';
+import {DateTimePicker} from '@mui/x-date-pickers/DateTimePicker';
+import {AdapterDateFns} from '@mui/x-date-pickers/AdapterDateFns';
+import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
+import {ru} from 'date-fns/locale';
+import React, {useEffect, useState,} from 'react';
+import {taskApi} from '@/app/lib/apiClient';
+import type {CreateTaskRqDto, TaskDto, TaskType} from '@/types/task.interface';
+import {FileUploadArea} from "@/app/(app)/course/[id]/components/FileUploadArea";
+import {normalizeApiError} from "@/utils/normalizeApiError";
+import type {ApiError} from "@/types/apiError.interface";
+import {format, parseISO} from "date-fns";
+import {formatDueAtUTC} from "@/utils/dateTimeUtils";
+
+interface Props {
+    courseId: string;
+    onClose: () => void;
+    onSuccess: () => void;
+}
+
+type Step = 'IDLE' | 'CREATING_TASK' | 'CREATING_TASK_ERROR' | 'UPLOADING_FILES' | 'UPLOADING_FILES_ERROR' | 'DONE';
+
+export default function CreateTaskModalContent({courseId, onClose, onSuccess}: Props) {
+    const [step, setStep] = useState<Step>('IDLE');
+    const [taskId, setTaskId] = useState<string | null>(null);
+    const [form, setForm] = useState<CreateTaskRqDto>({
+        title: '',
+        content: '',
+        type: 'ANNOUNCEMENT' as TaskType,
+        dueAt: '',
+        maxScore: 0,
+    });
+    const [files, setFiles] = useState<File[]>([]);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<ApiError | null>(null);
+    const [uploadProgress, setUploadProgress] = useState(0);
+    const [buttonText, setButtonText] = useState('Создать задание');
+
+    const handleFileRemove = (index: number) => {
+        setFiles(prev => prev.filter((_, i) => i !== index));
+    };
+
+    const handleSubmit = async () => {
+        if (!form.content.trim()) return;
+        if (!form.title.trim()) return;
+
+        setError(null);
+        setUploadProgress(0);
+
+        try {
+            if (!taskId) {
+                setStep('CREATING_TASK');
+                setLoading(true);
+                const payload: CreateTaskRqDto = {
+                    title: form.title.trim(),
+                    content: form.content.trim(),
+                    type: form.type,
+                    ...(form.dueAt && {dueAt: formatDueAtUTC(form.dueAt)}),
+                    maxScore: form.maxScore > 0 ? Number(form.maxScore) : 0
+                };
+
+                setUploadProgress(20);
+
+                const taskResponse = await taskApi.post<TaskDto>(`/${courseId}`, payload);
+                setTaskId(taskResponse.data.id);
+                setUploadProgress(40);
+            }
+
+            if (files.length > 0) {
+                setStep('UPLOADING_FILES');
+                setLoading(true);
+                const formData = new FormData();
+                files.forEach(file => formData.append('files', file));
+
+                setUploadProgress(50);
+                await taskApi.post(`/${taskId}/files`, formData, {
+                    headers: {'Content-Type': 'multipart/form-data'}
+                });
+                setUploadProgress(100);
+            }
+
+            setStep('DONE');
+            onSuccess?.()
+            onClose()
+        } catch (err) {
+            setError(normalizeApiError(err));
+            if (!taskId) {
+                setStep('CREATING_TASK_ERROR');
+            } else {
+                setStep('UPLOADING_FILES_ERROR');
+            }
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const saveWithoutFiles = async () => {
+        onSuccess?.()
+        onClose()
+    }
+
+    useEffect(() => {
+        if (loading) {
+            if (step === 'CREATING_TASK') {
+                setButtonText('Создаём задание...');
+            } else if (step === 'UPLOADING_FILES') {
+                setButtonText('Загружаем файлы...');
+            }
+        } else if (step === 'UPLOADING_FILES_ERROR') {
+            setButtonText('Повторить загрузку файлов');
+        } else if (step === 'CREATING_TASK_ERROR') {
+            setButtonText('Повторить запрос на создание задания');
+        } else if (!taskId && step === 'IDLE') {
+            setButtonText('Создать задание');
+        }
+    }, [step, taskId, loading]);
+
+
+    const isAssignment = form.type !== 'ANNOUNCEMENT';
+    const isStartForm = step === 'IDLE';
+
+    return (
+        <Box display="flex" flexDirection="column" gap={2} height="100%">
+            {error && (
+                <Alert severity="error" variant="outlined">
+                    {error.message}
+                </Alert>
+            )}
+
+
+            {loading && (
+                <Box sx={{width: '100%'}}>
+                    <Typography variant="body2" sx={{mb: 1}}>
+                        Создаём задание... {Math.round(uploadProgress)}%
+                    </Typography>
+                    <LinearProgress variant="determinate" value={uploadProgress}/>
+                </Box>
+            )}
+
+            <FileUploadArea
+                files={files}
+                onFilesChange={(newFiles) => setFiles(prev => [...prev, ...newFiles])}
+                onRemoveFile={handleFileRemove}
+                maxFiles={5}
+                disabled={loading}
+            />
+
+            {taskId && (
+                <Alert severity="success" variant="outlined">
+                    Задание создано успешно! Ожадание загружки файлов..
+                </Alert>
+            )}
+            <TextField
+                label="Заголовок"
+                type="text"
+                fullWidth
+                required
+                value={form.title}
+                disabled={loading || !isStartForm}
+                onChange={(e) => setForm({...form, title: e.target.value})}
+            />
+
+            <TextField
+                label="Текст задания"
+                multiline
+                rows={4}
+                maxRows={8}
+                fullWidth
+                required
+                value={form.content}
+                onChange={(e) => setForm({...form, content: e.target.value})}
+                disabled={loading || !isStartForm}
+                placeholder="Напишите задание или объявление..."
+            />
+
+            {/* Тип задания */}
+            <FormControlLabel
+                control={
+                    <Switch
+                        checked={isAssignment}
+                        onChange={(e) => {
+                            if (!e.target.checked) {
+                                setForm({
+                                    ...form,
+                                    type: 'ANNOUNCEMENT',
+                                    dueAt: undefined,
+                                    maxScore: 0
+                                });
+                            } else {
+                                setForm({
+                                    ...form,
+                                    type: 'ASSIGNMENT_TEXT',
+                                    dueAt: form.dueAt,
+                                    maxScore: form.maxScore
+                                });
+                            }
+                        }}
+                        disabled={loading || !isStartForm}
+                    />
+                }
+                label="Это задание (не объявление)"
+            />
+
+            {isAssignment && (
+                <Stack direction={{xs: 'column', sm: 'row'}} spacing={2}>
+                    <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ru}>
+                        <DateTimePicker
+                            label="Дедлайн"
+                            value={form.dueAt ? parseISO(form.dueAt) : null}
+                            onChange={(date) => setForm({
+                                ...form,
+                                dueAt: date ? format(date, "yyyy-MM-dd'T'HH:mm") : ''
+                            })}
+                            disabled={loading || !isStartForm}
+                            minDateTime={new Date()}
+                            slotProps={{
+                                textField: {fullWidth: true}
+                            }}
+                        />
+                    </LocalizationProvider>
+                    <Stack direction="row" spacing={2}>
+                        <Slider
+                            value={form.maxScore}
+                            onChange={(_, newValue) => setForm({...form, maxScore: newValue as number})}
+                            disabled={loading || !isStartForm}
+                            min={0}
+                            max={100}
+                            step={5}
+                            valueLabelDisplay="auto"
+                            sx={{width: {xs: '100%', sm: 200}}}
+                        />
+                        <Typography>
+                            {form.maxScore} баллов
+                        </Typography>
+                    </Stack>
+
+                </Stack>
+            )}
+
+            <Button
+                variant="contained"
+                size="large"
+                onClick={handleSubmit}
+                disabled={
+                    loading ||
+                    !form.content.trim() ||
+                    !form.title.trim() ||
+                    step === 'DONE'
+                }
+                sx={{mt: 'auto'}}
+            >
+                {buttonText}
+            </Button>
+            {step === 'UPLOADING_FILES_ERROR' && (
+                <Button
+                    variant="outlined"
+                    size="large"
+                    onClick={saveWithoutFiles}
+                    disabled={loading}
+                    sx={{mt: 'auto'}}
+                >
+                    Сохранить без файлов
+                </Button>
+            )}
+        </Box>
+    );
+}

@@ -15,6 +15,8 @@ import {
 import { useRouter } from 'next/navigation';
 import {PORTAL_TITLE} from "@/constants";
 import {useEffect} from "react";
+import {normalizeApiError} from "@/utils/normalizeApiError";
+import {toLocaleDateTime} from "@/utils/dateTimeUtils";
 
 export default function Error({
                                   error,
@@ -29,13 +31,10 @@ export default function Error({
         router.back();
     };
 
-    const apiError = (error as any).response?.data || null;
-    const status: number = apiError?.status ?? 500;
-    const code: string = apiError?.error ?? 'UNKNOWN_ERROR';
-    const message: string =
-        apiError?.message ??
-        error.message ??
-        'Не удалось загрузить данные профиля';
+    const apiError = normalizeApiError(error);
+    const status: number = apiError.status;
+    const code: string = apiError.error;
+    const message: string = apiError.message;
 
     const isAuthError = status === 401 || status === 403;
 
@@ -137,15 +136,15 @@ export default function Error({
                             {message}
                         </Typography>
 
-                        {apiError?.path && (
-                            <Typography variant="body2" color="text.secondary">
-                                Путь запроса: <b>{apiError.path}</b>
-                            </Typography>
-                        )}
+                        {/*{apiError?.path && (*/}
+                        {/*    <Typography variant="body2" color="text.secondary">*/}
+                        {/*        Путь запроса: <b>{apiError.path}</b>*/}
+                        {/*    </Typography>*/}
+                        {/*)}*/}
 
                         {apiError?.timestamp && (
                             <Typography variant="caption" color="text.secondary">
-                                Время: {apiError.timestamp}
+                                Время: {toLocaleDateTime(apiError.timestamp)}
                             </Typography>
                         )}
 

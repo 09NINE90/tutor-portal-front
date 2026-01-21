@@ -131,6 +131,37 @@ export const theme = createTheme({
         },
     },
     components: {
+        MuiOutlinedInput: {
+            styleOverrides: {
+                input: {
+                    '&[type=number]': {
+                        MozAppearance: 'textfield',
+                        '&::-webkit-outer-spin-button, &::-webkit-inner-spin-button': {
+                            WebkitAppearance: 'none',
+                            margin: 0
+                        }
+                    }
+                }
+            }
+        },
+        MuiTooltip: {
+            styleOverrides: {
+                tooltip: {
+                    fontFamily: `'Raleway', sans-serif`,
+                    fontWeight: 300,
+                    fontSize: '0.8rem',
+                    padding: '6px 8px',
+                    borderRadius: '4px',
+                    maxWidth: '300px',
+                },
+            },
+            defaultProps: {
+                placement: 'top-start',
+                arrow: true,
+                enterDelay: 500,
+                leaveDelay: 200,
+            },
+        },
         MuiButton: {
             styleOverrides: {
                 root: {

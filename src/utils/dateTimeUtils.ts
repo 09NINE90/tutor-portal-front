@@ -18,7 +18,14 @@ export const toLocaleTime = (date: Date) => {
     })
 }
 
-export const toLocaleDateTime = (date: Date) => {
+export const formatDueAtUTC = (localString: string): string => {
+    if (!localString) return '';
+    const utcDate = new Date(localString + ':00');
+    return utcDate.toISOString();
+};
+
+export const toLocaleDateTime = (date: Date | undefined | null) => {
+    if (!date) return '';
     return new Date(date).toLocaleTimeString([], {
         year: 'numeric',
         month: '2-digit',
