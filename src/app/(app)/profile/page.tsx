@@ -3,16 +3,19 @@
 import React, {useEffect, useState} from 'react';
 import {usersApi} from '@/app/lib/apiClient';
 import {
-    Box,
+    Box, Button,
     Chip,
     Divider,
     Paper,
     Stack,
-    Typography
+    Typography, useMediaQuery
 } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import {toLocaleDate} from "@/utils/dateTimeUtils";
 import AvatarUpload from "@/app/(app)/profile/components/AvatarUpload";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import {useRouter} from "next/navigation";
+import {theme} from "@theme/theme";
 
 interface UserProfileResponse {
     id: string;
@@ -31,6 +34,9 @@ interface UploadResponse {
 }
 
 export default function ProfilePage() {
+    const router = useRouter();
+    const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+
     const [profileData, setProfileData] = useState<UserProfileResponse>({
         id: '',
         email: '',
@@ -99,6 +105,10 @@ export default function ProfilePage() {
         }
     };
 
+    const handleBack = () => {
+        router.back();
+    };
+
     const fullName = `${profileData.lastName} ${profileData.firstName} ${profileData.middleName || ''}`.trim();
 
     if (error) {
@@ -119,6 +129,27 @@ export default function ProfilePage() {
             bgcolor: 'background.default',
             py: {xs: 1, sm: 2, md: 4}
         }}>
+            {/* Кнопка Назад */}
+            <Button
+                onClick={handleBack}
+                startIcon={<ArrowBackIcon/>}
+                sx={{
+                    ml: 3,
+                    display: isMobile ? 'none' : null,
+                    position: 'absolute',
+                    color: 'text.secondary',
+                    borderColor: 'divider',
+                    '&:hover': {
+                        borderColor: 'primary.main',
+                        bgcolor: 'primary.50',
+                        color: 'primary.main'
+                    }
+                }}
+                variant="text"
+                size='large'
+            >
+                Назад
+            </Button>
             <Grid container justifyContent="center">
                 <Grid size={{xs: 12, sm: 10, md: 7}}>
                     {/* Главная карточка профиля */}

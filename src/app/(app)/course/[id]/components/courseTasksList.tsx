@@ -111,9 +111,18 @@ export default function CourseTasksList({tasks, tasksError, tasksLoading, setCre
                         {/* Заголовок и тип */}
                         <Stack direction="row" justifyContent="space-between" alignItems="flex-start"
                                sx={{mb: 2}}>
-                            <Typography variant="h5" sx={{fontWeight: 600}}>
-                                {task?.title || 'Без названия'}
-                            </Typography>
+                            <Tooltip title={task?.title || 'Без названия'}>
+                                <Typography variant="h5"
+                                            noWrap
+                                            sx={{
+                                                overflow: 'hidden',
+                                                textOverflow: 'ellipsis',
+                                                width: '100%',
+                                            }}
+                                >
+                                    {task?.title || 'Без названия'}
+                                </Typography>
+                            </Tooltip>
                             <Chip
                                 label={task.typeRu}
                                 size="small"
