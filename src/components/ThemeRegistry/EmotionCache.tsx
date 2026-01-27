@@ -91,7 +91,6 @@ export default function ThemeRegistry(props: { options: any; children: React.Rea
             <ThemeContext.Provider value={{mode, toggleTheme}}>
                 <ThemeProvider theme={mode === 'light' ? theme : darkTheme}>
                     <CssBaseline/>
-                    {/*<Snowfall snowflakeCount={50} speed={[0.5, 3]} color="white" style={{ position: 'fixed', width: '100vw', height: '100vh'}} />*/}
                     {children}
                 </ThemeProvider>
             </ThemeContext.Provider>

@@ -7,7 +7,7 @@ import ModalCourse from "@/app/(app)/courses/components/modalCourse";
 
 interface EmptyStateProps {
     isTutor: boolean;
-    refreshCourses: () => void;  // добавьте интерфейс
+    refreshCourses: () => void;
 }
 
 export default function EmptyState({isTutor, refreshCourses}: EmptyStateProps) {

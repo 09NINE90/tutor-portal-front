@@ -2,12 +2,8 @@
 
 import {useParams, useRouter} from "next/navigation";
 import {
-    Avatar,
     Box,
     Button,
-    Card,
-    CardContent,
-    Typography,
     useMediaQuery
 } from "@mui/material";
 import React, {useEffect, useState} from "react";
@@ -21,10 +17,10 @@ import CourseTasksList from "@/app/(app)/course/[id]/components/courseTasksList"
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import type {ApiError} from "@/types/apiError.interface";
 import CreateTaskModal from "@/app/(app)/course/[id]/components/CreateTaskModal";
+import CourseMembersList from "@/app/(app)/course/[id]/components/CourseMembersList";
+import CourseTitleBlock from "@/app/(app)/course/[id]/components/CourseTitleBlock";
 
-const DEFAULT_COURSE_IMAGE = "/course_default.png";
-
-export default function CoursePage() {
+const CoursePage = () => {
     const router = useRouter();
     const params = useParams();
     const id = params.id as string;
@@ -95,7 +91,6 @@ export default function CoursePage() {
         );
     }
 
-    const imageSrc = course.imageUrl || DEFAULT_COURSE_IMAGE;
 
     return (
         <Box
@@ -105,7 +100,6 @@ export default function CoursePage() {
                 pt: {xs: 2, md: 4}
             }}
         >
-            {/* Кнопка Назад */}
             <Button
                 onClick={handleBack}
                 startIcon={<ArrowBackIcon/>}
@@ -127,64 +121,36 @@ export default function CoursePage() {
                 Назад
             </Button>
             <Box sx={{maxWidth: {xs: '100%', sm: '80%'}, mx: 'auto', px: {xs: 2, md: 4}}}>
-                {/* Основной блок курса */}
-                <Card
-                    elevation={0}
-                    sx={{
-                        borderRadius: 3,
-                        overflow: 'hidden',
-                        bgcolor: 'background.paper',
-                        boxShadow: 2
-                    }}
-                >
-                    {/* Изображение курса */}
-                    <Box sx={{position: 'relative', height: {xs: 200, md: 320}}}>
-                        <Avatar
-                            src={imageSrc}
-                            variant="square"
-                            sx={{
-                                width: '100%',
-                                height: '100%',
-                                bgcolor: 'primary.main',
-                            }}
-                        >
-                            {course.title}
-                        </Avatar>
-                    </Box>
-
-                    {/* Контент курса */}
-                    <CardContent sx={{p: {xs: 3, md: 4}}}>
-                        <Typography
-                            variant={isMobile ? "h5" : "h4"}
-                            component="h1"
-                            gutterBottom
-                            sx={{
-                                fontWeight: 700,
-                                color: 'text.primary',
-                                mb: 2
-                            }}
-                        >
-                            {course.title}
-                        </Typography>
-
-                        <Typography
-                            variant="body1"
-                            color="text.secondary"
-                            sx={{
-                                lineHeight: 1.6,
-                                fontSize: {xs: '1rem', md: '1.1rem'}
-                            }}
-                        >
-                            {course.description}
-                        </Typography>
-                    </CardContent>
-                </Card>
-                <CourseTasksList
-                    tasks={tasks}
-                    tasksError={tasksError}
-                    tasksLoading={tasksLoading}
-                    setCreateTaskOpen={setCreateTaskOpen}
+                <CourseTitleBlock
+                    isMobile={isMobile}
+                    course={course}
                 />
+                <Box sx={{
+                    display: 'flex',
+                    flexDirection: { xs: 'column', lg: 'row' },
+                    gap: 4,
+                    mt: 4,
+                }}>
+                    <Box sx={{
+                        width: { xs: '100%', lg: '25%' },
+                        flexShrink: 0,
+                        height: { xs: 'auto', lg: '100%' }
+                    }}>
+                        <CourseMembersList courseId={id} />
+                    </Box>
+                    <Box sx={{
+                        flex: 1,
+                        width: { xs: '100%', lg: '70%' },
+                        height: { xs: 'auto', lg: '100%' }
+                    }}>
+                        <CourseTasksList
+                            tasks={tasks}
+                            tasksError={tasksError}
+                            tasksLoading={tasksLoading}
+                            setCreateTaskOpen={setCreateTaskOpen}
+                        />
+                    </Box>
+                </Box>
                 <CreateTaskModal
                     open={createTaskOpen}
                     setOpen={setCreateTaskOpen}
@@ -194,4 +160,6 @@ export default function CoursePage() {
             </Box>
         </Box>
     );
-}
+};
+
+export default CoursePage;

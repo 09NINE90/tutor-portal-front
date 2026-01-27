@@ -59,6 +59,7 @@ export default function CourseTasksList({tasks, tasksError, tasksLoading, setCre
                         px: 4,
                         gap: 3,
                         width: '100%',
+                        overflow: 'hidden'
                     }}>
                     <Typography color="text.secondary" variant="h6">
                         Заданий пока нет
@@ -72,9 +73,8 @@ export default function CourseTasksList({tasks, tasksError, tasksLoading, setCre
                         variant="contained"
                         onClick={() => setCreateTaskOpen(true)}
                         sx={{
+                            px: 2,
                             width: {xs: "100%", sm: "auto"},
-                            px: 4,
-                            py: 1.5,
                             fontSize: '1.1rem'
                         }}
                     >
@@ -87,18 +87,16 @@ export default function CourseTasksList({tasks, tasksError, tasksLoading, setCre
     }
 
     return (
-        <Box sx={{mt: 4}}>
+        <Box sx={{width: '100%'}}>
             <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{mb: 3}}>
-                <Typography variant="h5" color="text.primary" sx={{fontWeight: 600}}>
+                <Typography variant="h5" color="text.primary">
                     Задания ({tasks.length})
                 </Typography>
                 <Button
                     variant="contained"
                     onClick={() => setCreateTaskOpen(true)}
                     sx={{
-                        display: 'block',
-                        px: 4,
-                        py: 1.5,
+                        px: 2,
                         fontSize: '1.1rem'
                     }}
                 >
@@ -106,9 +104,8 @@ export default function CourseTasksList({tasks, tasksError, tasksLoading, setCre
                 </Button>
             </Stack>
             {tasks.map((task) => (
-                <Card key={task.id} sx={{mb: 3, bgcolor: 'background.paper'}}>
+                <Card key={task.id} sx={{mb: 3}}>
                     <CardContent sx={{p: {xs: 3, md: 4}}}>
-                        {/* Заголовок и тип */}
                         <Stack direction="row" justifyContent="space-between" alignItems="flex-start"
                                sx={{mb: 2}}>
                             <Tooltip title={task?.title || 'Без названия'}>
@@ -130,17 +127,14 @@ export default function CourseTasksList({tasks, tasksError, tasksLoading, setCre
                             />
                         </Stack>
 
-                        {/* Дата */}
                         <Typography variant="body2" color="text.secondary" sx={{mb: 2}}>
                             {toLocaleDateTime(task.createdAt)}
                         </Typography>
 
-                        {/* Текст задания */}
                         <Typography variant="body1" sx={{mb: 3, lineHeight: 1.6, whiteSpace: 'pre-line'}}>
                             {task.body}
                         </Typography>
 
-                        {/* Дедлайн */}
                         {task.dueAt && (
                             <Chip
                                 label={`До ${toLocaleDateTime(task.dueAt)}`}
@@ -158,11 +152,10 @@ export default function CourseTasksList({tasks, tasksError, tasksLoading, setCre
                             />
                         )}
 
-                        {/* Файлы */}
                         {task.files && task.files.length > 0 && (
                             <Stack direction={{xs: 'column', md: 'row'}} flexWrap="wrap" spacing={1} sx={{mb: 2}}>
                                 {task.files.map((file) => (
-                                    <Tooltip title={file.fileName}>
+                                    <Tooltip key={file.id} title={file.fileName}>
                                         <Button
                                             key={file.id}
                                             href={file.fileUrl}
@@ -180,7 +173,6 @@ export default function CourseTasksList({tasks, tasksError, tasksLoading, setCre
                             </Stack>
                         )}
 
-                        {/* Максимальный балл */}
                         {task.maxScore && (
                             <Typography variant="body2" color="text.secondary">
                                 Максимум: {task.maxScore} баллов
