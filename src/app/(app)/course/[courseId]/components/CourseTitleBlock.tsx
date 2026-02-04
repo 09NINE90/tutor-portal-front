@@ -27,7 +27,10 @@ const CourseTitleBlock = ({isMobile, course}: Props) => {
                     sx={{
                         width: '100%',
                         height: '100%',
-                        bgcolor: 'primary.main',
+                        '& img': {
+                            objectFit: 'cover',
+                            objectPosition: 'center 10%',
+                        },
                     }}
                 >
                     {course.title}

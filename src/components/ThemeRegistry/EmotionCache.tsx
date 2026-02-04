@@ -8,6 +8,9 @@ import CssBaseline from '@mui/material/CssBaseline';
 import {theme} from '@theme/theme';
 import {createContext, useContext} from 'react';
 import {darkTheme} from "@theme/darkTheme";
+import {Box, Container, Divider, Stack, Typography} from "@mui/material";
+import {PORTAL_TITLE} from "@/constants";
+import Footer from "@/components/utils/Footer";
 
 type ThemeMode = 'light' | 'dark';
 
@@ -28,6 +31,7 @@ export function useThemeCustom() {
 
 export default function ThemeRegistry(props: { options: any; children: React.ReactNode }) {
     const {options, children} = props;
+
     const [{cache, flush}] = useState(() => {
         const cache = createCache(options);
         cache.compat = true;
@@ -92,6 +96,7 @@ export default function ThemeRegistry(props: { options: any; children: React.Rea
                 <ThemeProvider theme={mode === 'light' ? theme : darkTheme}>
                     <CssBaseline/>
                     {children}
+                    <Footer/>
                 </ThemeProvider>
             </ThemeContext.Provider>
         </CacheProvider>

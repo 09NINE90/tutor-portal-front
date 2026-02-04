@@ -12,8 +12,8 @@ import {
     Refresh,
     ErrorOutline,
 } from '@mui/icons-material';
-import {useRouter} from 'next/navigation';
-import {PORTAL_TITLE} from "@/constants";
+import {usePathname, useRouter, useSearchParams} from 'next/navigation';
+import {LOGIN_REDIRECT, PORTAL_TITLE} from "@/constants";
 import {useEffect} from "react";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import {toLocaleDateTime} from "@/utils/dateTimeUtils";
@@ -27,6 +27,7 @@ export default function Error({
     reset: () => void;
 }) {
     const router = useRouter();
+    const pathname = usePathname()
 
     const apiError = normalizeApiError(error);
     const status: number = apiError.status;
@@ -41,14 +42,14 @@ export default function Error({
 
     const reLogin = () => {
         deleteAccessToken()
+        localStorage.setItem(LOGIN_REDIRECT, pathname || '/courses');
         router.push('/auth/login');
     }
 
     useEffect(() => {
         if (status === 401) {
+            localStorage.setItem(LOGIN_REDIRECT, pathname || '/courses');
             router.push('/auth/login');
-        } else {
-            return;
         }
     }, [status]);
 

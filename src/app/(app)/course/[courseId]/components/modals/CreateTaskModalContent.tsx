@@ -17,12 +17,14 @@ import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
 import {ru} from 'date-fns/locale';
 import React, {useEffect, useState,} from 'react';
 import {taskApi} from '@/app/lib/apiClient';
-import type {CreateTaskRqDto, TaskDto, TaskType} from '@/types/task.interface';
-import {FileUploadArea} from "@/app/(app)/course/[id]/components/FileUploadArea";
+import {type CreateTaskRqDto, emptyCreateTaskRqDto, type TaskDto, type TaskType} from '@/types/task.interface';
+import {FileUploadArea} from "@/app/(app)/course/[courseId]/components/FileUploadArea";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import type {ApiError} from "@/types/apiError.interface";
 import {format, parseISO} from "date-fns";
 import {formatDueAtUTC} from "@/utils/dateTimeUtils";
+import {getPointByValue} from "@/utils/textUtils";
+import CustomSlider from "@/components/utils/CustomSlider";
 
 interface Props {
     courseId: string;
@@ -35,13 +37,7 @@ type Step = 'IDLE' | 'CREATING_TASK' | 'CREATING_TASK_ERROR' | 'UPLOADING_FILES'
 export default function CreateTaskModalContent({courseId, onClose, onSuccess}: Props) {
     const [step, setStep] = useState<Step>('IDLE');
     const [taskId, setTaskId] = useState<string | null>(null);
-    const [form, setForm] = useState<CreateTaskRqDto>({
-        title: '',
-        content: '',
-        type: 'ANNOUNCEMENT' as TaskType,
-        dueAt: '',
-        maxScore: 0,
-    });
+    const [form, setForm] = useState<CreateTaskRqDto>(emptyCreateTaskRqDto);
     const [files, setFiles] = useState<File[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<ApiError | null>(null);
@@ -101,7 +97,8 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
                 content: form.content.trim(),
                 type: form.type,
                 ...(form.dueAt && {dueAt: formatDueAtUTC(form.dueAt)}),
-                maxScore: form.maxScore > 0 ? Number(form.maxScore) : 0
+                maxScore: form.requiresGrading ? Number(form.maxScore) : null,
+                requiresGrading: form.requiresGrading
             };
 
             setUploadProgress(20);
@@ -195,7 +192,6 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
                 label="Текст задания"
                 multiline
                 rows={4}
-                maxRows={8}
                 fullWidth
                 required
                 value={form.content}
@@ -230,10 +226,13 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
                     />
                 }
                 label="Это задание (не объявление)"
+                sx={{
+                    color: (theme) => theme.palette.text.primary
+                }}
             />
 
             {isAssignment && (
-                <Stack direction={{xs: 'column', sm: 'row'}} spacing={2}>
+                <Stack direction='column' spacing={2}>
                     <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ru}>
                         <DateTimePicker
                             label="Дедлайн"
@@ -249,22 +248,37 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
                             }}
                         />
                     </LocalizationProvider>
-                    <Stack direction="row" spacing={2}>
-                        <Slider
-                            value={form.maxScore}
-                            onChange={(_, newValue) => setForm({...form, maxScore: newValue as number})}
-                            disabled={loading || !isStartForm}
-                            min={0}
-                            max={100}
-                            step={5}
-                            valueLabelDisplay="auto"
-                            sx={{width: {xs: '100%', sm: 200}}}
+                    <Stack>
+                        <FormControlLabel
+                            control={
+                                <Switch
+                                    checked={form.requiresGrading}
+                                    onChange={(e) => {
+                                        setForm({
+                                            ...form,
+                                            requiresGrading: e.target.checked,
+                                            maxScore: e.target.checked ? 50 : 0
+                                        });
+                                    }}
+                                    disabled={loading || !isStartForm}
+                                />
+                            }
+                            label="Задание с оценкой"
+                            sx={{
+                                color: (theme) => theme.palette.text.primary
+                            }}
                         />
-                        <Typography>
-                            {form.maxScore} баллов
-                        </Typography>
+                        {isAssignment && form.requiresGrading && (
+                        <Stack direction="column" spacing={2} alignItems="start">
+                            <Typography color="text.primary">Максимум: {getPointByValue(form.maxScore ?? 1)}</Typography>
+                            <CustomSlider
+                                value={form.maxScore}
+                                setValue={(newValue) => setForm({...form, maxScore: newValue as number})}
+                                label={getPointByValue(form.maxScore ?? 1)}
+                            />
+                        </Stack>
+                        )}
                     </Stack>
-
                 </Stack>
             )}
 

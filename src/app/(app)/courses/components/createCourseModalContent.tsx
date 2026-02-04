@@ -1,6 +1,6 @@
 import {Box, Button, TextField, IconButton, Typography, Skeleton} from "@mui/material";
 import React, {useState, useCallback} from "react";
-import {coursesApi} from "@/app/lib/apiClient";
+import {courseApi} from "@/app/lib/apiClient";
 import ImageIcon from '@mui/icons-material/Image';
 import CloseIcon from '@mui/icons-material/Close';
 
@@ -47,7 +47,7 @@ export default function CreateCourseModalContent({
         }
 
         try {
-            await coursesApi.post('/create', formData, {
+            await courseApi.post('/create', formData, {
                 headers: {'Content-Type': 'multipart/form-data'}
             });
 
@@ -88,7 +88,6 @@ export default function CreateCourseModalContent({
                 label="Описание курса"
                 multiline
                 rows={4}
-                maxRows={8}
                 fullWidth
                 required
                 value={courseDescription}
@@ -239,7 +238,7 @@ function ImageUploadArea({image, onImageChange, disabled, uploading, handleImage
                                 '&:hover': {bgcolor: 'rgba(0,0,0,0.9)'}
                             }}
                         >
-                            <CloseIcon />
+                            <CloseIcon/>
                         </IconButton>
 
                         {uploading && (
@@ -263,7 +262,7 @@ function ImageUploadArea({image, onImageChange, disabled, uploading, handleImage
                     </>
                 ) : (
                     <>
-                        <ImageIcon sx={{fontSize: 48, color: 'grey.400', mb: 1}} />
+                        <ImageIcon sx={{fontSize: 48, color: 'grey.400', mb: 1}}/>
                         <Typography variant="h6" color="text.secondary">
                             {dragActive ? 'Отпустите изображение' : 'Перетащите изображение сюда'}
                         </Typography>

@@ -1,0 +1,49 @@
+import {Box, Button, useMediaQuery} from "@mui/material";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import React from "react";
+import {useRouter} from "next/navigation";
+import {theme} from "@theme/theme";
+
+const PageContainer = ({children}: any) => {
+
+    const router = useRouter();
+    const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+
+    const handleBack = () => {
+        router.back();
+    };
+
+    return (
+        <Box
+            sx={{
+                minHeight: '100vh',
+                bgcolor: 'background.default',
+                pt: {xs: 1, sm: 2, md: 4}
+            }}
+        >
+            <Button
+                onClick={handleBack}
+                startIcon={<ArrowBackIcon/>}
+                sx={{
+                    ml: 3,
+                    display: isMobile ? 'none' : null,
+                    position: 'absolute',
+                    color: 'text.secondary',
+                    borderColor: 'divider',
+                    '&:hover': {
+                        borderColor: 'primary.main',
+                        bgcolor: 'primary.50',
+                        color: 'primary.main'
+                    }
+                }}
+                variant="text"
+                size='large'
+            >
+                Назад
+            </Button>
+            {children}
+        </Box>
+    );
+};
+
+export default PageContainer;
