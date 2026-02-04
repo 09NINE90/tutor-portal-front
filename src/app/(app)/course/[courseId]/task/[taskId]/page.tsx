@@ -1,0 +1,122 @@
+'use client';
+
+import PageContainer from "@/components/PageContainer";
+import {useParams} from "next/navigation";
+import {Box, Card, CardContent, Divider, Stack, Typography} from "@mui/material";
+import React, {useEffect, useState} from "react";
+import {taskApi} from "@/app/lib/apiClient";
+import {
+    emptyTaskWithAccess,
+    type TaskWithAccess
+} from "@/types/task.interface";
+import FileButton from "@/components/utils/FileButton";
+import DueAtText from "@/app/(app)/course/[courseId]/task/[taskId]/components/DueAtText";
+import MaxScoreText from "@/app/(app)/course/[courseId]/task/[taskId]/components/MaxScoreText";
+import TaskPageSkeleton from "@/app/(app)/course/[courseId]/task/[taskId]/components/skeletons/TaskPageSkeleton";
+import SubmitTask from "@/app/(app)/course/[courseId]/task/[taskId]/components/SubmitTask";
+import {isTask} from "@/utils/taskUtils";
+import Submissions from "@/app/(app)/course/[courseId]/task/[taskId]/components/submissions/Submissions";
+
+const TaskPage = () => {
+    const params = useParams();
+    const courseId = params.courseId as string;
+    const taskId = params.taskId as string;
+
+    const [error, setError] = useState<any>(null);
+    const [loading, setLoading] = useState(true);
+    const [pageData, setPageData] = useState<TaskWithAccess>(emptyTaskWithAccess);
+    const [hasSubmission, setHasSubmission] = useState<boolean>(false);
+
+    const refreshTask = async () => {
+        if (!taskId || !courseId) return;
+
+        try {
+            setError(null);
+            setLoading(true);
+            const res = await taskApi.get<TaskWithAccess>(
+                `/course/${courseId}/tasks/${taskId}`
+            );
+            setPageData(res.data);
+            setHasSubmission(res.data.submissions.length > 0);
+        } catch (err) {
+            setError(err);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleSubmissionSuccess = () => {
+        refreshTask();
+    };
+
+    useEffect(() => {
+        refreshTask();
+    }, [courseId, taskId]);
+
+    if (error) throw error;
+    if (loading) return <TaskPageSkeleton/>;
+
+    return (
+        <PageContainer>
+            <Box sx={{
+                display: "flex",
+                flexDirection: "column",
+                maxWidth: {xs: '100%', sm: '80%'},
+                mx: 'auto',
+                px: {xs: 2, md: 4},
+                gap: {xs: 1, md: 3}
+            }}>
+                <Card
+                    sx={{
+                        overflow: 'hidden',
+                    }}
+                >
+                    <CardContent sx={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        p: {xs: 3, md: 4},
+                        gap: 3
+                    }}>
+                        <Typography variant="h3" color="textPrimary">
+                            {pageData.task.title}
+                        </Typography>
+                        <Typography variant="body1" color="textPrimary">
+                            {pageData.task.body}
+                        </Typography>
+
+                        <Divider sx={{my: 1}}/>
+
+                        <DueAtText task={pageData.task}/>
+
+                        <MaxScoreText task={pageData.task}/>
+
+                        {pageData.task.files && (
+                            <Stack direction="column" spacing={2}>
+                                <Typography variant="body2" color="textSecondary">
+                                    Приложенные файлы:
+                                </Typography>
+                                <Stack direction={{xs: 'column', md: 'row'}} flexWrap="wrap" spacing={1} sx={{mb: 2}}>
+                                    {pageData.task.files.map((file) => (
+                                        <FileButton key={file.id} file={file}/>
+                                    ))}
+                                </Stack>
+                            </Stack>
+                        )}
+                    </CardContent>
+                </Card>
+                {!pageData.isTutor && isTask(pageData.task) && !hasSubmission && (
+                    <SubmitTask
+                        taskId={taskId}
+                        courseId={courseId}
+                        onSuccess={handleSubmissionSuccess}
+                    />
+                )}
+                {hasSubmission && (
+                    <Submissions taskData={pageData}/>
+                )}
+            </Box>
+        </PageContainer>
+    )
+};
+
+export default TaskPage;

@@ -46,6 +46,7 @@ const LandingPage = () => {
                             <Typography
                                 variant="h1"
                                 fontWeight={800}
+                                color='textPrimary'
                                 sx={{
                                     fontSize: {xs: '2.8rem', md: '4.5rem', lg: '5.5rem'},
                                     lineHeight: 1.1,
@@ -131,6 +132,7 @@ const LandingPage = () => {
                     <Typography
                         variant="h3"
                         align="center"
+                        color='textPrimary'
                         sx={{fontWeight: 700, mb: 8}}
                     >
                         Почему выбирают {PORTAL_TITLE}?
@@ -194,6 +196,7 @@ const LandingPage = () => {
                     <Typography
                         variant="h3"
                         align="center"
+                        color='textPrimary'
                         sx={{fontWeight: 700, mb: 8}}
                     >
                         Создать курс за 3 шага
@@ -295,24 +298,6 @@ const LandingPage = () => {
                             Создать аккаунт бесплатно
                         </Button>
                     </Paper>
-                </Container>
-            </Box>
-
-            {/* Footer */}
-            <Box sx={{py: 6, bgcolor: 'background.paper', borderTop: 1, borderColor: 'divider'}}>
-                <Container maxWidth="lg">
-                    <Stack spacing={2} alignItems="center">
-                        <Typography variant="h6" fontWeight={600}>
-                            {PORTAL_TITLE}
-                        </Typography>
-                        <Typography variant="body2" color="text.secondary">
-                            © 2026 {PORTAL_TITLE}. Все права защищены. Разработано в России.
-                        </Typography>
-                        <Divider sx={{width: 200}}/>
-                        <Typography variant="caption" color="text.secondary">
-                            Powered by @razumoff
-                        </Typography>
-                    </Stack>
                 </Container>
             </Box>
         </Box>

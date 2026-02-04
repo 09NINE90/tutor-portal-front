@@ -1,5 +1,5 @@
 import {createTheme} from '@mui/material/styles';
-import {raleway} from "@theme/theme";
+import {montserrat} from "@theme/theme";
 
 declare module '@mui/material/styles' {
     interface Palette {
@@ -61,7 +61,7 @@ export const darkTheme = createTheme({
         },
     },
     typography: {
-        fontFamily: raleway.style.fontFamily,
+        fontFamily: montserrat.style.fontFamily,
         h1: {
             fontSize: '3rem',
             fontWeight: 700,
@@ -135,7 +135,7 @@ export const darkTheme = createTheme({
         MuiTooltip: {
             styleOverrides: {
                 tooltip: {
-                    fontFamily: `'Raleway', sans-serif`,
+                    fontFamily: montserrat.style.fontFamily,
                     fontWeight: 300,
                     fontSize: '0.8rem',
                     padding: '6px 8px',

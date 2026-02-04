@@ -17,12 +17,14 @@ import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
 import {ru} from 'date-fns/locale';
 import React, {useEffect, useState,} from 'react';
 import {taskApi} from '@/app/lib/apiClient';
-import type {CreateTaskRqDto, TaskDto, TaskType} from '@/types/task.interface';
-import {FileUploadArea} from "@/app/(app)/course/[id]/components/FileUploadArea";
+import {type CreateTaskRqDto, emptyCreateTaskRqDto, type TaskDto, type TaskType} from '@/types/task.interface';
+import {FileUploadArea} from "@/app/(app)/course/[courseId]/components/FileUploadArea";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import type {ApiError} from "@/types/apiError.interface";
 import {format, parseISO} from "date-fns";
 import {formatDueAtUTC} from "@/utils/dateTimeUtils";
+import {getPointByValue} from "@/utils/textUtils";
+import CustomSlider from "@/components/utils/CustomSlider";
 
 interface Props {
     courseId: string;
@@ -35,13 +37,7 @@ type Step = 'IDLE' | 'CREATING_TASK' | 'CREATING_TASK_ERROR' | 'UPLOADING_FILES'
 export default function CreateTaskModalContent({courseId, onClose, onSuccess}: Props) {
     const [step, setStep] = useState<Step>('IDLE');
     const [taskId, setTaskId] = useState<string | null>(null);
-    const [form, setForm] = useState<CreateTaskRqDto>({
-        title: '',
-        content: '',
-        type: 'ANNOUNCEMENT' as TaskType,
-        dueAt: '',
-        maxScore: 0,
-    });
+    const [form, setForm] = useState<CreateTaskRqDto>(emptyCreateTaskRqDto);
     const [files, setFiles] = useState<File[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<ApiError | null>(null);
@@ -52,55 +48,67 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
         setFiles(prev => prev.filter((_, i) => i !== index));
     };
 
+    const uploadFiles = async () => {
+        if (!taskId || files.length === 0) return;
+
+        setStep('UPLOADING_FILES');
+        setLoading(true);
+        setError(null);
+
+        const formData = new FormData();
+        files.forEach(file => formData.append('files', file));
+        setUploadProgress(50);
+
+        try {
+            await taskApi.post(`/${taskId}/files`, formData, {
+                headers: {'Content-Type': 'multipart/form-data'}
+            });
+            setUploadProgress(100);
+            setStep('DONE');
+            onSuccess?.();
+            onClose();
+        } catch (err) {
+            setError(normalizeApiError(err));
+            setStep('UPLOADING_FILES_ERROR');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+
     const handleSubmit = async () => {
-        if (!form.content.trim()) return;
-        if (!form.title.trim()) return;
+        if (!form.content.trim() || !form.title.trim()) return;
+
+        if (taskId && step === 'UPLOADING_FILES_ERROR') {
+            await uploadFiles();
+            return;
+        }
+
+        if (step !== 'IDLE') return;
 
         setError(null);
         setUploadProgress(0);
+        setStep('CREATING_TASK');
+        setLoading(true);
 
         try {
-            if (!taskId) {
-                setStep('CREATING_TASK');
-                setLoading(true);
-                const payload: CreateTaskRqDto = {
-                    title: form.title.trim(),
-                    content: form.content.trim(),
-                    type: form.type,
-                    ...(form.dueAt && {dueAt: formatDueAtUTC(form.dueAt)}),
-                    maxScore: form.maxScore > 0 ? Number(form.maxScore) : 0
-                };
+            const payload: CreateTaskRqDto = {
+                title: form.title.trim(),
+                content: form.content.trim(),
+                type: form.type,
+                ...(form.dueAt && {dueAt: formatDueAtUTC(form.dueAt)}),
+                maxScore: form.requiresGrading ? Number(form.maxScore) : null,
+                requiresGrading: form.requiresGrading
+            };
 
-                setUploadProgress(20);
+            setUploadProgress(20);
 
-                const taskResponse = await taskApi.post<TaskDto>(`/${courseId}`, payload);
-                setTaskId(taskResponse.data.id);
-                setUploadProgress(40);
-            }
-
-            if (files.length > 0) {
-                setStep('UPLOADING_FILES');
-                setLoading(true);
-                const formData = new FormData();
-                files.forEach(file => formData.append('files', file));
-
-                setUploadProgress(50);
-                await taskApi.post(`/${taskId}/files`, formData, {
-                    headers: {'Content-Type': 'multipart/form-data'}
-                });
-                setUploadProgress(100);
-            }
-
-            setStep('DONE');
-            onSuccess?.()
-            onClose()
+            const taskResponse = await taskApi.post<TaskDto>(`/${courseId}`, payload);
+            setTaskId(taskResponse.data.id);
+            setUploadProgress(40);
         } catch (err) {
             setError(normalizeApiError(err));
-            if (!taskId) {
-                setStep('CREATING_TASK_ERROR');
-            } else {
-                setStep('UPLOADING_FILES_ERROR');
-            }
+            setStep('CREATING_TASK_ERROR');
         } finally {
             setLoading(false);
         }
@@ -112,18 +120,26 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
     }
 
     useEffect(() => {
-        if (loading) {
-            if (step === 'CREATING_TASK') {
-                setButtonText('Создаём задание...');
-            } else if (step === 'UPLOADING_FILES') {
-                setButtonText('Загружаем файлы...');
+        if (taskId && step === 'CREATING_TASK') {
+            if (files.length === 0) {
+                saveWithoutFiles();
+            } else {
+                uploadFiles();
             }
+        }
+    }, [taskId, step, files.length]);
+
+    useEffect(() => {
+        if (loading) {
+            setButtonText(step === 'CREATING_TASK' ? 'Создаём задание...' : 'Загружаем файлы...');
         } else if (step === 'UPLOADING_FILES_ERROR') {
             setButtonText('Повторить загрузку файлов');
         } else if (step === 'CREATING_TASK_ERROR') {
-            setButtonText('Повторить запрос на создание задания');
-        } else if (!taskId && step === 'IDLE') {
+            setButtonText('Повторить создание');
+        } else if (step === 'IDLE') {
             setButtonText('Создать задание');
+        } else if (taskId && !loading) {
+            setButtonText('Готово!');
         }
     }, [step, taskId, loading]);
 
@@ -159,7 +175,7 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
 
             {taskId && (
                 <Alert severity="success" variant="outlined">
-                    Задание создано успешно! Ожадание загружки файлов..
+                    Задание создано! {files.length > 0 ? 'Загружаем файлы...' : 'Готово!'}
                 </Alert>
             )}
             <TextField
@@ -176,7 +192,6 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
                 label="Текст задания"
                 multiline
                 rows={4}
-                maxRows={8}
                 fullWidth
                 required
                 value={form.content}
@@ -211,10 +226,13 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
                     />
                 }
                 label="Это задание (не объявление)"
+                sx={{
+                    color: (theme) => theme.palette.text.primary
+                }}
             />
 
             {isAssignment && (
-                <Stack direction={{xs: 'column', sm: 'row'}} spacing={2}>
+                <Stack direction='column' spacing={2}>
                     <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ru}>
                         <DateTimePicker
                             label="Дедлайн"
@@ -230,22 +248,37 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
                             }}
                         />
                     </LocalizationProvider>
-                    <Stack direction="row" spacing={2}>
-                        <Slider
-                            value={form.maxScore}
-                            onChange={(_, newValue) => setForm({...form, maxScore: newValue as number})}
-                            disabled={loading || !isStartForm}
-                            min={0}
-                            max={100}
-                            step={5}
-                            valueLabelDisplay="auto"
-                            sx={{width: {xs: '100%', sm: 200}}}
+                    <Stack>
+                        <FormControlLabel
+                            control={
+                                <Switch
+                                    checked={form.requiresGrading}
+                                    onChange={(e) => {
+                                        setForm({
+                                            ...form,
+                                            requiresGrading: e.target.checked,
+                                            maxScore: e.target.checked ? 50 : 0
+                                        });
+                                    }}
+                                    disabled={loading || !isStartForm}
+                                />
+                            }
+                            label="Задание с оценкой"
+                            sx={{
+                                color: (theme) => theme.palette.text.primary
+                            }}
                         />
-                        <Typography>
-                            {form.maxScore} баллов
-                        </Typography>
+                        {isAssignment && form.requiresGrading && (
+                        <Stack direction="column" spacing={2} alignItems="start">
+                            <Typography color="text.primary">Максимум: {getPointByValue(form.maxScore ?? 1)}</Typography>
+                            <CustomSlider
+                                value={form.maxScore}
+                                setValue={(newValue) => setForm({...form, maxScore: newValue as number})}
+                                label={getPointByValue(form.maxScore ?? 1)}
+                            />
+                        </Stack>
+                        )}
                     </Stack>
-
                 </Stack>
             )}
 

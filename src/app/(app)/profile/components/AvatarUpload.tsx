@@ -122,7 +122,7 @@ export default function AvatarUpload({
                 )}
 
                 <Avatar
-                    src={avatarUrl || ''}
+                    src={avatarUrl || "/profile.jpg"}
                     onLoad={handleImageLoad}
                     sx={{
                         width: sizes[size].width,

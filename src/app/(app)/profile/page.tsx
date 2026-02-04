@@ -8,11 +8,12 @@ import {
     Divider,
     Paper,
     Stack,
-    Typography
+    Typography,
 } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import {toLocaleDate} from "@/utils/dateTimeUtils";
 import AvatarUpload from "@/app/(app)/profile/components/AvatarUpload";
+import PageContainer from "@/components/PageContainer";
 
 interface UserProfileResponse {
     id: string;
@@ -114,14 +115,9 @@ export default function ProfilePage() {
     }
 
     return (
-        <Box sx={{
-            minHeight: '100%',
-            bgcolor: 'background.default',
-            py: {xs: 1, sm: 2, md: 4}
-        }}>
+        <PageContainer>
             <Grid container justifyContent="center">
                 <Grid size={{xs: 12, sm: 10, md: 7}}>
-                    {/* Главная карточка профиля */}
                     <Paper
                         elevation={4}
                         sx={{
@@ -198,6 +194,6 @@ export default function ProfilePage() {
                     </Paper>
                 </Grid>
             </Grid>
-        </Box>
+        </PageContainer>
     );
 }
