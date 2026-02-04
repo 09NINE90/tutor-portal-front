@@ -20,6 +20,7 @@ import {ru} from "date-fns/locale";
 import {format, parseISO} from "date-fns";
 import {LocalizationProvider} from "@mui/x-date-pickers/LocalizationProvider";
 import {DatePicker} from "@mui/x-date-pickers";
+import {LOGIN_REDIRECT} from "@/constants";
 
 type FieldErrors = {
     email?: string[];
@@ -64,7 +65,11 @@ export default function RegisterPage() {
                 {withCredentials: true}
             );
             setAccessToken(res.data.accessToken ?? null);
-            router.push('/courses');
+
+            const redirectPath = localStorage.getItem(LOGIN_REDIRECT) || '/courses';
+            localStorage.removeItem(LOGIN_REDIRECT);
+
+            router.push(redirectPath);
         } catch (err) {
             const data = normalizeApiError(err);
             if (data?.error === 'VALIDATION_ERROR' && data.fieldErrors) {

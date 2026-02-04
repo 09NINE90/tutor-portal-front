@@ -44,8 +44,8 @@ export function FileUploadArea({files, onFilesChange, onRemoveFile, maxFiles, di
                     p: 3,
                     textAlign: 'center',
                     cursor: disabled ? 'default' : 'pointer',
-                    bgcolor: dragActive ? 'action.hover' : 'grey.50',
-                    minHeight: 120,
+                    bgcolor: dragActive ? 'action.hover' : 'background.default',
+                    minHeight: 'fit-content',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: 1,
@@ -56,7 +56,7 @@ export function FileUploadArea({files, onFilesChange, onRemoveFile, maxFiles, di
                 <Typography variant="body1" color="text.secondary">
                     {dragActive ? 'Отпустите файлы' : 'Перетащите файлы сюда'}
                 </Typography>
-                <Typography variant="caption" color="grey.600">
+                <Typography variant="caption" color="text.secondary">
                     или кликните (макс. {maxFiles} файлов, PDF/DOC/JPG/PNG)
                 </Typography>
                 <Typography variant="caption" color={files.length >= maxFiles ? 'error.main' : 'success.main'}>
@@ -78,7 +78,7 @@ export function FileUploadArea({files, onFilesChange, onRemoveFile, maxFiles, di
             {files.length > 0 && (
                 <Stack direction="row" flexWrap="wrap" gap={1}>
                     {files.map((file, index) => (
-                        <Tooltip title={file.name}>
+                        <Tooltip key={index} title={file.name}>
                             <Chip
                                 key={index}
                                 label={`${truncateText(file.name, 25)} (${(file.size / 1024).toFixed(0)}KB`}

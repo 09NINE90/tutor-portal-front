@@ -2,7 +2,7 @@
 
 import Modal from '@/components/Modal';
 import React from 'react';
-import CreateTaskModalContent from "@/app/(app)/course/[id]/components/CreateTaskModalContent";
+import CreateTaskModalContent from "@/app/(app)/course/[courseId]/components/modals/CreateTaskModalContent";
 
 interface CreateTaskModalProps {
     open: boolean;
@@ -11,12 +11,12 @@ interface CreateTaskModalProps {
     refreshTasks: () => void;
 }
 
-export default function CreateTaskModal({
+const CreateTaskModal = ({
                                             open,
                                             setOpen,
                                             courseId,
                                             refreshTasks,
-                                        }: CreateTaskModalProps) {
+                                        }: CreateTaskModalProps) => {
     if (!courseId) return null;
 
     return (
@@ -35,3 +35,5 @@ export default function CreateTaskModal({
         </Modal>
     );
 }
+
+export default CreateTaskModal;

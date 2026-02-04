@@ -10,11 +10,12 @@ import {
     Alert,
 } from '@mui/material';
 import React, {useEffect, useState} from 'react';
-import {useRouter} from 'next/navigation';
+import {useRouter, useSearchParams} from 'next/navigation';
 import axios from 'axios';
 import {AUTH_API_BASE} from '@/app/config';
 import {getAccessToken, setAccessToken} from "@/app/lib/apiFactory";
 import {normalizeApiError} from "@/utils/normalizeApiError";
+import {LOGIN_REDIRECT} from "@/constants";
 
 type FieldErrors = {
     email?: string[];
@@ -23,6 +24,7 @@ type FieldErrors = {
 
 export default function LoginPage() {
     const router = useRouter();
+
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
@@ -40,7 +42,11 @@ export default function LoginPage() {
                 {withCredentials: true}
             );
             setAccessToken(res.data.accessToken ?? null);
-            router.push('/courses');
+
+            const redirectPath = localStorage.getItem(LOGIN_REDIRECT) || '/courses';
+            localStorage.removeItem(LOGIN_REDIRECT);
+
+            router.push(redirectPath);
         } catch (err) {
             const data = normalizeApiError(err);
             if (data?.error === 'VALIDATION_ERROR' && data.fieldErrors) {

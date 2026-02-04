@@ -6,10 +6,11 @@ import {useState} from "react";
 import ModalCourse from "@/app/(app)/courses/components/modalCourse";
 
 interface EmptyStateProps {
-    refreshCourses: () => void;  // добавьте интерфейс
+    isTutor: boolean;
+    refreshCourses: () => void;
 }
 
-export default function EmptyState({refreshCourses}: EmptyStateProps) {
+export default function EmptyState({isTutor, refreshCourses}: EmptyStateProps) {
     const [open, setOpen] = useState(false);
 
     return (
@@ -39,22 +40,30 @@ export default function EmptyState({refreshCourses}: EmptyStateProps) {
                 />
             </Box>
 
-            <Typography variant="body1" color="textSecondary" align="center" mb={2}>
-                У вас нет курсов, но вы можете их создать
-            </Typography>
+            {isTutor ? (
+                <>
+                    <Typography variant="body1" color="textSecondary" align="center" mb={2}>
+                        У вас нет курсов, но вы можете их создать
+                    </Typography>
 
-            <Button
-                variant="contained"
-                size="large"
-                onClick={() => setOpen(true)}
-            >
-                Создать курс
-            </Button>
-            <ModalCourse
-                open={open}
-                setOpen={setOpen}
-                refreshCourses={refreshCourses}
-            />
+                    <Button
+                        variant="contained"
+                        size="large"
+                        onClick={() => setOpen(true)}
+                    >
+                        Создать курс
+                    </Button>
+                    <ModalCourse
+                        open={open}
+                        setOpen={setOpen}
+                        refreshCourses={refreshCourses}
+                    />
+                </>
+            ) : (
+                <Typography variant="body1" color="textSecondary" align="center" mb={2}>
+                    Вас пока не добавили в курс. Подробности уточните у преподавателя, который Вас пригласил
+                </Typography>
+            )}
         </Box>
     );
 }

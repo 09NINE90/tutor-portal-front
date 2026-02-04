@@ -109,14 +109,13 @@ export default function CourseCard({course}: Props) {
             <CardContent sx={{flexGrow: 1, p: 3, display: 'flex', flexDirection: 'column'}}>
                 <Typography
                     variant="h6"
-                    component="h2"
                     gutterBottom
+                    noWrap
                     sx={{
-                        fontWeight: 'bold',
-                        minHeight: '64px',
-                        display: 'flex',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        width: '100%',
                         alignItems: 'center',
-                        lineHeight: 1.3
                     }}
                 >
                     {course.title}
@@ -126,17 +125,14 @@ export default function CourseCard({course}: Props) {
                     variant="body2"
                     color="text.secondary"
                     sx={{
-                        mb: 2,
-                        flexGrow: 1,
                         display: '-webkit-box',
                         WebkitLineClamp: 3,
                         WebkitBoxOrient: 'vertical',
                         overflow: 'hidden',
-                        whiteSpace: 'pre-line',
-                        overflowWrap: 'break-word',
+                        textOverflow: 'ellipsis',
                     }}
                 >
-                    {truncateText(course.description, 70)}
+                    {course.description}
                 </Typography>
             </CardContent>
         </Card>

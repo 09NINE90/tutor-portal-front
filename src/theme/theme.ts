@@ -1,7 +1,7 @@
 import {createTheme} from '@mui/material/styles';
-import {Raleway} from 'next/font/google';
+import {Montserrat} from 'next/font/google';
 
-export const raleway = Raleway({
+export const montserrat = Montserrat({
     weight: ['300', '400', '500', '600', '700', '800'],
     style: ['normal', 'italic'],
     subsets: ['latin', 'cyrillic'],
@@ -73,7 +73,7 @@ export const theme = createTheme({
         }
     },
     typography: {
-        fontFamily: raleway.style.fontFamily,
+        fontFamily: montserrat.style.fontFamily,
         h1: {
             fontSize: '3rem',
             fontWeight: 700,
@@ -147,7 +147,7 @@ export const theme = createTheme({
         MuiTooltip: {
             styleOverrides: {
                 tooltip: {
-                    fontFamily: `'Raleway', sans-serif`,
+                    fontFamily: montserrat.style.fontFamily,
                     fontWeight: 300,
                     fontSize: '0.8rem',
                     padding: '6px 8px',

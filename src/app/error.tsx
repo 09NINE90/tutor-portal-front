@@ -12,11 +12,12 @@ import {
     Refresh,
     ErrorOutline,
 } from '@mui/icons-material';
-import { useRouter } from 'next/navigation';
-import {PORTAL_TITLE} from "@/constants";
+import {usePathname, useRouter, useSearchParams} from 'next/navigation';
+import {LOGIN_REDIRECT, PORTAL_TITLE} from "@/constants";
 import {useEffect} from "react";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import {toLocaleDateTime} from "@/utils/dateTimeUtils";
+import {deleteAccessToken} from "@/app/lib/apiFactory";
 
 export default function Error({
                                   error,
@@ -26,10 +27,7 @@ export default function Error({
     reset: () => void;
 }) {
     const router = useRouter();
-
-    const handleBack = () => {
-        router.back();
-    };
+    const pathname = usePathname()
 
     const apiError = normalizeApiError(error);
     const status: number = apiError.status;
@@ -38,13 +36,22 @@ export default function Error({
 
     const isAuthError = status === 401 || status === 403;
 
+    const handleBack = () => {
+        router.back();
+    };
+
+    const reLogin = () => {
+        deleteAccessToken()
+        localStorage.setItem(LOGIN_REDIRECT, pathname || '/courses');
+        router.push('/auth/login');
+    }
+
     useEffect(() => {
-        if (isAuthError) {
+        if (status === 401) {
+            localStorage.setItem(LOGIN_REDIRECT, pathname || '/courses');
             router.push('/auth/login');
-        } else {
-            return;
         }
-    }, [isAuthError]);
+    }, [status]);
 
     return (
         <Box
@@ -63,7 +70,7 @@ export default function Error({
             <Box
                 sx={{
                     height: 56,
-                    px: { xs: 2, sm: 4 },
+                    px: {xs: 2, sm: 4},
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
@@ -74,12 +81,12 @@ export default function Error({
             >
                 <Typography
                     variant="h6"
-                    sx={{ fontWeight: 700, letterSpacing: 0.5 }}
+                    sx={{fontWeight: 700, letterSpacing: 0.5}}
                 >
                     {PORTAL_TITLE}
                 </Typography>
                 <Stack direction="row" spacing={1} alignItems="center">
-                    <ErrorOutline fontSize="small" />
+                    <ErrorOutline fontSize="small"/>
                     <Typography variant="body2">
                         Ошибка {status}
                     </Typography>
@@ -91,12 +98,12 @@ export default function Error({
                 sx={{
                     flex: 1,
                     display: 'grid',
-                    gridTemplateColumns: { xs: '1fr', md: '1.1fr 0.9fr' },
+                    gridTemplateColumns: {xs: '1fr', md: '1.1fr 0.9fr'},
                     alignItems: 'center',
                     justifyItems: 'center',
-                    px: { xs: 2, sm: 4, md: 6 },
-                    py: { xs: 3, sm: 4 },
-                    gap: { xs: 4, md: 6 },
+                    px: {xs: 2, sm: 4, md: 6},
+                    py: {xs: 3, sm: 4},
+                    gap: {xs: 4, md: 6},
                 }}
             >
                 {/* Левая часть: текст и действия */}
@@ -123,7 +130,7 @@ export default function Error({
                             variant="h3"
                             fontWeight={800}
                             color="text.primary"
-                            sx={{ lineHeight: 1.1 }}
+                            sx={{lineHeight: 1.1}}
                         >
                             Связь с классом потеряна
                         </Typography>
@@ -131,7 +138,7 @@ export default function Error({
                         <Typography
                             variant="body1"
                             color="text.primary"
-                            sx={{ lineHeight: 1.6 }}
+                            sx={{lineHeight: 1.6}}
                         >
                             {message}
                         </Typography>
@@ -151,25 +158,25 @@ export default function Error({
                         <Typography
                             variant="body2"
                             color="text.secondary"
-                            sx={{ mt: 1 }}
+                            sx={{mt: 1}}
                         >
                             Попробуйте восстановить соединение. Если ошибка доступа,
                             войдите в аккаунт заново.
                         </Typography>
 
                         <Stack
-                            direction={{ xs: 'column', sm: 'row' }}
+                            direction={{xs: 'column', sm: 'row'}}
                             spacing={2}
-                            sx={{ mt: 2 }}
+                            sx={{mt: 2}}
                         >
                             <Button
                                 variant="contained"
                                 color="primary"
                                 fullWidth
                                 size="large"
-                                startIcon={<Refresh />}
+                                startIcon={<Refresh/>}
                                 onClick={reset}
-                                sx={{ py: 1.3, fontWeight: 600 }}
+                                sx={{py: 1.3, fontWeight: 600}}
                             >
                                 Попробовать снова
                             </Button>
@@ -189,9 +196,9 @@ export default function Error({
                                     color="secondary"
                                     fullWidth
                                     size="large"
-                                    startIcon={<Login />}
-                                    onClick={() => router.push('/auth/login')}
-                                    sx={{ py: 1.3, fontWeight: 600 }}
+                                    startIcon={<Login/>}
+                                    onClick={reLogin}
+                                    sx={{py: 1.3, fontWeight: 600}}
                                 >
                                     Войти заново
                                 </Button>
