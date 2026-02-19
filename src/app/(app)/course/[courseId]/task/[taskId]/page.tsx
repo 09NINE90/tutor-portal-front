@@ -80,7 +80,9 @@ const TaskPage = () => {
                         <Typography variant="h3" color="textPrimary">
                             {pageData.task.title}
                         </Typography>
-                        <Typography variant="body1" color="textPrimary">
+                        <Typography variant="body1" color="textPrimary"
+                                    sx={{whiteSpace: 'pre-line',}}
+                        >
                             {pageData.task.body}
                         </Typography>
 

@@ -63,14 +63,6 @@ export function MobileNavBar() {
                         icon={iconMap[item.icon as keyof typeof iconMap]}
                     />
                 ))}
-                <BottomNavigationAction
-                    label="Alerts"
-                    icon={
-                        <Badge badgeContent={98} color="error">
-                            <NotificationsIcon/>
-                        </Badge>
-                    }
-                />
             </BottomNavigation>
         </Paper>
     );

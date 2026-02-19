@@ -12,7 +12,7 @@ import {
     Refresh,
     ErrorOutline,
 } from '@mui/icons-material';
-import {usePathname, useRouter, useSearchParams} from 'next/navigation';
+import {usePathname, useRouter} from 'next/navigation';
 import {LOGIN_REDIRECT, PORTAL_TITLE} from "@/constants";
 import {useEffect} from "react";
 import {normalizeApiError} from "@/utils/normalizeApiError";

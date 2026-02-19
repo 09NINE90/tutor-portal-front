@@ -10,7 +10,6 @@ import {
     Box, Skeleton,
 } from "@mui/material";
 import {useRouter} from "next/navigation";
-import {truncateText} from "@/utils/truncateText";
 
 export interface Props {
     course: ICourse;

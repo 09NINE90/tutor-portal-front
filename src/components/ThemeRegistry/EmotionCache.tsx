@@ -96,7 +96,6 @@ export default function ThemeRegistry(props: { options: any; children: React.Rea
                 <ThemeProvider theme={mode === 'light' ? theme : darkTheme}>
                     <CssBaseline/>
                     {children}
-                    <Footer/>
                 </ThemeProvider>
             </ThemeContext.Provider>
         </CacheProvider>

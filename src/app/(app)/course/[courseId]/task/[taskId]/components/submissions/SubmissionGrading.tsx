@@ -100,7 +100,7 @@ const SubmissionGrading = ({
                         </Alert>
                     )}
 
-                    <Stack direction="row" spacing={1} justifyContent="flex-end">
+                    <Stack direction={{xs: "column", md: "row"}} spacing={1} justifyContent="flex-end">
                         <Button variant="outlined"
                                 onClick={() => setEditingId(null)}
                                 loading={loading}

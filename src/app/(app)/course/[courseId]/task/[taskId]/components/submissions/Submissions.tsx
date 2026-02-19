@@ -99,6 +99,7 @@ const Submissions = ({taskData}: { taskData: TaskWithAccess }) => {
                                             color="text.primary"
                                             sx={{
                                                 whiteSpace: 'pre-wrap',
+                                                wordWrap: 'break-word',
                                                 lineHeight: 1.6,
                                                 p: 1.5,
                                                 backgroundColor: 'background.paper',

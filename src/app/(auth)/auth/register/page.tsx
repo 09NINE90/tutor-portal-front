@@ -7,7 +7,8 @@ import {
     TextField,
     Button,
     Stack,
-    Alert, FormHelperText, InputLabel, Select, FormControl, MenuItem, type SelectChangeEvent,
+    Alert, FormHelperText, InputLabel, Select, FormControl, MenuItem, type SelectChangeEvent, FormControlLabel,
+    Checkbox,
 } from '@mui/material';
 import React, {useState} from 'react';
 import {useRouter} from 'next/navigation';
@@ -30,6 +31,7 @@ type FieldErrors = {
     middleName?: string[];
     birthDate?: string[];
     gender?: string[];
+    tutor?: string[];
 };
 
 export default function RegisterPage() {
@@ -41,6 +43,7 @@ export default function RegisterPage() {
     const [middleName, setMiddleName] = useState('');
     const [birthDate, setBirthDate] = useState('');
     const [gender, setGender] = useState('');
+    const [tutor, setTutor] = useState<boolean>(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -60,7 +63,7 @@ export default function RegisterPage() {
                     middleName: middleName || null,
                     birthDate: birthDate || null,
                     gender: gender || 'UNKNOWN',
-                    avatarUrl: null
+                    tutor: tutor
                 },
                 {withCredentials: true}
             );
@@ -86,6 +89,11 @@ export default function RegisterPage() {
     const handleGenderChange = (event: SelectChangeEvent) => {
         setGender(event.target.value);
     };
+
+    const handleTutorChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setTutor(event.target.checked);
+    };
+
 
     return (
         <Box
@@ -142,6 +150,15 @@ export default function RegisterPage() {
                             error={!!fieldErrors.password}
                             helperText={fieldErrors.password?.[0] ?? ''}
                         />
+                        <TextField
+                            label="Фамилия"
+                            fullWidth
+                            required
+                            value={lastName}
+                            onChange={(e) => setLastName(e.target.value)}
+                            error={!!fieldErrors.lastName}
+                            helperText={fieldErrors.lastName?.[0] ?? ''}
+                        />
 
                         <TextField
                             label="Имя"
@@ -151,16 +168,6 @@ export default function RegisterPage() {
                             onChange={(e) => setFirstName(e.target.value)}
                             error={!!fieldErrors.firstName}
                             helperText={fieldErrors.firstName?.[0] ?? ''}
-                        />
-
-                        <TextField
-                            label="Фамилия"
-                            fullWidth
-                            required
-                            value={lastName}
-                            onChange={(e) => setLastName(e.target.value)}
-                            error={!!fieldErrors.lastName}
-                            helperText={fieldErrors.lastName?.[0] ?? ''}
                         />
 
                         <TextField
@@ -204,6 +211,33 @@ export default function RegisterPage() {
                             </Select>
                             {fieldErrors.gender && (
                                 <FormHelperText>{fieldErrors.gender[0]}</FormHelperText>
+                            )}
+                        </FormControl>
+
+                        {/* Новый чекбокс для роли учителя */}
+                        <FormControl
+                            error={!!fieldErrors.tutor}
+                            component="fieldset"
+                            variant="standard"
+                        >
+                            <FormControlLabel
+                                control={
+                                    <Checkbox
+                                        checked={tutor}
+                                        onChange={handleTutorChange}
+                                        color="primary"
+                                    />
+                                }
+                                label={
+                                    <Typography variant="body1">
+                                        Зарегистрироваться как преподаватель
+                                    </Typography>
+                                }
+                            />
+                            {fieldErrors.tutor && (
+                                <FormHelperText error>
+                                    {fieldErrors.tutor[0]}
+                                </FormHelperText>
                             )}
                         </FormControl>
 

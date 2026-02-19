@@ -10,7 +10,7 @@ import {
     Alert,
 } from '@mui/material';
 import React, {useEffect, useState} from 'react';
-import {useRouter, useSearchParams} from 'next/navigation';
+import {useRouter} from 'next/navigation';
 import axios from 'axios';
 import {AUTH_API_BASE} from '@/app/config';
 import {getAccessToken, setAccessToken} from "@/app/lib/apiFactory";

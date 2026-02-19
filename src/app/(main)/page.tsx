@@ -15,6 +15,7 @@ import {
 import {alpha} from "@mui/material/styles";
 import Link from "next/link";
 import {PORTAL_TITLE} from "@/constants";
+import Footer from "@/components/utils/Footer";
 
 const LandingPage = () => {
     const theme = useTheme();
@@ -227,7 +228,7 @@ const LandingPage = () => {
                                         p: 5,
                                         borderRadius: 3,
                                         position: 'relative',
-                                        bgcolor: 'white',
+                                        bgcolor: 'background.paper',
                                         textAlign: 'center'
                                     }}
                                 >
@@ -300,6 +301,7 @@ const LandingPage = () => {
                     </Paper>
                 </Container>
             </Box>
+            <Footer/>
         </Box>
     );
 };

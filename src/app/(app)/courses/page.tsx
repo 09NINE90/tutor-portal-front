@@ -10,7 +10,6 @@ import ModalCourse from "@/app/(app)/courses/components/modalCourse";
 import {coursesApi} from "@/app/lib/apiClient";
 import {Box, Button, Pagination, Stack, Typography, useMediaQuery} from "@mui/material";
 import {theme} from "@theme/theme";
-import {usePathname, useRouter, useSearchParams} from "next/navigation";
 
 export default function Page() {
     const pageSize = 12;
@@ -22,17 +21,9 @@ export default function Page() {
     });
     const [error, setError] = useState<any>(null);
     const [loading, setLoading] = useState(true);
+    const [currentPage, setCurrentPage] = useState(1);
 
-    const searchParams = useSearchParams();
-    const router = useRouter();
-    const pathname = usePathname();
-
-    const getCurrentPage = useCallback(() => {
-        const pageParam = searchParams.get('page');
-        return pageParam ? Math.max(1, parseInt(pageParam, 10)) : 1;
-    }, [searchParams]);
-
-    const fetchCourses = useCallback(async (pageNum: number = getCurrentPage()) => {
+    const fetchCourses = useCallback(async (pageNum: number = currentPage) => {
         setError(null);
         setLoading(true);
         try {
@@ -45,32 +36,24 @@ export default function Page() {
         } finally {
             setLoading(false);
         }
-    }, [pageSize]);
+    }, [pageSize, currentPage]);
 
     const handlePageChange = useCallback((_: React.ChangeEvent<unknown>, page: number) => {
-        const params = new URLSearchParams(searchParams.toString());
-        params.set('page', page.toString());
-        router.push(`${pathname}?${params.toString()}`, {scroll: false});
-        fetchCourses(page);
+        setCurrentPage(page);
         window.scrollTo({top: 0, behavior: 'smooth'});
-    }, [fetchCourses, pathname, searchParams, router]);
+    }, []);
 
     const refreshCourses = useCallback(() => {
-        const params = new URLSearchParams(searchParams.toString());
-        params.delete('page');
-        router.replace(`${pathname}?${params.toString()}`, {scroll: false});
         fetchCourses(1);
-    }, [fetchCourses, pathname, searchParams, router]);
+    }, []);
 
     useEffect(() => {
-        fetchCourses(getCurrentPage());
-    }, [fetchCourses, getCurrentPage]);
+        fetchCourses(currentPage);
+    }, [currentPage]);
 
     useEffect(() => {
-        if (!loading) {
-            fetchCourses(getCurrentPage());
-        }
-    }, [searchParams]);
+        fetchCourses(1);
+    }, []);
 
     if (error) {
         throw error;
@@ -87,8 +70,6 @@ export default function Page() {
             <EmptyState isTutor={dashboardData.isTutor} refreshCourses={refreshCourses}/>
         )
     }
-
-    const currentPageNum = getCurrentPage();
 
     return (
         <Box sx={{
@@ -130,7 +111,7 @@ export default function Page() {
                 }}>
                     <Pagination
                         count={dashboardData?.totalPages || 1}
-                        page={currentPageNum}
+                        page={currentPage}
                         onChange={handlePageChange}
                         shape="rounded"
                         color="primary"
