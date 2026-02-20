@@ -11,11 +11,11 @@ export const metadata: Metadata = {
     openGraph: {
         title: PORTAL_TITLE,
         description: 'Образовательная платформа для курсов и репетиторства',
-        url: 'https://razum0ff.ru',
+        url: 'https://turor.razum0ff.ru',
         siteName: PORTAL_TITLE,
         images: [
             {
-                url: 'https://razum0ff.ru/icon-512.png',
+                url: 'https://turor.razum0ff.ru/icon-512.png',
                 width: 512,
                 height: 512,
             },
@@ -64,9 +64,9 @@ export default function RootLayout({
     return (
         <html lang="ru">
         <head>
-            <link rel="icon" href="https://razum0ff.ru/favicon.ico" />
-            <link rel="icon" type="image/png" sizes="96x96" href="https://razum0ff.ru/favicon-96x96.png" />
-            <link rel="apple-touch-icon" href="https://razum0ff.ru/icon-192.png" />
+            <link rel="icon" href="https://turor.razum0ff.ru/favicon.ico" />
+            <link rel="icon" type="image/png" sizes="96x96" href="https://turor.razum0ff.ru/favicon-96x96.png" />
+            <link rel="apple-touch-icon" href="https://turor.razum0ff.ru/icon-192.png" />
             <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#2e7d32" />
             <link rel="manifest" href="/public/manifest.json" />
 
