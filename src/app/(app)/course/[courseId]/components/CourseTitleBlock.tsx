@@ -45,8 +45,8 @@ const CourseTitleBlock = ({isMobile, course}: Props) => {
                     />
                 )}
                 <Avatar
-                    src={course?.imageUrl}
-                    onLoad={handleImageLoad}
+                    src={course.imageUrl || undefined}
+                    onLoad={course.imageUrl ? handleImageLoad : undefined}
                     variant="square"
                     sx={{
                         width: '100%',
