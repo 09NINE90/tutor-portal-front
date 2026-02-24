@@ -1,7 +1,9 @@
-import {Avatar, Box, Card, CardContent, Typography} from "@mui/material";
-import React from "react";
+'use client'
+
+import {Avatar, Box, Card, CardContent, Skeleton, Stack, Typography} from "@mui/material";
+import React, {useEffect, useState} from "react";
 import type {ICourse} from "@/types/course.interface";
-import {DEFAULT_COURSE_IMAGE} from "@/constants";
+import AddPhotoAlternateOutlinedIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
 
 interface Props {
     isMobile: boolean;
@@ -10,8 +12,15 @@ interface Props {
 
 
 const CourseTitleBlock = ({isMobile, course}: Props) => {
+    const [imageLoaded, setImageLoaded] = useState(false);
 
-    const imageSrc = course.imageUrl || DEFAULT_COURSE_IMAGE;
+    useEffect(() => {
+        setImageLoaded(false);
+    }, [course.imageUrl]);
+
+    const handleImageLoad = () => {
+        setImageLoaded(true);
+    };
 
     return (
         <Card
@@ -21,19 +30,50 @@ const CourseTitleBlock = ({isMobile, course}: Props) => {
             }}
         >
             <Box sx={{position: 'relative', height: {xs: 200, md: 320}}}>
+                {!imageLoaded && course.imageUrl && (
+                    <Skeleton
+                        variant='rectangular'
+                        sx={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            width: '100%',
+                            height: '100%',
+                            zIndex: 1
+                        }}
+                        animation="wave"
+                    />
+                )}
                 <Avatar
-                    src={imageSrc}
+                    src={course?.imageUrl}
+                    onLoad={handleImageLoad}
                     variant="square"
                     sx={{
                         width: '100%',
                         height: '100%',
+                        bgcolor: 'background.paper',
                         '& img': {
                             objectFit: 'cover',
                             objectPosition: 'center 10%',
                         },
                     }}
                 >
-                    {course.title}
+                    <Stack direction="column" spacing={2} alignItems="center">
+                        <AddPhotoAlternateOutlinedIcon
+                            sx={{
+                                fontSize: 80,
+                                color: 'text.secondary',
+                                transition: 'all 0.2s ease-in-out',
+                                '&:hover': {
+                                    scale: 1.2,
+                                    cursor: 'pointer',
+                                }
+                            }}
+                        />
+                        <Typography variant='body1' color='textSecondary'>
+                            Загрузите изображение
+                        </Typography>
+                    </Stack>
                 </Avatar>
             </Box>
 

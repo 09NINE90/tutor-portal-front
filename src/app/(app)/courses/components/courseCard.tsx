@@ -10,6 +10,7 @@ import {
     Box, Skeleton,
 } from "@mui/material";
 import {useRouter} from "next/navigation";
+import PanoramaOutlinedIcon from '@mui/icons-material/PanoramaOutlined';
 
 export interface Props {
     course: ICourse;
@@ -60,7 +61,7 @@ export default function CourseCard({course}: Props) {
             onMouseLeave={() => setIsHovered(false)}
         >
             <Box sx={{position: 'relative'}}>
-                {!loaded && (
+                {!loaded && course.imageUrl && (
                     <Skeleton
                         variant="rectangular"
                         sx={{
@@ -73,36 +74,50 @@ export default function CourseCard({course}: Props) {
                         animation="wave"
                     />
                 )}
-
-                <CardMedia
-                    component="img"
-                    height="200"
-                    image={course.imageUrl ? course.imageUrl : '/course_default.png'}
-                    alt={course.title}
-                    onLoad={() => setLoaded(true)}
-                    sx={{
-                        width: '100%',
-                        height: 200,
-                        objectFit: 'cover',
-                        display: 'block',
-                        transition: 'opacity 0.4s ease, transform 0.3s ease',
-                        opacity: loaded ? 1 : 0,
-                        transform: isHovered ? 'scale(1.05)' : 'scale(1)',
-                        position: 'relative',
-                        '&::after': {
-                            content: '""',
-                            position: 'absolute',
-                            bottom: 0,
-                            left: 0,
-                            right: 0,
-                            height: '60%',
-                            background: (theme) =>
-                                `linear-gradient(to top, ${theme.palette.primary.dark}, transparent)`,
-                            opacity: isHovered ? 1 : 0,
-                            transition: 'opacity 0.3s ease',
-                        }
-                    }}
-                />
+                {course.imageUrl ? (
+                        <CardMedia
+                            component="img"
+                            height="200"
+                            image={course.imageUrl}
+                            alt={course.title}
+                            onLoad={() => setLoaded(true)}
+                            sx={{
+                                width: '100%',
+                                height: 200,
+                                objectFit: 'cover',
+                                display: 'block',
+                                transition: 'opacity 0.4s ease, transform 0.3s ease',
+                                opacity: loaded ? 1 : 0,
+                                transform: isHovered ? 'scale(1.05)' : 'scale(1)',
+                                position: 'relative',
+                                '&::after': {
+                                    content: '""',
+                                    position: 'absolute',
+                                    bottom: 0,
+                                    left: 0,
+                                    right: 0,
+                                    height: '60%',
+                                    background: (theme) =>
+                                        `linear-gradient(to top, ${theme.palette.primary.dark}, transparent)`,
+                                    opacity: isHovered ? 1 : 0,
+                                    transition: 'opacity 0.3s ease',
+                                }
+                            }}
+                        />
+                    )
+                    : (
+                        <Box
+                            sx={{
+                                width: '100%',
+                                height: 200,
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                            }}
+                        >
+                            <PanoramaOutlinedIcon sx={{fontSize: 100, color: 'text.secondary'}}/>
+                        </Box>
+                    )}
             </Box>
 
             <CardContent sx={{flexGrow: 1, p: 3, display: 'flex', flexDirection: 'column'}}>
