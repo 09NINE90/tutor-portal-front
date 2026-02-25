@@ -8,7 +8,7 @@ import {
     Button,
     Stack,
     Alert, FormHelperText, InputLabel, Select, FormControl, MenuItem, type SelectChangeEvent, FormControlLabel,
-    Checkbox,
+    Checkbox
 } from '@mui/material';
 import React, {useState} from 'react';
 import {useRouter} from 'next/navigation';
@@ -22,6 +22,7 @@ import {format, parseISO} from "date-fns";
 import {LocalizationProvider} from "@mui/x-date-pickers/LocalizationProvider";
 import {DatePicker} from "@mui/x-date-pickers";
 import {LOGIN_REDIRECT} from "@/constants";
+import PasswordField from "@/components/utils/PasswordField";
 
 type FieldErrors = {
     email?: string[];
@@ -139,17 +140,12 @@ export default function RegisterPage() {
                             helperText={fieldErrors.email?.[0] ?? ''}
                         />
 
-                        <TextField
-                            label="Пароль"
-                            type="password"
-                            fullWidth
-                            required
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            autoComplete="new-password"
-                            error={!!fieldErrors.password}
-                            helperText={fieldErrors.password?.[0] ?? ''}
+                        <PasswordField
+                            password={password}
+                            setPassword={setPassword}
+                            fieldErrors={fieldErrors}
                         />
+
                         <TextField
                             label="Фамилия"
                             fullWidth

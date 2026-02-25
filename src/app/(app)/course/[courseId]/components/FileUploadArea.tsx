@@ -39,12 +39,12 @@ export function FileUploadArea({files, onFilesChange, onRemoveFile, maxFiles, di
                 onDrop={handleDrop}
                 sx={{
                     border: '2px dashed',
-                    borderColor: dragActive ? 'primary.main' : 'grey.300',
+                    borderColor: dragActive ? 'primary.light' : 'primary.main',
                     borderRadius: 2,
                     p: 3,
                     textAlign: 'center',
                     cursor: disabled ? 'default' : 'pointer',
-                    bgcolor: dragActive ? 'action.hover' : 'background.default',
+                    bgcolor: dragActive ? 'action.hover' : 'background.paper',
                     minHeight: 'fit-content',
                     display: 'flex',
                     flexDirection: 'column',

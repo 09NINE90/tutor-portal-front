@@ -58,16 +58,23 @@ const CourseTitleBlock = ({isMobile, course}: Props) => {
                         },
                     }}
                 >
-                    <Stack direction="column" spacing={2} alignItems="center">
+                    <Stack direction="column" spacing={2}
+                           sx={{
+                               borderRadius: 3,
+                               width: '100%',
+                               height: '100%',
+                               border: '2px dashed',
+                               borderColor: 'primary.main',
+                               textAlign: 'center',
+                               alignItems: 'center',
+                               justifyContent: 'center',
+                           }}
+                    >
                         <AddPhotoAlternateOutlinedIcon
                             sx={{
                                 fontSize: 80,
                                 color: 'text.secondary',
-                                transition: 'all 0.2s ease-in-out',
-                                '&:hover': {
-                                    scale: 1.2,
-                                    cursor: 'pointer',
-                                }
+                                transition: 'all 0.2s ease-in-out'
                             }}
                         />
                         <Typography variant='body1' color='textSecondary'>
