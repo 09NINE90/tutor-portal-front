@@ -1,8 +1,9 @@
-import {Box, Button, TextField, IconButton, Typography, Skeleton} from "@mui/material";
+import {Box, Button, TextField, IconButton, Typography, Skeleton, InputAdornment} from "@mui/material";
 import React, {useState, useCallback} from "react";
 import {courseApi} from "@/app/lib/apiClient";
 import ImageIcon from '@mui/icons-material/Image';
 import CloseIcon from '@mui/icons-material/Close';
+import {COURSE_DESC_LIMIT, COURSE_NAME_LIMIT} from "@/constants";
 
 interface CreateCourseModalContentProps {
     onClose: () => void;
@@ -76,22 +77,39 @@ export default function CreateCourseModalContent({
             />
 
             <TextField
-                label="Название курса"
-                type="text"
+                label={
+                    courseName.length > 0 ?
+                        `Название курса (${courseName.length}/${COURSE_NAME_LIMIT})` :
+                        `Название курса (${COURSE_NAME_LIMIT} символов)`
+                }
                 fullWidth
                 required
                 value={courseName}
-                onChange={(e) => setCourseName(e.target.value)}
+                onChange={(e) => {
+                    const value = e.target.value;
+                    if (value.length <= COURSE_NAME_LIMIT) {
+                        setCourseName(value);
+                    }
+                }}
             />
 
             <TextField
-                label="Описание курса"
+                label={
+                    courseDescription.length > 0 ?
+                        `Описание курса (${courseDescription.length}/${COURSE_DESC_LIMIT})` :
+                        `Описание курса (${COURSE_DESC_LIMIT} символов)`
+                }
                 multiline
                 rows={4}
                 fullWidth
                 required
                 value={courseDescription}
-                onChange={(e) => setCourseDescription(e.target.value)}
+                onChange={(e) => {
+                    const value = e.target.value;
+                    if (value.length <= COURSE_DESC_LIMIT) {
+                        setCourseDescription(value);
+                    }
+                }}
                 placeholder="Расскажите о вашем курсе подробнее..."
                 sx={{
                     '& .MuiInputBase-root': {
@@ -172,7 +190,7 @@ function ImageUploadArea({image, onImageChange, disabled, uploading, handleImage
                 onDragOver={handleDrag}
                 onDrop={handleDrop}
                 sx={{
-                    border: '3px dashed',
+                    border: '2px dashed',
                     borderColor: dragActive ? 'primary.light' : 'primary.main',
                     color: 'primary.main',
                     borderRadius: 2,

@@ -7,7 +7,7 @@ import {
     TextField,
     Button,
     Stack,
-    Alert,
+    Alert
 } from '@mui/material';
 import React, {useEffect, useState} from 'react';
 import {useRouter} from 'next/navigation';
@@ -16,6 +16,7 @@ import {AUTH_API_BASE} from '@/app/config';
 import {getAccessToken, setAccessToken} from "@/app/lib/apiFactory";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import {LOGIN_REDIRECT} from "@/constants";
+import PasswordField from "@/components/utils/PasswordField";
 
 type FieldErrors = {
     email?: string[];
@@ -121,16 +122,10 @@ export default function LoginPage() {
                             helperText={fieldErrors.email?.[0] ?? ''}
                         />
 
-                        <TextField
-                            label="Пароль"
-                            type="password"
-                            fullWidth
-                            required
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            autoComplete="new-password"
-                            error={!!fieldErrors.password}
-                            helperText={fieldErrors.password?.[0] ?? ''}
+                        <PasswordField
+                            password={password}
+                            setPassword={setPassword}
+                            fieldErrors={fieldErrors}
                         />
 
                         <Button

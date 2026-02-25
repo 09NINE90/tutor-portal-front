@@ -122,14 +122,6 @@ const CourseMembersList = ({courseId, isTutor}: Props) => {
                         maxHeight: '100%',
                         flexDirection: 'column',
                     }}>
-                        <Stack spacing={2}>
-                            {sortedMembers.map((member) => (
-                                <MemberRow
-                                    key={member.userId}
-                                    member={member}
-                                />
-                            ))}
-                        </Stack>
                         {isTutor && (
                             <Button
                                 onClick={handleAddUserModal}
@@ -139,6 +131,14 @@ const CourseMembersList = ({courseId, isTutor}: Props) => {
                                 Добавить
                             </Button>
                         )}
+                        <Stack spacing={2}>
+                            {sortedMembers.map((member) => (
+                                <MemberRow
+                                    key={member.userId}
+                                    member={member}
+                                />
+                            ))}
+                        </Stack>
                     </Box>
                 )}
             </CardContent>

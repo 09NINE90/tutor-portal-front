@@ -25,6 +25,7 @@ import {format, parseISO} from "date-fns";
 import {formatDueAtUTC} from "@/utils/dateTimeUtils";
 import {getPointByValue} from "@/utils/textUtils";
 import CustomSlider from "@/components/utils/CustomSlider";
+import {TASK_DESC_LIMIT, TASK_TITLE_LIMIT} from "@/constants";
 
 interface Props {
     courseId: string;
@@ -179,23 +180,41 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
                 </Alert>
             )}
             <TextField
-                label="Заголовок"
+                label={
+                    form.title.length > 0 ?
+                        `Заголовок (${form.title.length}/${TASK_TITLE_LIMIT})` :
+                        `Заголовок (${TASK_TITLE_LIMIT} символов)`
+                }
                 type="text"
                 fullWidth
                 required
                 value={form.title}
                 disabled={loading || !isStartForm}
-                onChange={(e) => setForm({...form, title: e.target.value})}
+                onChange={(e) => {
+                    const value = e.target.value;
+                    if (value.length <= TASK_TITLE_LIMIT) {
+                        setForm({...form, title: value})
+                    }
+                }}
             />
 
             <TextField
-                label="Текст задания"
+                label={
+                    form.content.length > 0 ?
+                        `Текст задания (${form.content.length}/${TASK_DESC_LIMIT})` :
+                        `Текст задания (${TASK_DESC_LIMIT} символов)`
+                }
                 multiline
                 rows={4}
                 fullWidth
                 required
                 value={form.content}
-                onChange={(e) => setForm({...form, content: e.target.value})}
+                onChange={(e) => {
+                    const value = e.target.value;
+                    if (value.length <= TASK_DESC_LIMIT) {
+                        setForm({...form, content: value})
+                    }
+                }}
                 disabled={loading || !isStartForm}
                 placeholder="Напишите задание или объявление..."
             />
