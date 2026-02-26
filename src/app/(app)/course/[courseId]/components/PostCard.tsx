@@ -31,7 +31,7 @@ const PostCard = ({
         <Card
             elevation={0}
             key={task.id}
-            sx={{mb: 3}}
+            sx={{mb: {xs: 2, md: 3}}}
         >
             <CardContent sx={{p: {xs: 3, md: 4}}}>
                 <Stack onClick={handleClick}

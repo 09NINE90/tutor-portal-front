@@ -73,7 +73,7 @@ export function AppLayout({children}: Props) {
                         zIndex: (theme) => theme.zIndex.drawer + 1,
                         backgroundColor: 'background.paper',
                         color: 'text.primary',
-                        boxShadow: 3,
+                        boxShadow: '0 4px 20px 0 rgba(0,0,0,0.4)',
                         maxHeight: '100vh'
                     }}
                 >

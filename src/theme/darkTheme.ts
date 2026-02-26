@@ -162,7 +162,7 @@ export const darkTheme = createTheme({
             styleOverrides: {
                 root: {
                     borderRadius: 12,
-                    boxShadow: '0 4px 20px 0 rgba(0,0,0,0.1)',
+                    boxShadow: '0 4px 20px 0 rgba(0,0,0,0.4)',
                 },
             },
         },

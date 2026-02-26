@@ -99,7 +99,7 @@ export default function Page() {
                         {canCreateCourse() ? 'Создано' : 'Доступно'} курсов {dashboardData.totalElements}
                     </Typography>
                 </Stack>
-                <Grid container spacing={3}>
+                <Grid container spacing={2}>
                     {dashboardData.courses.map(course => (
                         <Grid
                             key={course.id}

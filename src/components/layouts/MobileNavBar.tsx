@@ -37,6 +37,7 @@ export function MobileNavBar() {
                 bottom: 0,
                 left: 0,
                 right: 0,
+                boxShadow: '0 -4px 20px 0 rgba(0,0,0,0.4)',
                 zIndex: (theme) => theme.zIndex.drawer + 1
             }}
             elevation={0}

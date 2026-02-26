@@ -193,7 +193,7 @@ export default function ProfilePage() {
                         {/* Быстрые действия */}
                         <Card
                             elevation={0}
-                            sx={{mt: 3, p: 3}}>
+                            sx={{mt: {xs: 2, md: 3}, p: 3}}>
                             <Typography variant="h6" gutterBottom fontWeight={600}>
                                 Быстрые действия
                             </Typography>

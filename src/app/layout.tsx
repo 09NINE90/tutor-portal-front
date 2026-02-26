@@ -65,10 +65,10 @@ export default function RootLayout({
         <html lang="ru">
         <head>
             <title>{PORTAL_TITLE}</title>
-            <link rel="icon" href="https://tutor.razum0ff.ru/favicon.ico" />
-            <link rel="icon" type="image/png" sizes="96x96" href="https://tutor.razum0ff.ru/favicon-96x96.png" />
-            <link rel="apple-touch-icon" href="https://tutor.razum0ff.ru/icon-192.png" />
-            <link rel="manifest" href="/public/manifest.json" />
+            <link rel="icon" href="https://tutor.razum0ff.ru/favicon.ico"/>
+            <link rel="icon" type="image/png" sizes="96x96" href="https://tutor.razum0ff.ru/favicon-96x96.png"/>
+            <link rel="apple-touch-icon" href="https://tutor.razum0ff.ru/icon-192.png"/>
+            <link rel="manifest" href="/public/manifest.json"/>
 
             {/* Яндекс.Метрика */}
             <Script id="yandex-metrika" strategy="afterInteractive">
@@ -96,7 +96,7 @@ export default function RootLayout({
             <YandexMetricaProvider/>
         </Suspense>
         <ThemeRegistry options={{key: 'mui'}}>
-            {children}
+        {children}
         </ThemeRegistry>
         <noscript>
             <div>

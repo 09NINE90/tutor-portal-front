@@ -94,8 +94,8 @@ const CoursePage = () => {
                 <Box sx={{
                     display: 'flex',
                     flexDirection: {xs: 'column', lg: 'row'},
-                    gap: 4,
-                    mt: 4,
+                    gap: {xs: 2, md: 3},
+                    mt: {xs: 2, md: 3},
                 }}>
                     <Box sx={{
                         width: {xs: '100%', lg: '25%'},
