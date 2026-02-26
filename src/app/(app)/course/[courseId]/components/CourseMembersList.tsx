@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useState} from "react";
+import {useEffect, useState} from "react";
 import {courseApi} from "@/app/lib/apiClient";
 import type {ICourseMembers} from "@/types/course.interface";
 import {normalizeApiError} from "@/utils/normalizeApiError";
@@ -10,10 +10,10 @@ import AddUserModal from "@/app/(app)/course/[courseId]/components/modals/AddUse
 
 interface Props {
     courseId: string;
-    isTutor: boolean;
+    canInviteUser: boolean;
 }
 
-const CourseMembersList = ({courseId, isTutor}: Props) => {
+const CourseMembersList = ({courseId, canInviteUser}: Props) => {
 
     const [open, setOpen] = useState(false);
     const [error, setError] = useState<ApiError | null>(null);
@@ -61,8 +61,7 @@ const CourseMembersList = ({courseId, isTutor}: Props) => {
 
     const totalCount = courseMembers.length;
 
-    const sortedMembers = isTutor ?
-        courseMembers :
+    const sortedMembers =
         courseMembers.sort((a, b) => {
             if (a.isMe) return -1;
             if (b.isMe) return 1;
@@ -103,7 +102,7 @@ const CourseMembersList = ({courseId, isTutor}: Props) => {
                         >
                             Участники ещё не добавлены
                         </Typography>
-                        {isTutor && (
+                        {canInviteUser && (
                             <Button
                                 onClick={handleAddUserModal}
                                 variant="contained"
@@ -122,7 +121,7 @@ const CourseMembersList = ({courseId, isTutor}: Props) => {
                         maxHeight: '100%',
                         flexDirection: 'column',
                     }}>
-                        {isTutor && (
+                        {canInviteUser && (
                             <Button
                                 onClick={handleAddUserModal}
                                 variant="contained"

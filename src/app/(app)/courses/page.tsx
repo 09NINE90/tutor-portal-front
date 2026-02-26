@@ -17,11 +17,15 @@ export default function Page() {
 
     const [openCreateModal, setOpenCreateModal] = useState(false);
     const [dashboardData, setDashboardData] = useState<IDashboardCoursesResponse>({
-        totalPages: 0, totalElements: 0, isTutor: false, currentPage: 0, pageSize: 12, courses: []
+        totalPages: 0, totalElements: 0, currentPage: 0, pageSize: 12, courses: [], permissions: []
     });
     const [error, setError] = useState<any>(null);
     const [loading, setLoading] = useState(true);
     const [currentPage, setCurrentPage] = useState(1);
+
+    const canCreateCourse = useCallback(() => {
+        return dashboardData.permissions.includes('COURSE_CREATE');
+    }, [dashboardData.permissions]);
 
     const fetchCourses = useCallback(async (pageNum: number = currentPage) => {
         setError(null);
@@ -67,7 +71,10 @@ export default function Page() {
 
     if (dashboardData.courses.length === 0) {
         return (
-            <EmptyState isTutor={dashboardData.isTutor} refreshCourses={refreshCourses}/>
+            <EmptyState
+                canCreateCourse={canCreateCourse()}
+                refreshCourses={refreshCourses}
+            />
         )
     }
 
@@ -80,7 +87,7 @@ export default function Page() {
         }}>
             <Box sx={{display: 'flex', flexDirection: 'column', flex: 1, p: 2, gap: 2}}>
                 <Stack direction="row" spacing={2} sx={{alignItems: 'center'}}>
-                    {dashboardData.isTutor && (
+                    {canCreateCourse() && (
                         <Button variant="contained"
                                 onClick={() => setOpenCreateModal(true)}
                                 sx={{width: 'fit-content'}}
@@ -89,7 +96,7 @@ export default function Page() {
                         </Button>
                     )}
                     <Typography variant="body1" color='textPrimary'>
-                        {dashboardData.isTutor ? 'Создано' : 'Доступно'} курсов {dashboardData.totalElements}
+                        {canCreateCourse() ? 'Создано' : 'Доступно'} курсов {dashboardData.totalElements}
                     </Typography>
                 </Stack>
                 <Grid container spacing={3}>

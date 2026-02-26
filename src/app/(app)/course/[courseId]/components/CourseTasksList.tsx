@@ -22,10 +22,10 @@ import {isLongText} from "@/utils/textUtils";
 
 interface Props {
     courseId: string;
-    isTutor: boolean;
+    canCreateTask: boolean;
 }
 
-export default function CourseTasksList({courseId, isTutor}: Props) {
+export default function CourseTasksList({courseId, canCreateTask}: Props) {
     const pageSize = 10;
     const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
@@ -150,7 +150,7 @@ export default function CourseTasksList({courseId, isTutor}: Props) {
                         Будьте первым, кто создаст задание!
                     </Typography>
 
-                    {isTutor && (
+                    {canCreateTask && (
                         <Button
                             variant="contained"
                             onClick={() => setCreateTaskOpen(true)}
@@ -183,7 +183,7 @@ export default function CourseTasksList({courseId, isTutor}: Props) {
                 <Typography variant="h5" color="text.primary">
                     Задания ({pageData?.totalElements})
                 </Typography>
-                {isTutor && (
+                {canCreateTask && (
                     <Button
                         variant="contained"
                         onClick={() => setCreateTaskOpen(true)}

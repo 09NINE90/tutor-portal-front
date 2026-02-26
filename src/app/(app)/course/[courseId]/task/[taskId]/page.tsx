@@ -3,7 +3,7 @@
 import PageContainer from "@/components/PageContainer";
 import {useParams} from "next/navigation";
 import {Box, Card, CardContent, Divider, Stack, Typography} from "@mui/material";
-import React, {useEffect, useState} from "react";
+import React, {useCallback, useEffect, useState} from "react";
 import {taskApi} from "@/app/lib/apiClient";
 import {
     emptyTaskWithAccess,
@@ -26,6 +26,10 @@ const TaskPage = () => {
     const [loading, setLoading] = useState(true);
     const [pageData, setPageData] = useState<TaskWithAccess>(emptyTaskWithAccess);
     const [hasSubmission, setHasSubmission] = useState<boolean>(false);
+
+    const canSubmitTask = useCallback(() => {
+        return pageData.permissions.includes('TASK_SUBMIT');
+    }, [pageData.permissions]);
 
     const refreshTask = async () => {
         if (!taskId || !courseId) return;
@@ -106,7 +110,7 @@ const TaskPage = () => {
                         )}
                     </CardContent>
                 </Card>
-                {!pageData.isTutor && isTask(pageData.task) && !hasSubmission && (
+                {canSubmitTask() && isTask(pageData.task) && !hasSubmission && (
                     <SubmitTask
                         taskId={taskId}
                         courseId={courseId}
