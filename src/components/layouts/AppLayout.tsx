@@ -67,6 +67,7 @@ export function AppLayout({children}: Props) {
         <Box sx={{display: 'flex', flexDirection: 'column', minHeight: '100vh'}}>
             <HideOnScroll>
                 <AppBar
+                    elevation={0}
                     position="fixed"
                     sx={{
                         zIndex: (theme) => theme.zIndex.drawer + 1,
@@ -87,7 +88,7 @@ export function AppLayout({children}: Props) {
                              onClick={handleLogoClick}
                         >
                             <Image
-                                src="/logo_2.png"
+                                src="/logo.svg"
                                 width={40}
                                 height={40}
                                 alt="Logo"

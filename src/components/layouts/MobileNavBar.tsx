@@ -5,11 +5,7 @@ import {
     BottomNavigation,
     BottomNavigationAction,
     Paper,
-    Badge
 } from '@mui/material';
-import {
-    Notifications as NotificationsIcon
-} from '@mui/icons-material';
 import {usePathname, useRouter} from "next/navigation";
 import {navItems} from "@/components/routes/navItems";
 import {
@@ -43,7 +39,7 @@ export function MobileNavBar() {
                 right: 0,
                 zIndex: (theme) => theme.zIndex.drawer + 1
             }}
-            elevation={3}
+            elevation={0}
         >
             <BottomNavigation
                 showLabels

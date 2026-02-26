@@ -51,7 +51,7 @@ export const viewport: Viewport = {
     userScalable: false,
     themeColor: [
         {media: "(prefers-color-scheme: light)", color: "#ffffff"},
-        {media: "(prefers-color-scheme: dark)", color: "#161b22"},
+        {media: "(prefers-color-scheme: dark)", color: "#2A2A2A"},
     ],
     colorScheme: 'light dark',
 }
@@ -64,10 +64,10 @@ export default function RootLayout({
     return (
         <html lang="ru">
         <head>
+            <title>{PORTAL_TITLE}</title>
             <link rel="icon" href="https://tutor.razum0ff.ru/favicon.ico" />
             <link rel="icon" type="image/png" sizes="96x96" href="https://tutor.razum0ff.ru/favicon-96x96.png" />
             <link rel="apple-touch-icon" href="https://tutor.razum0ff.ru/icon-192.png" />
-            <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#2e7d32" />
             <link rel="manifest" href="/public/manifest.json" />
 
             {/* Яндекс.Метрика */}

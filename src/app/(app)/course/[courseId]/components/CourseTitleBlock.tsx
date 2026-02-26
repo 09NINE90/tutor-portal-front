@@ -39,7 +39,8 @@ const CourseTitleBlock = ({isMobile, course}: Props) => {
                             left: 0,
                             width: '100%',
                             height: '100%',
-                            zIndex: 1
+                            zIndex: 1,
+                            bgcolor: 'background.paper',
                         }}
                         animation="wave"
                     />
@@ -51,6 +52,7 @@ const CourseTitleBlock = ({isMobile, course}: Props) => {
                     sx={{
                         width: '100%',
                         height: '100%',
+                        opacity: (imageLoaded || !course.imageUrl) ? 1 : 0,
                         bgcolor: 'background.paper',
                         '& img': {
                             objectFit: 'cover',

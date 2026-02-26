@@ -2,12 +2,11 @@
 
 import {
     Box,
-    Paper,
     Typography,
     TextField,
     Button,
     Stack,
-    Alert
+    Alert, Card
 } from '@mui/material';
 import React, {useEffect, useState} from 'react';
 import {useRouter} from 'next/navigation';
@@ -85,21 +84,17 @@ export default function LoginPage() {
                 p: 2,
             }}
         >
-            <Paper
-                elevation={6}
+            <Card
+                elevation={0}
                 sx={{
                     width: '100%',
                     maxWidth: 420,
                     p: 4,
-                    borderRadius: 3,
                 }}
             >
                 <Typography variant="h4" component="h1" gutterBottom>
                     Вход
                 </Typography>
-                {/*<Typography variant="body2" color="text.secondary" mb={3}>*/}
-                {/*    Введите свои данные, чтобы войти в Teacher Portal.*/}
-                {/*</Typography>*/}
 
                 <Box component="form" onSubmit={handleSubmit} noValidate>
                     <Stack spacing={2.5}>
@@ -154,7 +149,7 @@ export default function LoginPage() {
                         </Button>
                     </Stack>
                 </Box>
-            </Paper>
+            </Card>
         </Box>
     );
 }

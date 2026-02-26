@@ -45,7 +45,10 @@ const CourseMembersList = ({courseId, canInviteUser}: Props) => {
 
     if (error) {
         return (
-            <Card sx={{textAlign: 'center', py: 6}}>
+            <Card
+                elevation={0}
+                sx={{textAlign: 'center', py: 6}}
+            >
                 <Alert severity="error">
                     Не удалось загрузить участников курса
                 </Alert>
@@ -69,12 +72,15 @@ const CourseMembersList = ({courseId, canInviteUser}: Props) => {
         })
 
     return (
-        <Card sx={{
-            height: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            minHeight: {xs: 200, lg: 400}
-        }}>
+        <Card
+            elevation={0}
+            sx={{
+                height: '100%',
+                display: 'flex',
+                flexDirection: 'column',
+                minHeight: {xs: 200, lg: 400}
+            }}
+        >
             <CardContent sx={{
                 flex: 1,
                 p: {xs: 3, md: 4},

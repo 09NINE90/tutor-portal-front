@@ -1,10 +1,9 @@
 import type {TaskDto} from "@/types/task.interface";
 import {Box, Button, Card, CardContent, Chip, Stack, Tooltip, Typography} from "@mui/material";
-import {truncateText} from "@/utils/truncateText";
-import {AttachFile, KeyboardArrowDown, KeyboardArrowUp} from "@mui/icons-material";
+import {KeyboardArrowDown, KeyboardArrowUp} from "@mui/icons-material";
 import {toLocaleDateTime} from "@/utils/dateTimeUtils";
 import {useRouter} from "next/navigation";
-import {isNumberValid, isTask} from "@/utils/taskUtils";
+import {isTask} from "@/utils/taskUtils";
 import React from "react";
 import InfoChip from "@/components/utils/infoChip";
 import FileButton from "@/components/utils/FileButton";
@@ -30,6 +29,7 @@ const PostCard = ({
 
     return (
         <Card
+            elevation={0}
             key={task.id}
             sx={{mb: 3}}
         >

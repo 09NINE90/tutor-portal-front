@@ -1,7 +1,7 @@
 import {Box, Card, CardContent, Skeleton, Stack} from "@mui/material";
 
 const CourseMembersSkeleton = () => (
-    <Card sx={{mt: 4}}>
+    <Card elevation={0}>
         <CardContent sx={{p: {xs: 3, md: 4}}}>
             <Skeleton
                 variant="text"

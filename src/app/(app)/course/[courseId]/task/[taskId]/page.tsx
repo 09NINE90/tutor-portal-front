@@ -71,6 +71,7 @@ const TaskPage = () => {
                 gap: {xs: 1, md: 3}
             }}>
                 <Card
+                    elevation={0}
                     sx={{
                         overflow: 'hidden',
                     }}

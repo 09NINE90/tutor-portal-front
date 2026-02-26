@@ -2,13 +2,12 @@
 
 import {
     Box,
-    Paper,
     Typography,
     TextField,
     Button,
     Stack,
     Alert, FormHelperText, InputLabel, Select, FormControl, MenuItem, type SelectChangeEvent, FormControlLabel,
-    Checkbox
+    Checkbox, Card
 } from '@mui/material';
 import React, {useState} from 'react';
 import {useRouter} from 'next/navigation';
@@ -107,13 +106,12 @@ export default function RegisterPage() {
                 p: 2,
             }}
         >
-            <Paper
-                elevation={6}
+            <Card
+                elevation={0}
                 sx={{
                     width: '100%',
                     maxWidth: 480,
                     p: 4,
-                    borderRadius: 3,
                 }}
             >
                 <Typography variant="h4" component="h1" gutterBottom>
@@ -263,7 +261,7 @@ export default function RegisterPage() {
                         </Button>
                     </Stack>
                 </Box>
-            </Paper>
+            </Card>
         </Box>
     );
 }

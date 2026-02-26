@@ -18,7 +18,8 @@ export default function CoursePageSkeleton() {
                     width: 120,
                     position: 'absolute',
                     display: isMobile ? 'none' : 'block',
-                    borderRadius: 1
+                    borderRadius: 1,
+                    bgcolor: 'background.paper',
                 }}
             />
 
@@ -29,7 +30,7 @@ export default function CoursePageSkeleton() {
                     {/* Скелетон изображения */}
                     <Skeleton
                         variant="rectangular"
-                        sx={{height: {xs: 200, md: 320}}}
+                        sx={{height: {xs: 200, md: 320, bgcolor: 'background.paper',}}}
                     />
 
                     {/* Скелетон контента */}
