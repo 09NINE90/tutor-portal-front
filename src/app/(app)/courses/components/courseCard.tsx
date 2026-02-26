@@ -28,6 +28,7 @@ export default function CourseCard({course}: Props) {
 
     return (
         <Card
+            elevation={0}
             onClick={handleClick}
             sx={{
                 height: '100%',
@@ -69,7 +70,8 @@ export default function CourseCard({course}: Props) {
                             inset: 0,
                             width: '100%',
                             height: '100%',
-                            borderRadius: 1
+                            borderRadius: 1,
+                            bgcolor: 'background.paper',
                         }}
                         animation="wave"
                     />

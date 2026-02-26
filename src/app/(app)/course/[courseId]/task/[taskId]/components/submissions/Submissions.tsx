@@ -46,6 +46,7 @@ const Submissions = ({taskData}: { taskData: TaskWithAccess }) => {
                 return (
                     <Card
                         key={submission.id}
+                        elevation={0}
                         sx={{
                             position: 'relative',
                             '&:hover': {boxShadow: 4}

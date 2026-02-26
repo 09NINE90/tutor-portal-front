@@ -58,7 +58,7 @@ const SubmitTask = ({taskId, courseId, onSuccess}: SubmitTaskProps) => {
     }
 
     return (
-        <Card>
+        <Card elevation={0}>
             <CardContent sx={{
                 display: 'flex',
                 flexDirection: 'column',

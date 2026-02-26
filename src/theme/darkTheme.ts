@@ -22,42 +22,42 @@ export const darkTheme = createTheme({
     palette: {
         mode: 'dark',
         primary: {
-            main: '#60ad5e',
-            light: '#8fd083',
-            dark: '#2e7d32',
+            main: '#9B8AAC',  // Мягкий лавандовый
+            light: '#CCBADE',
+            dark: '#6C5D7C',
         },
         secondary: {
-            main: '#ffbb93',
-            light: '#ffd7b3',
-            dark: '#ff8a65',
+            main: '#FAC0C0',  // Пудровый
+            light: '#FFF2F2',
+            dark: '#C78F8F',
         },
         error: {
-            main: '#ff784e',
-            light: '#ff9d7a',
-            dark: '#d84315',
+            main: '#E0A5A5',
+            light: '#FFD6D6',
+            dark: '#AD7676',
         },
         warning: {
-            main: '#ffc046',
-            light: '#ffcd70',
-            dark: '#ff8f00',
+            main: '#FAE0C0',
+            light: '#FFFFF2',
+            dark: '#C6AE8F',
         },
         info: {
-            main: '#4ebaaa',
-            light: '#6fd1c5',
-            dark: '#00897b',
+            main: '#C0E0F0',
+            light: '#F2FFFF',
+            dark: '#8FAEC0',
         },
         success: {
-            main: '#99d066',
-            light: '#b4e28b',
-            dark: '#689f38',
+            main: '#C0E0C0',
+            light: '#F2FFF2',
+            dark: '#8FAD8F',
         },
         background: {
-            default: '#0d1117',
-            paper: '#161b22',
+            default: '#1A1A1A',
+            paper: '#2A2A2A',
         },
         text: {
-            primary: '#e0e0e0',
-            secondary: '#b0b0b0',
+            primary: '#F0F0F0',
+            secondary: '#B0B0B0',
         },
     },
     typography: {

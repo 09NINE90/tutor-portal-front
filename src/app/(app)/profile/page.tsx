@@ -3,10 +3,9 @@
 import React, {useEffect, useState} from 'react';
 import {usersApi} from '@/app/lib/apiClient';
 import {
-    Box,
+    Box, Card,
     Chip,
     Divider,
-    Paper,
     Stack,
     Typography,
 } from "@mui/material";
@@ -121,12 +120,10 @@ export default function ProfilePage() {
             }}>
                 <Grid container justifyContent="center">
                     <Grid size={{xs: 12, sm: 10, md: 7}}>
-                        <Paper
-                            elevation={4}
+                        <Card
+                            elevation={0}
                             sx={{
-                                p: {xs: 3, md: 4},
-                                borderRadius: 3,
-                                bgcolor: 'background.paper',
+                                p: {xs: 3, md: 4}
                             }}
                         >
                             <Stack spacing={3}>
@@ -191,12 +188,12 @@ export default function ProfilePage() {
                                     </Grid>
                                 </Box>
                             </Stack>
-                        </Paper>
+                        </Card>
 
                         {/* Быстрые действия */}
-                        <Paper
-                            elevation={4}
-                            sx={{mt: 3, p: 3, borderRadius: 3,}}>
+                        <Card
+                            elevation={0}
+                            sx={{mt: 3, p: 3}}>
                             <Typography variant="h6" gutterBottom fontWeight={600}>
                                 Быстрые действия
                             </Typography>
@@ -208,7 +205,7 @@ export default function ProfilePage() {
                                     sx={{flex: 1, justifyContent: 'center'}}
                                 />
                             </Stack>
-                        </Paper>
+                        </Card>
                     </Grid>
                 </Grid>
             </Box>

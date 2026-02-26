@@ -96,8 +96,11 @@ export default function CourseTasksList({courseId, canCreateTask}: Props) {
 
     if (error) {
         return (
-            <Box sx={{mt: 4}}>
-                <Card sx={{textAlign: 'center', py: 6}}>
+            <Box>
+                <Card
+                    elevation={0}
+                    sx={{textAlign: 'center', py: 6}}
+                >
                     <Typography color="text.secondary" variant="h6">
                         Произошла ошибка получения заданий
                     </Typography>
@@ -111,13 +114,20 @@ export default function CourseTasksList({courseId, canCreateTask}: Props) {
 
     if (loading) {
         return (
-            <Box sx={{mt: 4}}>
+            <Box>
+                <Skeleton variant="text" sx={{height: 60, width: '30%', mb: 2}}/>
                 {
                     Array(3).fill(0).map((_, i) => (
-                        <Card key={i} sx={{mb: 2}}>
+                        <Card key={i}
+                              elevation={0}
+                              sx={{mb: 2}}
+                        >
                             <CardContent sx={{py: 3}}>
-                                <Skeleton variant="rectangular" height={60} sx={{mb: 2}}/>
-                                <Skeleton width="60%"/>
+                                <Skeleton variant="rectangular" height={70} sx={{mb: 2}}/>
+                                <Stack direction="row" spacing={2}>
+                                    <Skeleton variant='rounded' width="20%" height={30}/>
+                                    <Skeleton variant='rounded' width="20%" height={30}/>
+                                </Stack>
                             </CardContent>
                         </Card>
                     ))
@@ -130,6 +140,7 @@ export default function CourseTasksList({courseId, canCreateTask}: Props) {
         return (
             <Box sx={{display: 'flex', justifyContent: 'center', width: '100%', minHeight: {xs: 200, lg: 400}}}>
                 <Card
+                    elevation={0}
                     sx={{
                         flex: 1,
                         display: 'flex',
