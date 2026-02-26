@@ -5,7 +5,7 @@ import {
     Box,
     useMediaQuery
 } from "@mui/material";
-import React, {useEffect, useState} from "react";
+import React, {useCallback, useEffect, useState} from "react";
 import {courseApi} from "@/app/lib/apiClient";
 import {emptyCourse, type EnrollmentStatus, type ICourse, type ICoursePage} from "@/types/course.interface";
 import {theme} from "@theme/theme";
@@ -22,10 +22,22 @@ const CoursePage = () => {
     const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
     const [course, setCourse] = useState<ICourse>(emptyCourse);
-    const [isTutor, setIsTutor] = useState<boolean>(false);
+    const [permissions, setPermissions] = useState<string[]>([]);
     const [courseStatus, setCourseStatus] = useState<EnrollmentStatus | null>(null);
     const [error, setError] = useState<any>(null);
     const [loading, setLoading] = useState(true);
+
+    const canCreateTask = useCallback(() => {
+        return permissions.includes('TASK_CREATE');
+    }, [permissions]);
+
+    const canInviteUser = useCallback(() => {
+        return permissions.includes('COURSE_INVITE_SEND');
+    }, [permissions]);
+
+    const isInvitedUser = useCallback(() => {
+        return permissions.includes('COURSE_READ_ENROLLED');
+    }, [permissions]);
 
     const refreshCourse = async () => {
         if (!id) return;
@@ -34,7 +46,7 @@ const CoursePage = () => {
         try {
             const res = await courseApi.get<ICoursePage>(`/${id}`);
             setCourseStatus(res.data.status);
-            setIsTutor(res.data.isTutor);
+            setPermissions(res.data.permissions);
             setCourse(res.data.course);
         } catch (err) {
             setError(err);
@@ -57,7 +69,7 @@ const CoursePage = () => {
         );
     }
 
-    if (!isTutor && courseStatus && courseStatus !== 'ACTIVE') {
+    if (isInvitedUser() && courseStatus && courseStatus !== 'ACTIVE') {
         return (
             <PageContainer>
                 <Box sx={{maxWidth: {xs: '100%', sm: '80%'}, mx: 'auto', px: {xs: 2, md: 4}}}>
@@ -92,7 +104,7 @@ const CoursePage = () => {
                     }}>
                         <CourseMembersList
                             courseId={id}
-                            isTutor={isTutor}
+                            canInviteUser={canInviteUser()}
                         />
                     </Box>
                     <Box sx={{
@@ -102,7 +114,7 @@ const CoursePage = () => {
                     }}>
                         <CourseTasksList
                             courseId={id}
-                            isTutor={isTutor}
+                            canCreateTask={canCreateTask()}
                         />
                     </Box>
                 </Box>

@@ -112,7 +112,7 @@ const AddUserModalContent = ({onClose, onSuccess, courseId}: Props) => {
                     const {key, ...optionProps} = props;
 
                     return (
-                        <li key={key} {...optionProps}>
+                        <li key={option.email} {...optionProps}>
                             <Avatar src={option.avatarS3Key} sx={{mr: 2, width: 32, height: 32}}/>
                             <Box>
                                 <Typography variant="body1">
@@ -132,14 +132,16 @@ const AddUserModalContent = ({onClose, onSuccess, courseId}: Props) => {
                         fullWidth
                         label="Поиск по ФИО"
                         placeholder="Введите имя или фамилию"
-                        InputProps={{
-                            ...params.InputProps,
-                            endAdornment: (
-                                <>
-                                    {loading ? <CircularProgress color="inherit" size={20}/> : null}
-                                    {params.InputProps.endAdornment}
-                                </>
-                            ),
+                        slotProps={{
+                            input:
+                                {
+                                    ...params.InputProps,
+                                    endAdornment:
+                                        <>
+                                            {loading ? <CircularProgress color="inherit" size={20}/> : null}
+                                            {params.InputProps.endAdornment}
+                                        </>
+                                }
                         }}
                     />
                 )}
