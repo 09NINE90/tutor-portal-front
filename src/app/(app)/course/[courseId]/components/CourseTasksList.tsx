@@ -146,22 +146,24 @@ export default function CourseTasksList({courseId, canCreateTask}: Props) {
                         Заданий пока нет
                     </Typography>
 
-                    <Typography color="text.secondary" variant="body1">
-                        Будьте первым, кто создаст задание!
-                    </Typography>
-
                     {canCreateTask && (
-                        <Button
-                            variant="contained"
-                            onClick={() => setCreateTaskOpen(true)}
-                            sx={{
-                                px: 2,
-                                width: {xs: "100%", sm: "auto"},
-                                fontSize: '1.1rem'
-                            }}
-                        >
-                            Новое задание
-                        </Button>
+                        <>
+                            <Typography color="text.secondary" variant="body1">
+                                Будьте первым, кто создаст задание!
+                            </Typography>
+
+                            <Button
+                                variant="contained"
+                                onClick={() => setCreateTaskOpen(true)}
+                                sx={{
+                                    px: 2,
+                                    width: {xs: "100%", sm: "auto"},
+                                    fontSize: '1.1rem'
+                                }}
+                            >
+                                Новое задание
+                            </Button>
+                        </>
                     )}
                 </Card>
                 <CreateTaskModal
