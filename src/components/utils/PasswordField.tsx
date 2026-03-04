@@ -1,4 +1,4 @@
-import {IconButton, InputAdornment, TextField} from "@mui/material";
+import {IconButton, InputAdornment, TextField, Zoom} from "@mui/material";
 import {Visibility, VisibilityOff} from "@mui/icons-material";
 import React from "react";
 
@@ -42,22 +42,28 @@ const PasswordField = ({
                                 onClick={handleClickShowPassword}
                                 edge="end"
                             >
-                                {showPassword ?
+                                <Zoom in={showPassword} timeout={300}>
                                     <VisibilityOff
                                         sx={{
-                                            '&:hover': {
-                                                color: 'primary.main',
-                                            }
-                                        }}
-                                    /> :
-                                    <Visibility
-                                        sx={{
+                                            position: 'absolute',
+                                            right: 10,
                                             '&:hover': {
                                                 color: 'primary.main',
                                             }
                                         }}
                                     />
-                                }
+                                </Zoom>
+                                <Zoom in={!showPassword} timeout={300}>
+                                    <Visibility
+                                        sx={{
+                                            position: 'absolute',
+                                            right: 10,
+                                            '&:hover': {
+                                                color: 'primary.main',
+                                            }
+                                        }}
+                                    />
+                                </Zoom>
                             </IconButton>
                         </InputAdornment>,
                 },

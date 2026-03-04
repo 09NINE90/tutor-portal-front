@@ -18,14 +18,14 @@ import {LOGIN_REDIRECT} from "@/constants";
 import PasswordField from "@/components/utils/PasswordField";
 
 type FieldErrors = {
-    email?: string[];
+    login?: string[];
     password?: string[];
 };
 
 export default function LoginPage() {
     const router = useRouter();
 
-    const [email, setEmail] = useState('');
+    const [login, setLogin] = useState('');
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -38,7 +38,7 @@ export default function LoginPage() {
         try {
             const res = await axios.post(
                 `${AUTH_API_BASE}/login`,
-                {email, password},
+                {login: login.trim(), password: password},
                 {withCredentials: true}
             );
             setAccessToken(res.data.accessToken ?? null);
@@ -106,15 +106,15 @@ export default function LoginPage() {
                         )}
 
                         <TextField
-                            label="Email"
-                            type="email"
+                            label="Логин"
+                            type="text"
                             fullWidth
                             required
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
+                            value={login}
+                            onChange={(e) => setLogin(e.target.value)}
                             autoComplete="email"
-                            error={!!fieldErrors.email}
-                            helperText={fieldErrors.email?.[0] ?? ''}
+                            error={!!fieldErrors.login}
+                            helperText={fieldErrors.login?.[0] ?? ''}
                         />
 
                         <PasswordField

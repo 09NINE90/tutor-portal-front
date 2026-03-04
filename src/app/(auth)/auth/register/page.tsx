@@ -24,6 +24,7 @@ import {LOGIN_REDIRECT} from "@/constants";
 import PasswordField from "@/components/utils/PasswordField";
 
 type FieldErrors = {
+    username?: string[],
     email?: string[];
     password?: string[];
     firstName?: string[];
@@ -36,6 +37,7 @@ type FieldErrors = {
 
 export default function RegisterPage() {
     const router = useRouter();
+    const [username, setUsername] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [firstName, setFirstName] = useState('');
@@ -56,11 +58,12 @@ export default function RegisterPage() {
             const res = await axios.post(
                 `${AUTH_API_BASE}/register`,
                 {
-                    email,
-                    password,
-                    firstName,
-                    lastName,
-                    middleName: middleName || null,
+                    username: username.trim(),
+                    email: email.trim(),
+                    password: password,
+                    firstName: firstName.trim(),
+                    lastName: lastName.trim(),
+                    middleName: middleName.trim() || null,
                     birthDate: birthDate || null,
                     gender: gender || 'UNKNOWN',
                     tutor: tutor
@@ -78,8 +81,11 @@ export default function RegisterPage() {
             if (data?.error === 'VALIDATION_ERROR' && data.fieldErrors) {
                 setFieldErrors(data.fieldErrors as FieldErrors);
                 setError('Исправьте ошибки в форме.');
-            } else {
-                setError('Не удалось зарегистрироваться. Возможно, email уже используется.');
+            } else if (data?.error === 'AUTH_USER_EXISTS') {
+                setError(data?.message);
+            }
+            else {
+                setError('Что-то пошло не так.');
             }
         } finally {
             setLoading(false);
@@ -126,23 +132,6 @@ export default function RegisterPage() {
                             </Alert>
                         )}
 
-                        <TextField
-                            label="Email"
-                            type="email"
-                            fullWidth
-                            required
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            autoComplete="email"
-                            error={!!fieldErrors.email}
-                            helperText={fieldErrors.email?.[0] ?? ''}
-                        />
-
-                        <PasswordField
-                            password={password}
-                            setPassword={setPassword}
-                            fieldErrors={fieldErrors}
-                        />
 
                         <TextField
                             label="Фамилия"
@@ -207,6 +196,34 @@ export default function RegisterPage() {
                                 <FormHelperText>{fieldErrors.gender[0]}</FormHelperText>
                             )}
                         </FormControl>
+
+                        <TextField
+                            label="Email"
+                            type="email"
+                            fullWidth
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            autoComplete="email"
+                            error={!!fieldErrors.email}
+                            helperText={fieldErrors.email?.[0] ?? ''}
+                        />
+
+                        <TextField
+                            label="Логин"
+                            type="text"
+                            fullWidth
+                            required
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
+                            error={!!fieldErrors.username}
+                            helperText={fieldErrors.username?.[0] ?? ''}
+                        />
+
+                        <PasswordField
+                            password={password}
+                            setPassword={setPassword}
+                            fieldErrors={fieldErrors}
+                        />
 
                         {/* Новый чекбокс для роли учителя */}
                         <FormControl
