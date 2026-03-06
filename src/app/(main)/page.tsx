@@ -144,17 +144,14 @@ const LandingPage = () => {
                             {
                                 title: 'Простота Google Classroom',
                                 desc: 'Интерфейс, который знают все. Создание курсов за 2 минуты.',
-                                icon: '🚀'
                             },
                             {
                                 title: 'Полный функционал',
                                 desc: 'Задания, тесты, файлы, уведомления. Всё в одном месте.',
-                                icon: '✅'
                             },
                             {
                                 title: 'Русскоязычная платформа',
                                 desc: 'Для репетиторов России. Локализация и поддержка 24/7.',
-                                icon: '🇷🇺'
                             }
                         ].map((advantage, index) => (
                             <Grid size={{xs: 12, md: 4}} key={index}>
@@ -175,9 +172,6 @@ const LandingPage = () => {
                                         textAlign: 'center'
                                     }}
                                 >
-                                    <Typography variant="h2" sx={{mb: 3}}>
-                                        {advantage.icon}
-                                    </Typography>
                                     <Typography variant="h5" fontWeight={700} gutterBottom sx={{mb: 2}}>
                                         {advantage.title}
                                     </Typography>
