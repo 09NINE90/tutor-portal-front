@@ -53,6 +53,7 @@ export default function CourseInvitePage() {
                     height: '100vh',
                     bgcolor: 'background.default',
                     display: 'flex',
+                    flex: 1,
                     alignItems: 'center',
                     justifyContent: 'center',
                 }}
@@ -72,6 +73,7 @@ export default function CourseInvitePage() {
                     height: '100vh',
                     bgcolor: 'background.default',
                     display: 'flex',
+                    flex: 1,
                     alignItems: 'center',
                     justifyContent: 'center',
                 }}
