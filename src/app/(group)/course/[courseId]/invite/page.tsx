@@ -48,9 +48,19 @@ export default function CourseInvitePage() {
 
     if (status === 'joining' || status === 'loading') {
         return (
-            <Box display="flex" flexDirection="column" alignItems="center" gap={2} p={4}>
-                <CircularProgress/>
-                <Typography>Присоединяемся к курсу...</Typography>
+            <Box
+                sx={{
+                    minHeight: '100vh',
+                    bgcolor: 'background.default',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                }}
+            >
+                <Box display="flex" flexDirection="column" alignItems="center" gap={2} p={4}>
+                    <CircularProgress/>
+                    <Typography color='textPrimary'>Присоединяемся к курсу...</Typography>
+                </Box>
             </Box>
         );
     }
@@ -68,10 +78,10 @@ export default function CourseInvitePage() {
             >
                 <Box maxWidth={500} mx="auto" p={4} textAlign="center">
                     <Alert severity="info" sx={{mb: 3}}>
-                        <Typography variant="h6" gutterBottom>
+                        <Typography variant="h6" gutterBottom color='textPrimary'>
                             Вас пригласили в курс!
                         </Typography>
-                        <Typography>
+                        <Typography color='textPrimary'>
                             Для присоединения к курсу необходимо авторизоваться или зарегистрироваться.
                         </Typography>
                     </Alert>
