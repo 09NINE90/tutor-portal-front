@@ -18,6 +18,18 @@ export default function CourseInvitePage() {
     const [error, setError] = useState<ApiError | null>(null);
     const [status, setStatus] = useState<'loading' | 'joining' | 'success' | 'error' | 'unauthorized'>('loading');
 
+    const getErrorMessage = (code: string): string => {
+        const messages: Record<string, string> = {
+            'COURSE_OWNER_CANT_JOIN': 'Вы владелец курса и уже имеете полный доступ!',
+            'INVITE_LINK_INVALID': 'Недействительная пригласительная ссылка',
+            'INVITE_LINK_EXCEEDED': 'Ссылка исчерпала лимит использований',
+            'INVITE_LINK_EXPIRED': 'Срок действия ссылки истёк',
+            'INVITE_LINK_INACTIVE': 'Ссылка неактивна (отключена создателем)',
+            'COURSE_NOT_FOUND': 'Курс не найден'
+        };
+        return messages[code] || error?.message || 'Неизвестная ошибка';
+    };
+
     useEffect(() => {
         const joinCourse = async () => {
             if (!token || !courseId) {
@@ -33,12 +45,21 @@ export default function CourseInvitePage() {
                 setStatus('success');
                 router.push(`/course/${courseId}`);
             } catch (err) {
-                const error = normalizeApiError(err);
-                setError(error);
-                if (error.status === 401) {
+                const apiError = normalizeApiError(err);
+                setError(apiError);
+                if (apiError.status === 401) {
                     setStatus('unauthorized');
-                } else {
+                } else if ([
+                    'COURSE_OWNER_CANT_JOIN',
+                    'INVITE_LINK_INVALID',
+                    'INVITE_LINK_EXCEEDED',
+                    'INVITE_LINK_EXPIRED',
+                    'INVITE_LINK_INACTIVE',
+                    'COURSE_NOT_FOUND'
+                ].includes(apiError.error || '')) {
                     setStatus('error');
+                } else {
+                    throw apiError;
                 }
             }
         };
@@ -114,7 +135,55 @@ export default function CourseInvitePage() {
     }
 
     if (status === 'error' && error) {
-        throw error;
+        const message = getErrorMessage(error.error || '');
+
+        if (error.error === 'COURSE_OWNER_CANT_JOIN') {
+            return (
+                <Box sx={{
+                    height: '100vh',
+                    bgcolor: 'background.default',
+                    display: 'flex',
+                    flex: 1,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                }}>
+                    <Box maxWidth={500} mx="auto" p={4} textAlign="center">
+                        <Alert severity="success" sx={{mb: 3}}>
+                            <Typography variant="h6" gutterBottom color='textPrimary'>
+                                {message}
+                            </Typography>
+                        </Alert>
+                        <Button
+                            variant="contained"
+                            size="large"
+                            onClick={() => router.push(`/course/${courseId}`)}
+                        >
+                            Перейти к курсу
+                        </Button>
+                    </Box>
+                </Box>
+            );
+        }
+
+        return (
+            <Box sx={{
+                height: '100vh',
+                bgcolor: 'background.default',
+                display: 'flex',
+                flex: 1,
+                alignItems: 'center',
+                justifyContent: 'center',
+            }}>
+                <Box maxWidth={500} mx="auto" p={4}>
+                    <Alert severity="error" sx={{py: 3}}>
+                        <Typography color='textPrimary' mb={3}>{message}</Typography>
+                        <Button color="inherit" onClick={() => router.push('/courses')}>
+                            Перейти к курсам
+                        </Button>
+                    </Alert>
+                </Box>
+            </Box>
+        );
     }
 
     if (status === 'success') {
