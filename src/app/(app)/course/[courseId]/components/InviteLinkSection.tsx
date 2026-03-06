@@ -2,6 +2,7 @@ import {Box, Button, CircularProgress, Typography} from "@mui/material";
 import CheckIcon from "@mui/icons-material/Check";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import type {InviteLinkRsDto} from "@/types/course.interface";
+import {toLocaleDateTime} from "@/utils/dateTimeUtils";
 
 interface InviteLinkSectionProps {
     loadingLink: boolean;
@@ -92,6 +93,9 @@ const InviteLinkSection = ({
             </Box>
             <Typography variant="body2" color="text.secondary" sx={{mt: 0.5, display: 'block'}}>
                 Использовано: {inviteLink?.usesCount} из {inviteLink?.maxUses ?? 'Бесконечность'}
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{mt: 0.5, display: 'block'}}>
+                Действительна до: {toLocaleDateTime(inviteLink?.expiresAt)}
             </Typography>
         </Box>
     );
