@@ -1,6 +1,6 @@
-import {useCallback, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import {useDebouncedCallback} from 'use-debounce';
-import {courseApi, usersApi} from "@/app/lib/apiClient";
+import {courseApi, coursesApi, usersApi} from "@/app/lib/apiClient";
 import {
     Alert,
     Autocomplete,
@@ -15,6 +15,8 @@ import {
 } from "@mui/material";
 import type {ApiError} from "@/types/apiError.interface";
 import {normalizeApiError} from "@/utils/normalizeApiError";
+import {type CreateInviteLinkRqDto, emptyCreateInviteLink, type InviteLinkRsDto} from "@/types/course.interface";
+import InviteLinkSection from "@/app/(app)/course/[courseId]/components/InviteLinkSection";
 
 interface Props {
     onClose: () => void;
@@ -38,6 +40,51 @@ const AddUserModalContent = ({onClose, onSuccess, courseId}: Props) => {
     const [inviteLoading, setInviteLoading] = useState(false);
     const [inputValue, setInputValue] = useState('');
     const [selectedUser, setSelectedUser] = useState<UserOption | null>(null);
+
+    const [inviteLink, setInviteLink] = useState<InviteLinkRsDto | null>(null);
+    const [createInvite, setCreateInvite] = useState<CreateInviteLinkRqDto>(emptyCreateInviteLink);
+    const [creatingLink, setCreatingLink] = useState(false);
+    const [loadingLink, setLoadingLink] = useState(false);
+    const [copied, setCopied] = useState(false);
+
+    const fetchInviteLink = useCallback(async () => {
+        try {
+            setLoadingLink(true);
+            const res = await coursesApi
+                .get<InviteLinkRsDto>(`/${courseId}/invite-links`);
+            setInviteLink(res.data ?? null);
+        } catch (err) {
+            setError(normalizeApiError(err))
+        } finally {
+            setLoadingLink(false);
+        }
+    }, [courseId]);
+
+    const createInviteLink = useCallback(async () => {
+        if (inviteLink || creatingLink || loadingLink) return;
+
+        try {
+            setCreatingLink(true);
+            setError(null);
+
+            await coursesApi.post(`/${courseId}/invite-links`, createInvite);
+
+            await fetchInviteLink();
+        } catch (err) {
+            setError(normalizeApiError(err));
+        } finally {
+            setCreatingLink(false);
+        }
+    }, [courseId, inviteLink, creatingLink, fetchInviteLink]);
+
+    const handleCopy = useCallback(() => {
+        if (!inviteLink?.inviteLink) return;
+
+        navigator.clipboard.writeText(inviteLink.inviteLink);
+        setCopied(true);
+
+        setTimeout(() => setCopied(false), 2000);
+    }, [inviteLink?.inviteLink]);
 
     const fetchUsers = useCallback(async (query: string) => {
         if (query.length < 3) {
@@ -82,6 +129,10 @@ const AddUserModalContent = ({onClose, onSuccess, courseId}: Props) => {
     const handleUserSelect = useCallback((event: any, value: UserOption | null) => {
         setSelectedUser(value);
     }, []);
+
+    useEffect(() => {
+        fetchInviteLink();
+    }, [fetchInviteLink]);
 
     return (
         <Box sx={{p: {xs: 1, md: 3}}}>
@@ -175,6 +226,15 @@ const AddUserModalContent = ({onClose, onSuccess, courseId}: Props) => {
                     </Typography>
                 </Box>
             )}
+
+            <InviteLinkSection
+                loadingLink={loadingLink}
+                inviteLink={inviteLink}
+                creatingLink={creatingLink}
+                createInviteLink={createInviteLink}
+                handleCopy={handleCopy}
+                copied={copied}
+            />
         </Box>
     );
 }

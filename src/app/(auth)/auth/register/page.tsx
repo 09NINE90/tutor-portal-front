@@ -197,16 +197,16 @@ export default function RegisterPage() {
                             )}
                         </FormControl>
 
-                        <TextField
-                            label="Email"
-                            type="email"
-                            fullWidth
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            autoComplete="email"
-                            error={!!fieldErrors.email}
-                            helperText={fieldErrors.email?.[0] ?? ''}
-                        />
+                        {/*<TextField*/}
+                        {/*    label="Email"*/}
+                        {/*    type="email"*/}
+                        {/*    fullWidth*/}
+                        {/*    value={email}*/}
+                        {/*    onChange={(e) => setEmail(e.target.value)}*/}
+                        {/*    autoComplete="email"*/}
+                        {/*    error={!!fieldErrors.email}*/}
+                        {/*    helperText={fieldErrors.email?.[0] ?? ''}*/}
+                        {/*/>*/}
 
                         <TextField
                             label="Логин"
