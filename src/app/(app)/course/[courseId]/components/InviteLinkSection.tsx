@@ -25,7 +25,7 @@ const InviteLinkSection = ({
         return (
             <Box sx={{mt: 4, display: 'flex', alignItems: 'center'}}>
                 <CircularProgress size={20} sx={{mr: 1}}/>
-                <Typography variant="body2" color="text.primary">
+                <Typography variant="body1" color="text.primary">
                     Ищем пригласительную ссылку...
                 </Typography>
             </Box>
@@ -34,9 +34,9 @@ const InviteLinkSection = ({
 
     if (!inviteLink && !creatingLink) {
         return (
-            <Box sx={{mt: 4, display: 'flex', flexDirection: {xs: 'column', md: 'row'}, alignItems: 'center'}}>
-                <Typography variant="body2" color="text.primary" mr={1}>
-                    Нет активной пригласительной ссылки
+            <Box sx={{mt: 4, display: 'flex', justifyContent: 'space-between',flexDirection: {xs: 'column', md: 'row'}, alignItems: 'center'}}>
+                <Typography variant="body1" color="text.primary">
+                    Нет пригласительных ссылок
                 </Typography>
                 <Button
                     size="small"
@@ -44,7 +44,7 @@ const InviteLinkSection = ({
                     loading={creatingLink}
                     disabled={creatingLink}
                     variant="contained"
-                    sx={{mt: {xs: 1, md: 0}}}
+                    sx={{mt: {xs: 1, md: 0}, width: {xs: '100%', md: 130} }}
                 >
                     {creatingLink ? 'Создаем' : 'Создать'}
                 </Button>
@@ -56,7 +56,7 @@ const InviteLinkSection = ({
         return (
             <Box sx={{mt: 4, display: 'flex', alignItems: 'center'}}>
                 <CircularProgress size={20} sx={{mr: 1}}/>
-                <Typography variant="body2" color="text.primary">
+                <Typography variant="body1" color="text.primary">
                     Создаем пригласительную ссылку...
                 </Typography>
             </Box>
