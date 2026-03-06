@@ -34,11 +34,31 @@ export function MobileNavBar() {
         <Paper
             sx={{
                 position: 'fixed',
-                bottom: 0,
-                left: 0,
-                right: 0,
-                boxShadow: '0 -4px 20px 0 rgba(0,0,0,0.4)',
-                zIndex: (theme) => theme.zIndex.drawer + 1
+                bottom: {xs: 10, sm: 20},
+                left: '50%',
+                right: 'auto',
+                transform: 'translateX(-50%)',
+                width: { xs: '95%', sm: 400 },
+                borderRadius: 24,
+                boxShadow: '0 -4px 20px 0 rgba(0,0,0,0.5)',
+
+                // backgroundColor: (theme) =>
+                //     theme.palette.mode === 'light'
+                //         ? 'rgba(255, 255, 255, 0.30)'
+                //         : 'rgba(42, 42, 42, 0.85)',  // #2A2A2A с прозрачностью
+                //
+                // backdropFilter: 'blur(20px) saturate(180%)',
+                // WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+                //
+                // // ✅ Граница тоже по теме
+                // border: (theme) =>
+                //     theme.palette.mode === 'light'
+                //         ? '1px solid rgba(255, 255, 255, 0.2)'
+                //         : '1px solid rgba(255, 255, 255, 0.1)',
+                //
+                // isolation: 'isolate',
+
+                zIndex: (theme) => theme.zIndex.drawer + 1,
             }}
             elevation={0}
         >
@@ -47,6 +67,8 @@ export function MobileNavBar() {
                 value={value}
                 onChange={handleChange}
                 sx={{
+                    borderRadius: 'inherit',
+                    backgroundColor: 'transparent !important',
                     '& .MuiBottomNavigationAction-root': {
                         minWidth: 'auto',
                         padding: '6px 0'
@@ -62,5 +84,6 @@ export function MobileNavBar() {
                 ))}
             </BottomNavigation>
         </Paper>
+
     );
 }
