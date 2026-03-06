@@ -50,7 +50,7 @@ export default function CourseInvitePage() {
         return (
             <Box
                 sx={{
-                    minHeight: '100vh',
+                    height: '100vh',
                     bgcolor: 'background.default',
                     display: 'flex',
                     alignItems: 'center',
@@ -69,7 +69,7 @@ export default function CourseInvitePage() {
         return (
             <Box
                 sx={{
-                    minHeight: '100vh',
+                    height: '100vh',
                     bgcolor: 'background.default',
                     display: 'flex',
                     alignItems: 'center',
