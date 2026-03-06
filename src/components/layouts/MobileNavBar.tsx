@@ -34,29 +34,15 @@ export function MobileNavBar() {
         <Paper
             sx={{
                 position: 'fixed',
-                bottom: {xs: 10, sm: 20},
+                bottom: { xs: 15, sm: 20 },
                 left: '50%',
-                right: 'auto',
                 transform: 'translateX(-50%)',
                 width: { xs: '95%', sm: 400 },
                 borderRadius: 24,
-                boxShadow: '0 -4px 20px 0 rgba(0,0,0,0.5)',
 
-                // backgroundColor: (theme) =>
-                //     theme.palette.mode === 'light'
-                //         ? 'rgba(255, 255, 255, 0.30)'
-                //         : 'rgba(42, 42, 42, 0.85)',  // #2A2A2A с прозрачностью
-                //
-                // backdropFilter: 'blur(20px) saturate(180%)',
-                // WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-                //
-                // // ✅ Граница тоже по теме
-                // border: (theme) =>
-                //     theme.palette.mode === 'light'
-                //         ? '1px solid rgba(255, 255, 255, 0.2)'
-                //         : '1px solid rgba(255, 255, 255, 0.1)',
-                //
-                // isolation: 'isolate',
+                backgroundColor: (theme) => theme.palette.background.paper,
+
+                boxShadow: '0 -4px 20px 0 rgba(0,0,0,0.5)',
 
                 zIndex: (theme) => theme.zIndex.drawer + 1,
             }}
@@ -68,11 +54,37 @@ export function MobileNavBar() {
                 onChange={handleChange}
                 sx={{
                     borderRadius: 'inherit',
-                    backgroundColor: 'transparent !important',
+                    backgroundColor: 'transparent',
+
                     '& .MuiBottomNavigationAction-root': {
                         minWidth: 'auto',
-                        padding: '6px 0'
-                    }
+                        padding: '6px 0',
+
+                        color: (theme) => theme.palette.text.secondary,
+
+                        transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+
+                        '&:hover': {
+                            color: (theme) => theme.palette.primary.main,
+                            backgroundColor: (theme) => theme.palette.action.hover,
+                        },
+
+                        '&.Mui-selected': {
+                            color: (theme) => theme.palette.primary.main,
+                            backgroundColor: (theme) => theme.palette.action.selected,
+                            borderRadius: 24,
+                            margin: '4px',
+                        },
+
+                        '& .MuiBottomNavigationAction-label': {
+                            fontSize: '0.75rem',
+                            transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                        },
+
+                        '&.Mui-selected .MuiBottomNavigationAction-label': {
+                            fontWeight: 600,
+                        },
+                    },
                 }}
             >
                 {navItems.map(item => (
@@ -84,6 +96,5 @@ export function MobileNavBar() {
                 ))}
             </BottomNavigation>
         </Paper>
-
     );
 }
