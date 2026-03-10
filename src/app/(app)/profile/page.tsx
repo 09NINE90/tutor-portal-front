@@ -325,7 +325,7 @@ export default function ProfilePage() {
                                                                 width: '80%',
                                                             }}
                                                 >
-                                                    {profileData.email}
+                                                    {profileData.email || 'Почта не указана'}
                                                 </Typography>
                                             </Box>
                                         </Stack>
