@@ -94,7 +94,6 @@ const LandingPage = () => {
                                     py: 2,
                                     fontSize: '1.2rem',
                                     fontWeight: 700,
-                                    borderRadius: 3,
                                     boxShadow: 0,
                                     width: 360
                                 }}
@@ -110,7 +109,6 @@ const LandingPage = () => {
                                     px: 6,
                                     py: 2,
                                     fontSize: '1.1rem',
-                                    borderRadius: 3,
                                     borderWidth: 2,
                                     width: 360
                                 }}
@@ -290,7 +288,6 @@ const LandingPage = () => {
                                 py: 2.5,
                                 fontSize: '1.3rem',
                                 fontWeight: 700,
-                                borderRadius: 3,
                                 boxShadow: 0,
                                 minWidth: 250
                             }}

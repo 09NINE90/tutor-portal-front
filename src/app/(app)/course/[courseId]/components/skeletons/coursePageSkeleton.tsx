@@ -26,7 +26,7 @@ export default function CoursePageSkeleton() {
             <Box sx={{maxWidth: {xs: '100%', sm: '80%'}, mx: 'auto', px: {xs: 2, md: 4}}}>
                 {/* Скелетон карточки курса */}
                 <Card elevation={0}
-                      sx={{borderRadius: 3, overflow: 'hidden', bgcolor: 'background.paper', boxShadow: 2}}>
+                      sx={{overflow: 'hidden', bgcolor: 'background.paper', boxShadow: 2}}>
                     {/* Скелетон изображения */}
                     <Skeleton
                         variant="rectangular"

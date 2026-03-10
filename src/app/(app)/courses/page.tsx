@@ -8,12 +8,13 @@ import type {IDashboardCoursesResponse} from "@/types/course.interface";
 import CourseGridSkeleton from "@/app/(app)/courses/components/courseGridSkeleton";
 import ModalCourse from "@/app/(app)/courses/components/modalCourse";
 import {coursesApi} from "@/app/lib/apiClient";
-import {Box, Button, Pagination, Stack, Typography, useMediaQuery} from "@mui/material";
+import {Box, Button, Fade, Pagination, Stack, Typography, useMediaQuery} from "@mui/material";
 import {theme} from "@theme/theme";
 
 export default function Page() {
     const pageSize = 12;
     const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+    const [animatedCourses, setAnimatedCourses] = useState<{ [key: string]: boolean }>({});
 
     const [openCreateModal, setOpenCreateModal] = useState(false);
     const [dashboardData, setDashboardData] = useState<IDashboardCoursesResponse>({
@@ -59,6 +60,18 @@ export default function Page() {
         fetchCourses(1);
     }, []);
 
+    useEffect(() => {
+        setAnimatedCourses({})
+        const timeouts: NodeJS.Timeout[] = [];
+        dashboardData.courses.forEach((course, index) => {
+            timeouts[index] = setTimeout(() => {
+                setAnimatedCourses(prev => ({...prev, [course.id]: true}));
+            }, index * 100);
+        });
+
+        return () => timeouts.forEach(clearTimeout);
+    }, [dashboardData.courses]);
+
     if (error) {
         throw error;
     }
@@ -88,16 +101,21 @@ export default function Page() {
             <Box sx={{display: 'flex', flexDirection: 'column', flex: 1, p: 2, gap: 2}}>
                 <Stack direction="row" spacing={2} sx={{alignItems: 'center'}}>
                     {canCreateCourse() && (
-                        <Button variant="contained"
-                                onClick={() => setOpenCreateModal(true)}
-                                sx={{width: 'fit-content'}}
-                        >
-                            Создать курс
-                        </Button>
+                        <Fade in={canCreateCourse()} timeout={{enter: 600, exit: 300}}>
+                            <Button variant="contained"
+                                    onClick={() => setOpenCreateModal(true)}
+                                    sx={{width: 'fit-content'}}
+                            >
+                                Создать курс
+                            </Button>
+                        </Fade>
                     )}
-                    <Typography variant="body1" color='textPrimary'>
-                        {canCreateCourse() ? 'Создано' : 'Доступно'} курсов {dashboardData.totalElements}
-                    </Typography>
+                    <Fade in={dashboardData.totalElements > 0} timeout={{enter: 600, exit: 300}}>
+                        <Typography variant="body1" color='textPrimary'>
+                            {canCreateCourse() ? 'Создано' : 'Доступно'} курсов {dashboardData.totalElements}
+                        </Typography>
+                    </Fade>
+
                 </Stack>
                 <Grid container spacing={2}>
                     {dashboardData.courses.map(course => (
@@ -105,7 +123,10 @@ export default function Page() {
                             key={course.id}
                             size={{xs: 12, sm: 6, md: 3, lg: 2}}
                         >
-                            <CourseCard course={course}/>
+                            <CourseCard
+                                course={course}
+                                animatedCourses={animatedCourses}
+                            />
                         </Grid>
                     ))}
                 </Grid>
