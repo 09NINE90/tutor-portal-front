@@ -96,10 +96,10 @@ export default function RootLayout({
         </head>
         <body>
         <Toaster
-            position="top-right"
+            position="top-center"
             gutter={5}
             containerStyle={{
-                top: 80,
+                top: 15,
             }}
             toastOptions={{
                 style: {

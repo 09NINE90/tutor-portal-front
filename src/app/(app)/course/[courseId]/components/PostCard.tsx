@@ -130,10 +130,8 @@ const PostCard = ({
                 <Stack direction={{xs: 'column', sm: 'row'}}
                        spacing={1}
                        sx={{
-                           mb: 2,
-                           alignItems: 'center',
-                           flexWrap: 'wrap',
-                           justifyContent: 'start'
+                           alignItems: 'end',
+                           justifyContent: 'end'
                        }}
                 >
                     {task.dueAt && (
@@ -152,7 +150,8 @@ const PostCard = ({
                 </Stack>
 
                 {task.files && task.files.length > 0 && (
-                    <Stack direction={{xs: 'column', md: 'row'}} flexWrap="wrap" spacing={1} sx={{mb: 2}}>
+                    <Stack direction={{xs: 'column', sm: 'row'}} flexWrap="wrap" spacing={1}
+                           sx={{mt: 2, justifyContent: 'end'}}>
                         {task.files.map((file) => (
                             <FileButton key={file.id} file={file}/>
                         ))}

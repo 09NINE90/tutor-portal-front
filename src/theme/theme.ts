@@ -47,7 +47,7 @@ export const theme = createTheme({
             dark: '#C69F78',
         },
         info: {
-            main: '#A8D0E5',  // Небесный
+            main: '#4891af',  // Небесный
             light: '#DAFFFF',
             dark: '#779FB3',
         },
