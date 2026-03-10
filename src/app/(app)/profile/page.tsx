@@ -177,7 +177,7 @@ export default function ProfilePage() {
                 middleName: editProfileData.middleName,
             }))
 
-            setEditing(!editing);
+            handleEditing();
         } catch (err) {
             const data = normalizeApiError(err);
             if (data?.error === 'VALIDATION_ERROR' && data.fieldErrors) {

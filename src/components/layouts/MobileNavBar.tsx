@@ -55,6 +55,8 @@ export function MobileNavBar() {
                 sx={{
                     borderRadius: 'inherit',
                     backgroundColor: 'transparent',
+                    display: 'flex',
+                    justifyContent: 'space-between',
 
                     '& .MuiBottomNavigationAction-root': {
                         minWidth: 'auto',
