@@ -1,18 +1,21 @@
 'use client';
 
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {usersApi} from '@/app/lib/apiClient';
 import {
-    Box, Card,
-    Chip,
+    Box, Button, Card, Fade,
     Divider,
-    Stack,
-    Typography,
+    Stack, TextField, Tooltip,
+    Typography
 } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import {toLocaleDate} from "@/utils/dateTimeUtils";
 import AvatarUpload from "@/app/(app)/profile/components/AvatarUpload";
 import PageContainer from "@/components/PageContainer";
+import EditIcon from '@mui/icons-material/Edit';
+import CloseIcon from '@mui/icons-material/Close';
+import {normalizeApiError} from "@/utils/normalizeApiError";
+import ProfileLoading from "@/app/(app)/profile/components/ProfileLoading";
 
 interface UserProfileResponse {
     id: string;
@@ -24,6 +27,18 @@ interface UserProfileResponse {
     birthDate?: Date | null;
     gender?: string;
     avatarUrl?: string;
+}
+
+interface FieldErrors {
+    firstName?: string[];
+    lastName?: string[];
+    middleName?: string[];
+}
+
+interface UserEditProfile {
+    firstName: string;
+    lastName: string;
+    middleName?: string;
 }
 
 interface UploadResponse {
@@ -42,8 +57,18 @@ export default function ProfilePage() {
         gender: '',
         avatarUrl: ''
     });
+    const [editProfileData, setEditProfileData] = useState<UserEditProfile>({
+        firstName: '',
+        lastName: '',
+        middleName: '',
+    });
     const [error, setError] = useState<any>(null);
     const [loading, setLoading] = useState(true);
+    const [editLoading, setEditLoading] = useState(false);
+    const [editError, setEditError] = useState<any>(null);
+    const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+    const [editing, setEditing] = useState(false);
+    const [showView, setShowView] = useState(true);
     const [uploading, setUploading] = useState(false);
     const [previewImage, setPreviewImage] = useState<string | null>(null);
 
@@ -51,11 +76,24 @@ export default function ProfilePage() {
         loadProfile();
     }, []);
 
+    const setEditProfile = useCallback(() => {
+        setEditProfileData({
+            firstName: profileData.firstName,
+            lastName: profileData.lastName,
+            middleName: profileData.middleName,
+        });
+    }, [profileData]);
+
     const loadProfile = async () => {
         try {
             setLoading(true);
             const res = await usersApi.get('/profile');
             setProfileData(res.data);
+            setEditProfileData({
+                firstName: res.data.firstName,
+                lastName: res.data.lastName,
+                middleName: res.data.middleName,
+            });
         } catch (err) {
             setError(err);
         } finally {
@@ -99,6 +137,60 @@ export default function ProfilePage() {
         }
     };
 
+    const handleChange =
+        (field: keyof UserEditProfile) =>
+            (event: React.ChangeEvent<HTMLInputElement>) => {
+                const value = event.target.value;
+                setEditProfileData(prev => ({
+                    ...prev,
+                    [field]: value,
+                }));
+            };
+
+    const handleEditing = () => {
+        if (editing) {
+            setEditing(false);
+            setTimeout(() => {
+                setEditing(false);
+                setShowView(true);
+            }, 300);
+        } else {
+            setShowView(false);
+            setTimeout(() => {
+                setEditing(true);
+                setEditing(true);
+            }, 300);
+        }
+    };
+
+    const handleSave = async () => {
+        try {
+            setEditLoading(true);
+            setFieldErrors({});
+            setEditError(null);
+
+            await usersApi.put('/profile', editProfileData);
+            setProfileData(prev => ({
+                ...prev,
+                firstName: editProfileData.firstName,
+                lastName: editProfileData.lastName,
+                middleName: editProfileData.middleName,
+            }))
+
+            setEditing(!editing);
+        } catch (err) {
+            const data = normalizeApiError(err);
+            if (data?.error === 'VALIDATION_ERROR' && data.fieldErrors) {
+                setFieldErrors(data.fieldErrors as FieldErrors);
+                setEditError('Исправьте ошибки в форме.');
+            } else {
+                setEditError('Что-то пошло не так.');
+            }
+        } finally {
+            setEditLoading(false);
+        }
+    }
+
     const fullName = `${profileData.lastName} ${profileData.firstName} ${profileData.middleName || ''}`.trim();
 
     if (error) {
@@ -107,9 +199,7 @@ export default function ProfilePage() {
 
     if (loading) {
         return (
-            <Box display="flex" justifyContent="center" alignItems="center" minHeight="50vh">
-                <Typography variant="h6">Загрузка профиля...</Typography>
-            </Box>
+            <ProfileLoading/>
         );
     }
 
@@ -120,92 +210,156 @@ export default function ProfilePage() {
             }}>
                 <Grid container justifyContent="center">
                     <Grid size={{xs: 12, sm: 10, md: 7}}>
-                        <Card
-                            elevation={0}
-                            sx={{
-                                p: {xs: 3, md: 4}
-                            }}
-                        >
-                            <Stack spacing={3}>
-                                {/* Аватар и базовая информация */}
-                                <Stack direction="row" spacing={3} alignItems="center">
-                                    <AvatarUpload
-                                        avatarUrl={previewImage || profileData.avatarUrl || null}
-                                        firstNameInitial={firstNameInitial}
-                                        uploading={uploading}
-                                        onAvatarChange={uploadAvatar}
-                                        size="medium"
-                                    />
-
-                                    <Box flex={1}>
-                                        <Typography variant="h4" fontWeight={700}
-                                                    gutterBottom
-                                                    sx={{
-                                                        mb: 0.5,
-                                                        maxWidth: '80%',
-                                                    }}
+                        {editing ? (
+                            <Fade in={!showView} timeout={500}>
+                                <Card
+                                    elevation={0}
+                                    sx={{
+                                        p: {xs: 3, md: 4},
+                                        position: 'relative',
+                                    }}
+                                >
+                                    <Tooltip title="Отмена">
+                                        <Box
+                                            onClick={handleEditing}
+                                            sx={{
+                                                position: 'absolute',
+                                                top: 20,
+                                                right: 30,
+                                                cursor: 'pointer',
+                                            }}
                                         >
-                                            {fullName || profileData.email}
-                                        </Typography>
-                                        <Typography variant="subtitle2"
-                                                    color="text.secondary"
-                                                    noWrap
-                                                    sx={{
-                                                        overflow: 'hidden',
-                                                        textOverflow: 'ellipsis',
-                                                        width: '80%',
-                                                    }}
+                                            <CloseIcon sx={{color: 'text.primary'}}/>
+                                        </Box>
+                                    </Tooltip>
+                                    <Stack spacing={3} pt={3}>
+                                        <TextField
+                                            label="Фамилия"
+                                            fullWidth
+                                            required
+                                            value={editProfileData.lastName}
+                                            onChange={handleChange('lastName')}
+                                            error={!!fieldErrors.lastName}
+                                            helperText={fieldErrors.lastName?.[0] ?? ''}
+                                        />
+
+                                        <TextField
+                                            label="Имя"
+                                            fullWidth
+                                            required
+                                            value={editProfileData.firstName}
+                                            onChange={handleChange('firstName')}
+                                            error={!!fieldErrors.firstName}
+                                            helperText={fieldErrors.firstName?.[0] ?? ''}
+                                        />
+
+                                        <TextField
+                                            label="Отчество"
+                                            fullWidth
+                                            value={editProfileData.middleName}
+                                            onChange={handleChange('middleName')}
+                                            error={!!fieldErrors.middleName}
+                                            helperText={fieldErrors.middleName?.[0] ?? ''}
+                                        />
+                                        <Button variant='contained'
+                                                onClick={handleSave}
+                                                loading={editLoading}
+                                                disabled={editLoading}
                                         >
-                                            {profileData.email}
-                                        </Typography>
-                                    </Box>
-                                </Stack>
+                                            Сохранить
+                                        </Button>
+                                    </Stack>
+                                </Card>
+                            </Fade>
+                        ) : (
+                            <Fade in={showView} timeout={500}>
+                                <Card
+                                    elevation={0}
+                                    sx={{
+                                        p: {xs: 3, md: 4},
+                                        position: 'relative',
+                                    }}
+                                >
+                                    <Tooltip title="Редактировать профиль">
+                                        <Box
+                                            onClick={handleEditing}
+                                            sx={{
+                                                position: 'absolute',
+                                                top: 20,
+                                                right: 30,
+                                                cursor: 'pointer',
+                                            }}
+                                        >
+                                            <EditIcon sx={{color: 'text.primary'}}/>
+                                        </Box>
+                                    </Tooltip>
 
-                                <Divider/>
 
-                                {/* Личные данные */}
-                                <Box>
-                                    <Typography variant="h6" gutterBottom fontWeight={600}>
-                                        Личные данные
-                                    </Typography>
-                                    <Grid container spacing={2}>
-                                        <Grid size={6}>
-                                            <Typography variant="body2" color="text.secondary">
-                                                Дата рождения
-                                            </Typography>
-                                            <Typography variant="body1">
-                                                {formatBirthDate(profileData.birthDate)}
-                                            </Typography>
-                                        </Grid>
-                                        <Grid size={6}>
-                                            <Typography variant="body2" color="text.secondary">
-                                                Пол
-                                            </Typography>
-                                            <Typography variant="body1">
-                                                {profileData.gender}
-                                            </Typography>
-                                        </Grid>
-                                    </Grid>
-                                </Box>
-                            </Stack>
-                        </Card>
+                                    <Stack spacing={3}>
+                                        {/* Аватар и базовая информация */}
+                                        <Stack direction="row" spacing={3} alignItems="center">
+                                            <AvatarUpload
+                                                avatarUrl={previewImage || profileData.avatarUrl || null}
+                                                firstNameInitial={firstNameInitial}
+                                                uploading={uploading}
+                                                onAvatarChange={uploadAvatar}
+                                                size="medium"
+                                            />
 
-                        {/* Быстрые действия */}
-                        <Card
-                            elevation={0}
-                            sx={{mt: {xs: 2, md: 3}, p: 3}}>
-                            <Typography variant="h6" gutterBottom fontWeight={600}>
-                                Быстрые действия
-                            </Typography>
-                            <Stack direction={{xs: 'column', sm: 'row'}} spacing={2}>
-                                <Chip
-                                    label="Редактировать профиль"
-                                    variant="outlined"
-                                    clickable
-                                    sx={{flex: 1, justifyContent: 'center'}}
-                                />
-                            </Stack>
-                        </Card>
+                                            <Box flex={1}>
+                                                <Typography variant="h4" fontWeight={700}
+                                                            gutterBottom
+                                                            sx={{
+                                                                mb: 0.5,
+                                                                maxWidth: '80%',
+                                                            }}
+                                                >
+                                                    {fullName || profileData.email}
+                                                </Typography>
+                                                <Typography variant="subtitle2"
+                                                            color="text.secondary"
+                                                            noWrap
+                                                            sx={{
+                                                                overflow: 'hidden',
+                                                                textOverflow: 'ellipsis',
+                                                                width: '80%',
+                                                            }}
+                                                >
+                                                    {profileData.email}
+                                                </Typography>
+                                            </Box>
+                                        </Stack>
+
+                                        <Divider/>
+
+                                        {/* Личные данные */}
+                                        <Box>
+                                            <Typography variant="h6" gutterBottom fontWeight={600}>
+                                                Личные данные
+                                            </Typography>
+                                            <Grid container spacing={2}>
+                                                <Grid size={6}>
+                                                    <Typography variant="body2" color="text.secondary">
+                                                        Дата рождения
+                                                    </Typography>
+                                                    <Typography variant="body1">
+                                                        {formatBirthDate(profileData.birthDate)}
+                                                    </Typography>
+                                                </Grid>
+                                                <Grid size={6}>
+                                                    <Typography variant="body2" color="text.secondary">
+                                                        Пол
+                                                    </Typography>
+                                                    <Typography variant="body1">
+                                                        {profileData.gender}
+                                                    </Typography>
+                                                </Grid>
+                                            </Grid>
+                                        </Box>
+                                    </Stack>
+                                </Card>
+                            </Fade>
+                        )}
                     </Grid>
                 </Grid>
             </Box>

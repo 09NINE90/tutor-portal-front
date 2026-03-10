@@ -8,7 +8,7 @@ const Footer = () => {
             bgcolor: 'background.paper',
             borderTop: 1,
             borderColor: 'divider',
-            pb: {xs: 12, md: 0},
+            pb: {xs: 12, md: 6},
         }}>
             <Container maxWidth="lg">
                 <Stack spacing={2} alignItems="center" textAlign="center">

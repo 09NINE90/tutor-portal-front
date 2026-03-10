@@ -4,6 +4,7 @@ import {Avatar, Box, Card, CardContent, Skeleton, Stack, Typography} from "@mui/
 import React, {useEffect, useState} from "react";
 import type {ICourse} from "@/types/course.interface";
 import AddPhotoAlternateOutlinedIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
+import PanoramaOutlinedIcon from "@mui/icons-material/PanoramaOutlined";
 
 interface Props {
     isMobile: boolean;
@@ -60,29 +61,30 @@ const CourseTitleBlock = ({isMobile, course}: Props) => {
                         },
                     }}
                 >
-                    <Stack direction="column" spacing={2}
-                           sx={{
-                               borderRadius: 3,
-                               width: '100%',
-                               height: '100%',
-                               border: '2px dashed',
-                               borderColor: 'primary.main',
-                               textAlign: 'center',
-                               alignItems: 'center',
-                               justifyContent: 'center',
-                           }}
-                    >
-                        <AddPhotoAlternateOutlinedIcon
-                            sx={{
-                                fontSize: 80,
-                                color: 'text.secondary',
-                                transition: 'all 0.2s ease-in-out'
-                            }}
-                        />
-                        <Typography variant='body1' color='textSecondary'>
-                            Загрузите изображение
-                        </Typography>
-                    </Stack>
+                    <PanoramaOutlinedIcon sx={{fontSize: {xs: 100, md: 150}, color: 'text.secondary'}}/>
+                    {/*<Stack direction="column" spacing={2}*/}
+                    {/*       sx={{*/}
+                    {/*           borderRadius: 3,*/}
+                    {/*           width: '100%',*/}
+                    {/*           height: '100%',*/}
+                    {/*           border: '2px dashed',*/}
+                    {/*           borderColor: 'primary.main',*/}
+                    {/*           textAlign: 'center',*/}
+                    {/*           alignItems: 'center',*/}
+                    {/*           justifyContent: 'center',*/}
+                    {/*       }}*/}
+                    {/*>*/}
+                    {/*    <AddPhotoAlternateOutlinedIcon*/}
+                    {/*        sx={{*/}
+                    {/*            fontSize: 80,*/}
+                    {/*            color: 'text.secondary',*/}
+                    {/*            transition: 'all 0.2s ease-in-out'*/}
+                    {/*        }}*/}
+                    {/*    />*/}
+                    {/*    <Typography variant='body1' color='textSecondary'>*/}
+                    {/*        Загрузите изображение*/}
+                    {/*    </Typography>*/}
+                    {/*</Stack>*/}
                 </Avatar>
             </Box>
 

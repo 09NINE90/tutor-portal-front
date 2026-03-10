@@ -4,7 +4,7 @@ import React from "react";
 import {useRouter} from "next/navigation";
 import {theme} from "@theme/theme";
 
-const PageContainer = ({children}: any) => {
+const PageContainer = ({showBack = true, children}: any) => {
 
     const router = useRouter();
     const isMobile = useMediaQuery(theme.breakpoints.down('md'));
@@ -26,7 +26,7 @@ const PageContainer = ({children}: any) => {
                 startIcon={<ArrowBackIcon/>}
                 sx={{
                     ml: 3,
-                    display: isMobile ? 'none' : null,
+                    display: isMobile || !showBack ? 'none' : null,
                     position: 'absolute',
                     color: 'text.secondary',
                     borderColor: 'divider',
