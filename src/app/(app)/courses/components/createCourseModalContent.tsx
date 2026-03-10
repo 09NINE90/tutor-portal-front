@@ -4,6 +4,7 @@ import {courseApi} from "@/app/lib/apiClient";
 import ImageIcon from '@mui/icons-material/Image';
 import CloseIcon from '@mui/icons-material/Close';
 import {COURSE_DESC_LIMIT, COURSE_NAME_LIMIT} from "@/constants";
+import toast from "react-hot-toast";
 
 interface CreateCourseModalContentProps {
     onClose: () => void;
@@ -52,6 +53,7 @@ export default function CreateCourseModalContent({
                 headers: {'Content-Type': 'multipart/form-data'}
             });
 
+            toast.success("Курс создан!")
             onSuccess?.();
             onClose();
         } catch (err) {

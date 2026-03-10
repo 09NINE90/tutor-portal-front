@@ -57,7 +57,7 @@ export function FileUploadArea({files, onFilesChange, onRemoveFile, maxFiles, di
                     {dragActive ? 'Отпустите файлы' : 'Перетащите файлы сюда'}
                 </Typography>
                 <Typography variant="caption" color="text.secondary">
-                    или кликните (макс. {maxFiles} файлов, PDF/DOC/JPG/PNG)
+                    или кликните (макс. {maxFiles} файлов, PDF/DOC/JPG/PNG/TXT)
                 </Typography>
                 <Typography variant="caption" color={files.length >= maxFiles ? 'error.main' : 'primary.main'}>
                     Выбрано: {files.length}/{maxFiles}

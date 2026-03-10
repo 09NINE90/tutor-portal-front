@@ -17,6 +17,7 @@ import type {ApiError} from "@/types/apiError.interface";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import {type CreateInviteLinkRqDto, emptyCreateInviteLink, type InviteLinkRsDto} from "@/types/course.interface";
 import InviteLinkSection from "@/app/(app)/course/[courseId]/components/InviteLinkSection";
+import toast from "react-hot-toast";
 
 interface Props {
     onClose: () => void;
@@ -115,6 +116,8 @@ const AddUserModalContent = ({onClose, onSuccess, courseId}: Props) => {
             await courseApi.post(`/${courseId}/invite`, formData, {
                 headers: {'Content-Type': 'multipart/form-data'}
             });
+
+            toast.success(`Пользователь ${selectedUser.lastName} ${selectedUser.firstName} приглашен!`)
             onSuccess()
             onClose()
         } catch (err) {

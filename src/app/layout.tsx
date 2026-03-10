@@ -4,6 +4,9 @@ import type {Metadata, Viewport} from 'next';
 import {PORTAL_TITLE} from "@/constants";
 import Script from "next/script";
 import YandexMetricaProvider from "@/components/utils/YandexMetricaProvider";
+import {Toaster} from "react-hot-toast";
+import {theme} from "@theme/theme";
+import {darkTheme} from "@theme/darkTheme";
 
 export const metadata: Metadata = {
     title: PORTAL_TITLE,
@@ -50,8 +53,8 @@ export const viewport: Viewport = {
     maximumScale: 1,
     userScalable: false,
     themeColor: [
-        {media: "(prefers-color-scheme: light)", color: "#ffffff"},
-        {media: "(prefers-color-scheme: dark)", color: "#2A2A2A"},
+        {media: "(prefers-color-scheme: light)", color: theme.palette.background.paper},
+        {media: "(prefers-color-scheme: dark)", color: darkTheme.palette.background.paper},
     ],
     colorScheme: 'light dark',
 }
@@ -92,11 +95,39 @@ export default function RootLayout({
             </Script>
         </head>
         <body>
+        <Toaster
+            position="top-right"
+            gutter={5}
+            containerStyle={{
+                top: 80,
+            }}
+            toastOptions={{
+                style: {
+                    background: theme.palette.background.paper,
+                    color: theme.palette.text.primary,
+                    fontFamily: theme.typography.fontFamily,
+                    fontSize: theme.typography.body2.fontSize,
+                    padding: '12px 16px',
+                    borderRadius: '8px',
+                },
+                success: {
+                    style: {
+                        background: theme.palette.success.light,
+                    },
+                },
+                error: {
+                    style: {
+                        background: theme.palette.error.light,
+                    },
+                },
+                duration: 3000,
+            }}
+        />
         <Suspense fallback={null}>
             <YandexMetricaProvider/>
         </Suspense>
         <ThemeRegistry options={{key: 'mui'}}>
-        {children}
+            {children}
         </ThemeRegistry>
         <noscript>
             <div>

@@ -16,6 +16,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import CloseIcon from '@mui/icons-material/Close';
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import ProfileLoading from "@/app/(app)/profile/components/ProfileLoading";
+import toast from "react-hot-toast";
 
 interface UserProfileResponse {
     id: string;
@@ -177,6 +178,7 @@ export default function ProfilePage() {
                 middleName: editProfileData.middleName,
             }))
 
+            toast.success('Данные обновлены!')
             handleEditing();
         } catch (err) {
             const data = normalizeApiError(err);
@@ -190,6 +192,12 @@ export default function ProfilePage() {
             setEditLoading(false);
         }
     }
+
+    const isSameInfo = profileData.firstName.trim() === editProfileData.firstName.trim() &&
+        profileData.lastName.trim() === editProfileData.lastName.trim() &&
+        profileData?.middleName?.trim() === editProfileData?.middleName?.trim();
+
+    const saveDisabled = isSameInfo || editLoading;
 
     const fullName = `${profileData.lastName} ${profileData.firstName} ${profileData.middleName || ''}`.trim();
 
@@ -211,7 +219,7 @@ export default function ProfilePage() {
                 <Grid container justifyContent="center">
                     <Grid size={{xs: 12, sm: 10, md: 7}}>
                         {editing ? (
-                            <Fade in={!showView} timeout={500}>
+                            <Fade key="edit" in={!showView} timeout={500}>
                                 <Card
                                     elevation={0}
                                     sx={{
@@ -264,7 +272,7 @@ export default function ProfilePage() {
                                         <Button variant='contained'
                                                 onClick={handleSave}
                                                 loading={editLoading}
-                                                disabled={editLoading}
+                                                disabled={saveDisabled}
                                         >
                                             Сохранить
                                         </Button>
@@ -272,7 +280,7 @@ export default function ProfilePage() {
                                 </Card>
                             </Fade>
                         ) : (
-                            <Fade in={showView} timeout={500}>
+                            <Fade key="view" in={showView} timeout={500}>
                                 <Card
                                     elevation={0}
                                     sx={{

@@ -26,6 +26,7 @@ import {formatDueAtUTC} from "@/utils/dateTimeUtils";
 import {getPointByValue} from "@/utils/textUtils";
 import CustomSlider from "@/components/utils/CustomSlider";
 import {TASK_DESC_LIMIT, TASK_TITLE_LIMIT} from "@/constants";
+import toast from "react-hot-toast";
 
 interface Props {
     courseId: string;
@@ -107,6 +108,8 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
             const taskResponse = await taskApi.post<TaskDto>(`/${courseId}`, payload);
             setTaskId(taskResponse.data.id);
             setUploadProgress(40);
+
+            toast.success(`Задание создано!`)
         } catch (err) {
             setError(normalizeApiError(err));
             setStep('CREATING_TASK_ERROR');

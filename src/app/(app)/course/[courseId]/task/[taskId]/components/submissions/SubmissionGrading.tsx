@@ -7,6 +7,7 @@ import CustomSlider from "@/components/utils/CustomSlider";
 import {taskSubmissionApi} from "@/app/lib/apiClient";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import type {ApiError} from "@/types/apiError.interface";
+import toast from "react-hot-toast";
 
 interface Props {
     taskData: TaskWithAccess;
@@ -57,6 +58,7 @@ const SubmissionGrading = ({
             setEditingId(null);
             setGradeValue(0);
             setFeedbackValue('');
+            toast.success(`Оценено!`)
         } catch (e) {
             setError(normalizeApiError(e))
         } finally {
