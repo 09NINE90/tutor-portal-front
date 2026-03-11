@@ -41,7 +41,7 @@ const MemberRow = ({member}: MemberRowProps) => {
                     handleImageLoad={handleImageLoad}
                 />
             </Box>
-            <Tooltip title={`${displayName} (${member.email})`}>
+            <Tooltip title={`${displayName} (${member.email || 'Почта не указана'})`}>
                 <Box sx={{flex: 1, minWidth: 0}}>
                     <Typography
                         variant="body1"
