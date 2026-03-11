@@ -160,7 +160,7 @@ export default function CourseTasksList({courseId, canCreateTask}: Props) {
                     {canCreateTask && (
                         <>
                             <Typography color="text.secondary" variant="body1">
-                                Будьте первым, кто создаст задание!
+                                Создайте первое задание!
                             </Typography>
 
                             <Button
