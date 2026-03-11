@@ -66,7 +66,7 @@ export default function Page() {
         dashboardData.courses.forEach((course, index) => {
             timeouts[index] = setTimeout(() => {
                 setAnimatedCourses(prev => ({...prev, [course.id]: true}));
-            }, index * 100);
+            }, index * 50);
         });
 
         return () => timeouts.forEach(clearTimeout);

@@ -48,6 +48,7 @@ const CoursePage = () => {
             setCourseStatus(res.data.status);
             setPermissions(res.data.permissions);
             setCourse(res.data.course);
+            await courseApi.put(`/${id}`);
         } catch (err) {
             setError(err);
         } finally {
