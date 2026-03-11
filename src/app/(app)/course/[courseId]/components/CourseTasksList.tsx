@@ -147,7 +147,7 @@ export default function CourseTasksList({courseId, isTutor}: Props) {
                     </Typography>
 
                     <Typography color="text.secondary" variant="body1">
-                        Будьте первым, кто создаст задание!
+                        Создайте первое задание!
                     </Typography>
 
                     {isTutor && (
