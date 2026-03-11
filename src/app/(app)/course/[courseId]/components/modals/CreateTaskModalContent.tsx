@@ -9,7 +9,7 @@ import {
     Switch,
     Alert,
     Typography,
-    LinearProgress, Slider
+    LinearProgress,
 } from '@mui/material';
 import {DateTimePicker} from '@mui/x-date-pickers/DateTimePicker';
 import {AdapterDateFns} from '@mui/x-date-pickers/AdapterDateFns';
@@ -23,10 +23,9 @@ import {normalizeApiError} from "@/utils/normalizeApiError";
 import type {ApiError} from "@/types/apiError.interface";
 import {format, parseISO} from "date-fns";
 import {formatDueAtUTC} from "@/utils/dateTimeUtils";
-import {getPointByValue} from "@/utils/textUtils";
-import CustomSlider from "@/components/utils/CustomSlider";
 import {TASK_DESC_LIMIT, TASK_TITLE_LIMIT} from "@/constants";
 import toast from "react-hot-toast";
+import ScoreField from "@/components/utils/ScoreField";
 
 interface Props {
     courseId: string;
@@ -159,7 +158,6 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
                 </Alert>
             )}
 
-
             {loading && (
                 <Box sx={{width: '100%'}}>
                     <Typography variant="body2" sx={{mb: 1}}>
@@ -208,7 +206,7 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
                         `Текст задания (${TASK_DESC_LIMIT} символов)`
                 }
                 multiline
-                rows={4}
+                rows={3}
                 fullWidth
                 required
                 value={form.content}
@@ -291,14 +289,14 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
                             }}
                         />
                         {isAssignment && form.requiresGrading && (
-                        <Stack direction="column" spacing={2} alignItems="start">
-                            <Typography color="text.primary">Максимум: {getPointByValue(form.maxScore ?? 1)}</Typography>
-                            <CustomSlider
-                                value={form.maxScore}
-                                setValue={(newValue) => setForm({...form, maxScore: newValue as number})}
-                                label={getPointByValue(form.maxScore ?? 1)}
-                            />
-                        </Stack>
+                            <Stack direction="row" spacing={2} alignItems="center" py={1} width={'100%'}>
+                                <Typography color="text.primary">Максимум: </Typography>
+                                <ScoreField
+                                    value={form.maxScore}
+                                    maxValue={100}
+                                    setValue={(newValue) => setForm({...form, maxScore: newValue as number})}
+                                />
+                            </Stack>
                         )}
                     </Stack>
                 </Stack>

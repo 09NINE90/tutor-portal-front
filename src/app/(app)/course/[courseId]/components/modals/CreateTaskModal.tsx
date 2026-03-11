@@ -23,7 +23,7 @@ const CreateTaskModal = ({
         <Modal
             open={open}
             width={{xs: '95vw', sm: 500, md: 700, lg: 900}}
-            height={{xs: '95vh', sm: 830}}
+            height={{xs: '90vh', sm: 830}}
             onClose={() => setOpen(false)}
             title="Новое задание"
         >

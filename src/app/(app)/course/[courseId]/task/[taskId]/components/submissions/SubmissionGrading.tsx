@@ -1,13 +1,12 @@
 import {Alert, Box, Button, Collapse, Stack, TextField, Typography} from "@mui/material";
-import {getPointByValue} from "@/utils/textUtils";
 import {Send} from "@mui/icons-material";
 import type {TaskSubmission, TaskWithAccess} from "@/types/task.interface";
-import {useState} from "react";
-import CustomSlider from "@/components/utils/CustomSlider";
+import React, {useState} from "react";
 import {taskSubmissionApi} from "@/app/lib/apiClient";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import type {ApiError} from "@/types/apiError.interface";
 import toast from "react-hot-toast";
+import ScoreField from "@/components/utils/ScoreField";
 
 interface Props {
     taskData: TaskWithAccess;
@@ -72,21 +71,16 @@ const SubmissionGrading = ({
             <Box sx={{mt: 3, p: 3, backgroundColor: 'warning.50', borderRadius: 2}}>
                 <Typography variant="h6" gutterBottom>Оценить сдачу</Typography>
                 <Stack spacing={2}>
-                    <Box>
+                    <Stack direction="row" spacing={2} alignItems="center" py={1} width={'100%'}>
                         <Typography variant="subtitle2" gutterBottom>
-                            Оценка (макс. {taskData.task.maxScore})
+                            Оценка:
                         </Typography>
-                        <CustomSlider
+                        <ScoreField
                             value={gradeValue}
-                            setValue={setGradeValue}
-                            label={getPointByValue(gradeValue)}
                             maxValue={taskData.task.maxScore}
+                            setValue={setGradeValue}
                         />
-                        <Typography variant="caption" color="text.secondary"
-                                    sx={{ml: 1}}>
-                            {gradeValue} / {taskData.task.maxScore} баллов
-                        </Typography>
-                    </Box>
+                    </Stack>
                     <TextField
                         multiline
                         rows={3}

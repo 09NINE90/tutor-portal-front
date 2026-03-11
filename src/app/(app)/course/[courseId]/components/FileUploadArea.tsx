@@ -43,16 +43,16 @@ export function FileUploadArea({files, onFilesChange, onRemoveFile, maxFiles, di
                     borderRadius: 2,
                     p: 3,
                     textAlign: 'center',
+                    justifyContent: 'center',
                     cursor: disabled ? 'default' : 'pointer',
                     bgcolor: dragActive ? 'action.hover' : 'background.paper',
-                    minHeight: 'fit-content',
+                    height: {xs: 130, md: 200},
                     display: 'flex',
                     flexDirection: 'column',
                     gap: 1,
                     opacity: disabled ? 0.6 : 1
                 }}
             >
-                <AttachFile sx={{fontSize: 32, color: 'grey.500'}}/>
                 <Typography variant="body1" color="text.secondary">
                     {dragActive ? 'Отпустите файлы' : 'Перетащите файлы сюда'}
                 </Typography>

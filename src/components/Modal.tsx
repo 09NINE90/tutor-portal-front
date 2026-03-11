@@ -19,7 +19,7 @@ interface ModalProps {
     title?: string;
     maxWidth?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | false;
     fullWidth?: boolean;
-    fullScreen?: boolean;
+    fullScreen?: boolean | Record<string, boolean>;
     width?: string | number | Record<string, string | number>;
     height?: string | number | Record<string, string | number>;
     size?: 'sm' | 'md' | 'lg' | 'xl' | 'auto';
