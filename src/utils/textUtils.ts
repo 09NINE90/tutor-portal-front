@@ -26,6 +26,9 @@ export const getPointByValue = (value: number) =>
 export const getPointByValueTextOnly = (value: number) =>
     `${declension(value, ['балл', 'балла', 'баллов'])}`;
 
+export const getFileByValue = (value: number) =>
+    `${value} ${declension(value, ['файл', 'файла', 'файлов'])}`;
+
 const getMinutesByValue = (value: number) =>
     `${value} ${declension(value, ['минута', 'минуты', 'минут'])}`;
 

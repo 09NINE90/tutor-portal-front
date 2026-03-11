@@ -91,7 +91,9 @@ const TaskPage = () => {
                             {pageData.task.body}
                         </Typography>
 
-                        <Divider sx={{my: 1}}/>
+                        {pageData?.task?.type !== 'ANNOUNCEMENT' && (
+                            <Divider sx={{my: 1}}/>
+                        )}
 
                         <DueAtText task={pageData.task}/>
 

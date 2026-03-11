@@ -7,6 +7,7 @@ const InfoChip = ({text}: { text: string }) => {
             label={text}
             color="info"
             variant="outlined"
+            size="small"
             sx={{mb: 2}}
         />
     )
