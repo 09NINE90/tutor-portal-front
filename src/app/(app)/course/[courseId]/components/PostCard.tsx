@@ -1,12 +1,11 @@
 import type {TaskDto} from "@/types/task.interface";
-import {Box, Button, Card, CardContent, Chip, Stack, Tooltip, Typography} from "@mui/material";
-import {truncateText} from "@/utils/truncateText";
-import {AttachFile, KeyboardArrowDown, KeyboardArrowUp} from "@mui/icons-material";
+import {Box, Button, Card, CardContent, Chip, IconButton, Stack, Tooltip, Typography} from "@mui/material";
+import {KeyboardArrowDown, KeyboardArrowUp} from "@mui/icons-material";
 import {toLocaleDateTime} from "@/utils/dateTimeUtils";
 import {useRouter} from "next/navigation";
-import {isNumberValid, isTask} from "@/utils/taskUtils";
 import React from "react";
 import InfoChip from "@/components/utils/infoChip";
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import FileButton from "@/components/utils/FileButton";
 
 interface Props {
@@ -30,15 +29,17 @@ const PostCard = ({
 
     return (
         <Card
+            elevation={0}
             key={task.id}
-            sx={{mb: 3}}
+            sx={{mb: {xs: 2, md: 3}}}
         >
             <CardContent sx={{p: {xs: 3, md: 4}}}>
-                <Stack onClick={handleClick}
-                       direction="row"
-                       justifyContent="space-between"
-                       alignItems="flex-start"
-                       sx={{mb: 2, '&:hover': {cursor: 'pointer'}}}>
+                <Stack
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    sx={{mb: 1}}
+                >
                     <Tooltip title={task?.title || 'Без названия'}>
                         <Typography variant="h5"
                                     noWrap
@@ -51,16 +52,25 @@ const PostCard = ({
                             {task?.title || 'Без названия'}
                         </Typography>
                     </Tooltip>
-                    <Chip
-                        label={task.typeRu}
-                        size="small"
-                        color={task.type === 'ANNOUNCEMENT' ? 'default' : 'primary'}
-                    />
+
+                    <IconButton
+                        sx={{
+                            transition: 'all 0.2s ease-in-out',
+                            bgcolor: 'primary.main',
+                            '&:hover': {scale: 1.1}
+                        }}
+                        onClick={handleClick}
+                    >
+                        <OpenInNewIcon fontSize='small' sx={{color: 'white'}}/>
+                    </IconButton>
                 </Stack>
 
-                <Typography variant="body2" color="text.secondary" sx={{mb: 2}}>
-                    {toLocaleDateTime(task.createdAt)}
-                </Typography>
+                <Chip
+                    label={task.typeRu}
+                    size="small"
+                    color={task.type === 'ANNOUNCEMENT' ? 'default' : 'primary'}
+                    sx={{width: 'fit-content', mb: 2}}
+                />
 
                 <Box sx={{mb: 2}}>
                     <Typography
@@ -130,34 +140,29 @@ const PostCard = ({
                 <Stack direction={{xs: 'column', sm: 'row'}}
                        spacing={1}
                        sx={{
-                           mb: 2,
-                           alignItems: 'center',
-                           flexWrap: 'wrap',
-                           justifyContent: 'start'
+                           alignItems: 'end',
+                           justifyContent: 'end'
                        }}
                 >
                     {task.dueAt && (
                         <InfoChip text={`Сдать до ${toLocaleDateTime(task.dueAt)}`}/>
                     )}
-                    {!task.dueAt && isTask(task) && (
-                        <InfoChip text={'Без дедлайна'}/>
-                    )}
-
                     {task.requiresGrading && (
                         <InfoChip text={`Максимум: ${task.maxScore} баллов`}/>
-                    )}
-                    {isTask(task) && !task.requiresGrading && (
-                        <InfoChip text={'Задание без оценки'}/>
                     )}
                 </Stack>
 
                 {task.files && task.files.length > 0 && (
-                    <Stack direction={{xs: 'column', md: 'row'}} flexWrap="wrap" spacing={1} sx={{mb: 2}}>
+                    <Stack direction={{xs: 'column', sm: 'row'}} useFlexGap flexWrap="wrap" spacing={1}
+                           sx={{mt: 2, justifyContent: 'end'}}>
                         {task.files.map((file) => (
                             <FileButton key={file.id} file={file}/>
                         ))}
                     </Stack>
                 )}
+                <Typography variant="body2" color="text.secondary" sx={{pt: 2}}>
+                    {toLocaleDateTime(task.createdAt)}
+                </Typography>
             </CardContent>
         </Card>
     )

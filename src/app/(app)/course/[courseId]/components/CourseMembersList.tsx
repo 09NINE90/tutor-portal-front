@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useState} from "react";
+import {useEffect, useState} from "react";
 import {courseApi} from "@/app/lib/apiClient";
 import type {ICourseMembers} from "@/types/course.interface";
 import {normalizeApiError} from "@/utils/normalizeApiError";
@@ -10,10 +10,10 @@ import AddUserModal from "@/app/(app)/course/[courseId]/components/modals/AddUse
 
 interface Props {
     courseId: string;
-    isTutor: boolean;
+    canInviteUser: boolean;
 }
 
-const CourseMembersList = ({courseId, isTutor}: Props) => {
+const CourseMembersList = ({courseId, canInviteUser}: Props) => {
 
     const [open, setOpen] = useState(false);
     const [error, setError] = useState<ApiError | null>(null);
@@ -45,7 +45,10 @@ const CourseMembersList = ({courseId, isTutor}: Props) => {
 
     if (error) {
         return (
-            <Card sx={{textAlign: 'center', py: 6}}>
+            <Card
+                elevation={0}
+                sx={{textAlign: 'center', py: 6}}
+            >
                 <Alert severity="error">
                     Не удалось загрузить участников курса
                 </Alert>
@@ -61,8 +64,7 @@ const CourseMembersList = ({courseId, isTutor}: Props) => {
 
     const totalCount = courseMembers.length;
 
-    const sortedMembers = isTutor ?
-        courseMembers :
+    const sortedMembers =
         courseMembers.sort((a, b) => {
             if (a.isMe) return -1;
             if (b.isMe) return 1;
@@ -70,12 +72,15 @@ const CourseMembersList = ({courseId, isTutor}: Props) => {
         })
 
     return (
-        <Card sx={{
-            height: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            minHeight: {xs: 200, lg: 400}
-        }}>
+        <Card
+            elevation={0}
+            sx={{
+                height: '100%',
+                display: 'flex',
+                flexDirection: 'column',
+                minHeight: {xs: 200, lg: 400}
+            }}
+        >
             <CardContent sx={{
                 flex: 1,
                 p: {xs: 3, md: 4},
@@ -103,7 +108,7 @@ const CourseMembersList = ({courseId, isTutor}: Props) => {
                         >
                             Участники ещё не добавлены
                         </Typography>
-                        {isTutor && (
+                        {canInviteUser && (
                             <Button
                                 onClick={handleAddUserModal}
                                 variant="contained"
@@ -122,15 +127,7 @@ const CourseMembersList = ({courseId, isTutor}: Props) => {
                         maxHeight: '100%',
                         flexDirection: 'column',
                     }}>
-                        <Stack spacing={2}>
-                            {sortedMembers.map((member) => (
-                                <MemberRow
-                                    key={member.userId}
-                                    member={member}
-                                />
-                            ))}
-                        </Stack>
-                        {isTutor && (
+                        {canInviteUser && (
                             <Button
                                 onClick={handleAddUserModal}
                                 variant="contained"
@@ -139,6 +136,14 @@ const CourseMembersList = ({courseId, isTutor}: Props) => {
                                 Добавить
                             </Button>
                         )}
+                        <Stack spacing={2}>
+                            {sortedMembers.map((member) => (
+                                <MemberRow
+                                    key={member.userId}
+                                    member={member}
+                                />
+                            ))}
+                        </Stack>
                     </Box>
                 )}
             </CardContent>

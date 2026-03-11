@@ -3,7 +3,7 @@
 import PageContainer from "@/components/PageContainer";
 import {useParams} from "next/navigation";
 import {Box, Card, CardContent, Divider, Stack, Typography} from "@mui/material";
-import React, {useEffect, useState} from "react";
+import React, {useCallback, useEffect, useState} from "react";
 import {taskApi} from "@/app/lib/apiClient";
 import {
     emptyTaskWithAccess,
@@ -26,6 +26,10 @@ const TaskPage = () => {
     const [loading, setLoading] = useState(true);
     const [pageData, setPageData] = useState<TaskWithAccess>(emptyTaskWithAccess);
     const [hasSubmission, setHasSubmission] = useState<boolean>(false);
+
+    const canSubmitTask = useCallback(() => {
+        return pageData.permissions.includes('TASK_SUBMIT');
+    }, [pageData.permissions]);
 
     const refreshTask = async () => {
         if (!taskId || !courseId) return;
@@ -67,6 +71,7 @@ const TaskPage = () => {
                 gap: {xs: 1, md: 3}
             }}>
                 <Card
+                    elevation={0}
                     sx={{
                         overflow: 'hidden',
                     }}
@@ -80,11 +85,15 @@ const TaskPage = () => {
                         <Typography variant="h3" color="textPrimary">
                             {pageData.task.title}
                         </Typography>
-                        <Typography variant="body1" color="textPrimary">
+                        <Typography variant="body1" color="textPrimary"
+                                    sx={{whiteSpace: 'pre-line',}}
+                        >
                             {pageData.task.body}
                         </Typography>
 
-                        <Divider sx={{my: 1}}/>
+                        {pageData?.task?.type !== 'ANNOUNCEMENT' && (
+                            <Divider sx={{my: 1}}/>
+                        )}
 
                         <DueAtText task={pageData.task}/>
 
@@ -104,7 +113,7 @@ const TaskPage = () => {
                         )}
                     </CardContent>
                 </Card>
-                {!pageData.isTutor && isTask(pageData.task) && !hasSubmission && (
+                {canSubmitTask() && isTask(pageData.task) && !hasSubmission && (
                     <SubmitTask
                         taskId={taskId}
                         courseId={courseId}

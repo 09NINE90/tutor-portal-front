@@ -12,18 +12,18 @@ interface CreateTaskModalProps {
 }
 
 const CreateTaskModal = ({
-                                            open,
-                                            setOpen,
-                                            courseId,
-                                            refreshTasks,
-                                        }: CreateTaskModalProps) => {
+                             open,
+                             setOpen,
+                             courseId,
+                             refreshTasks,
+                         }: CreateTaskModalProps) => {
     if (!courseId) return null;
 
     return (
         <Modal
             open={open}
-            width={{ xs: '95vw', sm: 500, md: 700, lg: 900 }}
-            height={{ xs: '75vh', sm: 550, md: 650, lg: 750 }}
+            width={{xs: '95vw', sm: 500, md: 700, lg: 900}}
+            height={{xs: '90vh', sm: 830}}
             onClose={() => setOpen(false)}
             title="Новое задание"
         >

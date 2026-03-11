@@ -5,7 +5,7 @@ import React from "react";
 interface ModalCourseProps {
     open: boolean;
     setOpen: (open: boolean) => void;
-    refreshCourses: () => void;  // добавьте интерфейс
+    refreshCourses: () => void;
 }
 
 export default function ModalCourse({
@@ -23,9 +23,7 @@ export default function ModalCourse({
                }}
                height={{
                    xs: '75vh',
-                   sm: 450,
-                   md: 600,
-                   lg: 700
+                   sm: 700,
                }}
                onClose={() => setOpen(false)}
                title="Создать курс">

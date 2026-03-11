@@ -8,10 +8,10 @@ const Footer = () => {
             bgcolor: 'background.paper',
             borderTop: 1,
             borderColor: 'divider',
-            mb: {xs: 5, md: 0},
+            pb: {xs: 12, md: 6},
         }}>
             <Container maxWidth="lg">
-                <Stack spacing={2} alignItems="center">
+                <Stack spacing={2} alignItems="center" textAlign="center">
                     <Typography variant="h6"
                                 color='textPrimary'
                                 fontWeight={600}

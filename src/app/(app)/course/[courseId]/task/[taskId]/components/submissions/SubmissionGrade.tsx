@@ -17,8 +17,8 @@ const SubmissionGrade = ({submission, maxScore}: Props) => {
 
         const percent = (submission.grade / maxScore) * 100;
         let color: 'error' | 'success' | 'warning' = 'error';
-        if (percent >= 80) color = 'success';
         if (percent >= 50) color = 'warning';
+        if (percent >= 80) color = 'success';
 
         return {percent, color, formatted: `${getPointByValue(submission.grade)} / ${maxScore}`};
     }, [submission.grade, maxScore]);

@@ -1,6 +1,6 @@
-import {useCallback, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import {useDebouncedCallback} from 'use-debounce';
-import {courseApi, usersApi} from "@/app/lib/apiClient";
+import {courseApi, coursesApi, usersApi} from "@/app/lib/apiClient";
 import {
     Alert,
     Autocomplete,
@@ -15,6 +15,9 @@ import {
 } from "@mui/material";
 import type {ApiError} from "@/types/apiError.interface";
 import {normalizeApiError} from "@/utils/normalizeApiError";
+import {type CreateInviteLinkRqDto, emptyCreateInviteLink, type InviteLinkRsDto} from "@/types/course.interface";
+import InviteLinkSection from "@/app/(app)/course/[courseId]/components/InviteLinkSection";
+import toast from "react-hot-toast";
 
 interface Props {
     onClose: () => void;
@@ -38,6 +41,52 @@ const AddUserModalContent = ({onClose, onSuccess, courseId}: Props) => {
     const [inviteLoading, setInviteLoading] = useState(false);
     const [inputValue, setInputValue] = useState('');
     const [selectedUser, setSelectedUser] = useState<UserOption | null>(null);
+
+    const [inviteLink, setInviteLink] = useState<InviteLinkRsDto | null>(null);
+    const [createInvite, setCreateInvite] = useState<CreateInviteLinkRqDto>(emptyCreateInviteLink);
+    const [creatingLink, setCreatingLink] = useState(false);
+    const [loadingLink, setLoadingLink] = useState(false);
+    const [copied, setCopied] = useState(false);
+
+    const fetchInviteLink = useCallback(async () => {
+        try {
+            setLoadingLink(true);
+            const res = await coursesApi
+                .get<InviteLinkRsDto>(`/${courseId}/invite-links`);
+            setInviteLink(res.data ?? null);
+        } catch (err) {
+            setError(normalizeApiError(err))
+        } finally {
+            setLoadingLink(false);
+        }
+    }, [courseId]);
+
+    const createInviteLink = useCallback(async () => {
+        if (inviteLink || creatingLink || loadingLink) return;
+
+        try {
+            setCreatingLink(true);
+            setError(null);
+
+            await coursesApi.post(`/${courseId}/invite-links`, createInvite);
+
+            await fetchInviteLink();
+        } catch (err) {
+            setError(normalizeApiError(err));
+        } finally {
+            setCreatingLink(false);
+        }
+    }, [courseId, inviteLink, creatingLink, fetchInviteLink]);
+
+    const handleCopy = useCallback(() => {
+        if (!inviteLink?.inviteLink) return;
+
+        navigator.clipboard.writeText(inviteLink.inviteLink);
+        setCopied(true);
+        toast.success("Ссылка скопирована!")
+
+        setTimeout(() => setCopied(false), 3000);
+    }, [inviteLink?.inviteLink]);
 
     const fetchUsers = useCallback(async (query: string) => {
         if (query.length < 3) {
@@ -68,6 +117,8 @@ const AddUserModalContent = ({onClose, onSuccess, courseId}: Props) => {
             await courseApi.post(`/${courseId}/invite`, formData, {
                 headers: {'Content-Type': 'multipart/form-data'}
             });
+
+            toast.success(`Пользователь ${selectedUser.lastName} ${selectedUser.firstName} приглашен!`)
             onSuccess()
             onClose()
         } catch (err) {
@@ -83,96 +134,122 @@ const AddUserModalContent = ({onClose, onSuccess, courseId}: Props) => {
         setSelectedUser(value);
     }, []);
 
+    useEffect(() => {
+        fetchInviteLink();
+    }, [fetchInviteLink]);
+
     return (
-        <Box sx={{p: {xs: 1, md: 3}}}>
-            {error && (
-                <Alert severity="error">
-                    {error.message}
-                </Alert>
-            )}
-            <Autocomplete
-                open={open && inputValue.length >= 3}
-                onOpen={() => setOpen(true)}
-                onClose={() => setOpen(false)}
-                inputValue={inputValue}
-                onInputChange={(_, newInput) => {
-                    setInputValue(newInput);
-                    setOpen(newInput.length >= 3);
-                    if (newInput.length >= 3) debouncedFetch(newInput);
-                    else setOptions([]);
-                }}
-                options={options}
-                loading={loading}
-                value={selectedUser}
-                onChange={handleUserSelect}
-                filterOptions={x => x}
-                getOptionLabel={(option) => `${option.firstName} ${option.lastName}`}
-                isOptionEqualToValue={(option, value) => option.id === value?.id}
-                renderOption={(props, option) => {
-                    const {key, ...optionProps} = props;
-
-                    return (
-                        <li key={key} {...optionProps}>
-                            <Avatar src={option.avatarS3Key} sx={{mr: 2, width: 32, height: 32}}/>
-                            <Box>
-                                <Typography variant="body1">
-                                    {`${option.firstName} ${option.lastName}`}
-                                </Typography>
-                                <Typography variant="body2" color="text.secondary">
-                                    {option.email}
-                                </Typography>
-                            </Box>
-                        </li>
-                    );
-                }}
-
-                renderInput={(params) => (
-                    <TextField
-                        {...params}
-                        fullWidth
-                        label="Поиск по ФИО"
-                        placeholder="Введите имя или фамилию"
-                        InputProps={{
-                            ...params.InputProps,
-                            endAdornment: (
-                                <>
-                                    {loading ? <CircularProgress color="inherit" size={20}/> : null}
-                                    {params.InputProps.endAdornment}
-                                </>
-                            ),
-                        }}
-                    />
+        <Box
+            sx={{
+                py: 1,
+                display: 'flex',
+                flexDirection: 'column',
+                height: '100%',
+                width: '100%',
+                justifyContent: 'space-between'
+            }}
+        >
+            <Box sx={{flex: 1, display: 'flex', flexDirection: 'column'}}>
+                {error && (
+                    <Alert severity="error">
+                        {error.message}
+                    </Alert>
                 )}
-                noOptionsText={
-                    loading ? "Ищем..." :
-                        inputValue.length < 3 ? "≥3 символа" : "Не найдено"
-                }
+                <Autocomplete
+                    open={open && inputValue.length >= 3}
+                    onOpen={() => setOpen(true)}
+                    onClose={() => setOpen(false)}
+                    inputValue={inputValue}
+                    onInputChange={(_, newInput) => {
+                        setInputValue(newInput);
+                        setOpen(newInput.length >= 3);
+                        if (newInput.length >= 3) debouncedFetch(newInput);
+                        else setOptions([]);
+                    }}
+                    options={options}
+                    loading={loading}
+                    value={selectedUser}
+                    onChange={handleUserSelect}
+                    filterOptions={x => x}
+                    getOptionLabel={(option) => `${option.firstName} ${option.lastName}`}
+                    isOptionEqualToValue={(option, value) => option.id === value?.id}
+                    renderOption={(props, option) => {
+                        const {key, ...optionProps} = props;
+
+                        return (
+                            <li key={option.email} {...optionProps}>
+                                <Avatar src={option.avatarS3Key} sx={{mr: 2, width: 32, height: 32}}/>
+                                <Box>
+                                    <Typography variant="body1">
+                                        {`${option.firstName} ${option.lastName}`}
+                                    </Typography>
+                                    <Typography variant="body2" color="text.secondary">
+                                        {option.email}
+                                    </Typography>
+                                </Box>
+                            </li>
+                        );
+                    }}
+
+                    renderInput={(params) => (
+                        <TextField
+                            {...params}
+                            fullWidth
+                            label="Поиск по ФИО"
+                            placeholder="Введите имя или фамилию"
+                            slotProps={{
+                                input:
+                                    {
+                                        ...params.InputProps,
+                                        endAdornment:
+                                            <>
+                                                {loading ? <CircularProgress color="inherit" size={20}/> : null}
+                                                {params.InputProps.endAdornment}
+                                            </>
+                                    }
+                            }}
+                        />
+                    )}
+                    noOptionsText={
+                        loading ? "Ищем..." :
+                            inputValue.length < 3 ? "≥3 символа" : "Не найдено"
+                    }
+                />
+                <DialogActions sx={{py: 2, px: 0}}>
+                    <Button
+                        fullWidth
+                        onClick={handleInvite}
+                        loading={inviteLoading}
+                        disabled={!selectedUser}
+                        variant="contained"
+                        startIcon={
+                            selectedUser ? (
+                                <Avatar sx={{width: 24, height: 24}} src={selectedUser.avatarS3Key}/>
+                            ) : undefined
+                        }
+                    >
+                        {!inviteLoading
+                            ? selectedUser
+                                ? `Пригласить ${selectedUser.firstName}`
+                                : 'Выберите пользователя'
+                            : 'Направляем...'
+                        }
+                    </Button>
+                </DialogActions>
+            </Box>
+
+            <Divider sx={{my: 3, color: 'text.secondary'}}>
+                ИЛИ
+            </Divider>
+
+            <InviteLinkSection
+                loadingLink={loadingLink}
+                inviteLink={inviteLink}
+                creatingLink={creatingLink}
+                createInviteLink={createInviteLink}
+                handleCopy={handleCopy}
+                copied={copied}
             />
-
-            <Divider sx={{my: 3}}/>
-
-            <DialogActions sx={{p: 0, justifyContent: 'space-between'}}>
-                <Button onClick={onClose} variant="outlined">
-                    Отмена
-                </Button>
-                <Button
-                    onClick={handleInvite}
-                    loading={inviteLoading}
-                    disabled={!selectedUser}
-                    variant="contained"
-                    startIcon={<Avatar sx={{width: 20, height: 20}} src={selectedUser?.avatarS3Key}/>}
-                >
-                    {!inviteLoading ? 'Пригласить' : 'Направляем приглашение...'}
-                </Button>
-            </DialogActions>
-
-            {selectedUser && (
-                <Box sx={{mt: 2, p: 2, bgcolor: 'action.hover', borderRadius: 1}}>
-                    <Typography variant="body2" color="text.secondary">
-                        Выбран: {selectedUser.firstName} {selectedUser.lastName}
-                    </Typography>
-                </Box>
-            )}
         </Box>
     );
 }

@@ -6,11 +6,11 @@ import {useState} from "react";
 import ModalCourse from "@/app/(app)/courses/components/modalCourse";
 
 interface EmptyStateProps {
-    isTutor: boolean;
+    canCreateCourse: boolean;
     refreshCourses: () => void;
 }
 
-export default function EmptyState({isTutor, refreshCourses}: EmptyStateProps) {
+export default function EmptyState({canCreateCourse, refreshCourses}: EmptyStateProps) {
     const [open, setOpen] = useState(false);
 
     return (
@@ -40,7 +40,7 @@ export default function EmptyState({isTutor, refreshCourses}: EmptyStateProps) {
                 />
             </Box>
 
-            {isTutor ? (
+            {canCreateCourse ? (
                 <>
                     <Typography variant="body1" color="textSecondary" align="center" mb={2}>
                         У вас нет курсов, но вы можете их создать

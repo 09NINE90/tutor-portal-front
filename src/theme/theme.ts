@@ -27,42 +27,42 @@ export const theme = createTheme({
     palette: {
         mode: 'light',
         primary: {
-            main: '#2e7d32',
-            light: '#60ad5e',
-            dark: '#005005',
+            main: '#6C5B7B',  // Лавандово-серый
+            light: '#9B88AA',
+            dark: '#40314E',
         },
         secondary: {
-            main: '#ff8a65',
-            light: '#ffbb93',
-            dark: '#c75b39',
+            main: '#F8A5A5',  // Пудрово-розовый
+            light: '#FFD7D7',
+            dark: '#C37575',
         },
         error: {
-            main: '#d84315',
-            light: '#ff784e',
-            dark: '#9f0000',
+            main: '#E08989',
+            light: '#FFB9B9',
+            dark: '#AD5B5B',
         },
         warning: {
-            main: '#ff8f00',
-            light: '#ffc046',
-            dark: '#c56000',
+            main: '#FAD0A8',  // Персиковый
+            light: '#FFFFDA',
+            dark: '#C69F78',
         },
         info: {
-            main: '#00897b',
-            light: '#4ebaaa',
-            dark: '#005b4f',
+            main: '#4891af',  // Небесный
+            light: '#DAFFFF',
+            dark: '#779FB3',
         },
         success: {
-            main: '#689f38',
-            light: '#99d066',
-            dark: '#387002',
+            main: '#B0D0B0',  // Мятный
+            light: '#E2FFE2',
+            dark: '#809F80',
         },
         background: {
-            default: '#f1f8e9',
-            paper: '#ffffff',
+            default: '#FAFAFA',
+            paper: '#FFFFFF',
         },
         text: {
-            primary: '#121212',
-            secondary: '#1e1e1e',
+            primary: '#3D3D3D',
+            secondary: '#707070',
         },
         // Кастомный цвет
         example: {
@@ -174,7 +174,7 @@ export const theme = createTheme({
             styleOverrides: {
                 root: {
                     borderRadius: 12,
-                    boxShadow: '0 4px 20px 0 rgba(0,0,0,0.1)',
+                    boxShadow: '0 4px 20px 0 rgba(0,0,0,0.4)',
                 },
             },
         },

@@ -39,27 +39,27 @@ export function FileUploadArea({files, onFilesChange, onRemoveFile, maxFiles, di
                 onDrop={handleDrop}
                 sx={{
                     border: '2px dashed',
-                    borderColor: dragActive ? 'primary.main' : 'grey.300',
+                    borderColor: dragActive ? 'primary.light' : 'primary.main',
                     borderRadius: 2,
                     p: 3,
                     textAlign: 'center',
+                    justifyContent: 'center',
                     cursor: disabled ? 'default' : 'pointer',
-                    bgcolor: dragActive ? 'action.hover' : 'background.default',
-                    minHeight: 'fit-content',
+                    bgcolor: dragActive ? 'action.hover' : 'background.paper',
+                    height: {xs: 130, md: 200},
                     display: 'flex',
                     flexDirection: 'column',
                     gap: 1,
                     opacity: disabled ? 0.6 : 1
                 }}
             >
-                <AttachFile sx={{fontSize: 32, color: 'grey.500'}}/>
                 <Typography variant="body1" color="text.secondary">
                     {dragActive ? 'Отпустите файлы' : 'Перетащите файлы сюда'}
                 </Typography>
                 <Typography variant="caption" color="text.secondary">
-                    или кликните (макс. {maxFiles} файлов, PDF/DOC/JPG/PNG)
+                    или кликните (макс. {maxFiles} файлов, PDF/DOC/JPG/PNG/TXT)
                 </Typography>
-                <Typography variant="caption" color={files.length >= maxFiles ? 'error.main' : 'success.main'}>
+                <Typography variant="caption" color={files.length >= maxFiles ? 'error.main' : 'primary.main'}>
                     Выбрано: {files.length}/{maxFiles}
                 </Typography>
             </Box>

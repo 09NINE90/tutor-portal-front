@@ -7,8 +7,10 @@ import {
     Fade,
     type BackdropProps,
     Backdrop,
-    Typography
+    Typography,
+    IconButton
 } from '@mui/material';
+import CloseIcon from "@mui/icons-material/Close";
 
 interface ModalProps {
     open: boolean;
@@ -17,7 +19,7 @@ interface ModalProps {
     title?: string;
     maxWidth?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | false;
     fullWidth?: boolean;
-    fullScreen?: boolean;
+    fullScreen?: boolean | Record<string, boolean>;
     width?: string | number | Record<string, string | number>;
     height?: string | number | Record<string, string | number>;
     size?: 'sm' | 'md' | 'lg' | 'xl' | 'auto';
@@ -57,7 +59,6 @@ const Modal: React.FC<ModalProps> = ({
     };
     const modalWidth = width ?? getSizeStyles(size).maxWidth;
     const modalHeight = height ?? getSizeStyles(size).maxHeight;
-
 
 
     return (
@@ -122,25 +123,21 @@ const Modal: React.FC<ModalProps> = ({
                                 </Typography>
                             )}
                             {!disableBackdropClick && (
-                                <Box
+                                <IconButton
                                     onClick={onClose}
                                     sx={{
-                                        cursor: 'pointer',
                                         color: 'text.secondary',
                                         '&:hover': {
-                                            color: 'text.primary',
-                                            bgcolor: 'action.hover'
+                                            color: 'error.dark',
+                                            bgcolor: 'error.light'
                                         },
                                         width: 32,
                                         height: 32,
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        borderRadius: '50%',
                                     }}
+                                    size="small"
                                 >
-                                    ×
-                                </Box>
+                                    <CloseIcon/>
+                                </IconButton>
                             )}
                         </Box>
                     )}

@@ -6,16 +6,17 @@ import {truncateText} from "@/utils/truncateText";
 
 const FileButton = ({file}: {file : FileDto}) => {
     return (
-        <Tooltip key={file.id} title={file.fileName}>
+        <Tooltip title={file.fileName}>
             <Button
-                key={file.id}
                 href={file.fileUrl}
                 target="_blank"
                 download={file.fileName}
                 variant="outlined"
                 size="small"
                 startIcon={<AttachFile sx={{rotate: 45}}/>}
-                sx={{textTransform: 'none'}}
+                sx={{
+                    textTransform: 'none',
+                }}
             >
                 {truncateText(file.fileName, 30)}
             </Button>

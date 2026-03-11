@@ -2,12 +2,12 @@
 
 import {
     Box,
-    Paper,
     Typography,
     TextField,
     Button,
     Stack,
-    Alert, FormHelperText, InputLabel, Select, FormControl, MenuItem, type SelectChangeEvent,
+    Alert, FormHelperText, InputLabel, Select, FormControl, MenuItem, type SelectChangeEvent, FormControlLabel,
+    Checkbox, Card
 } from '@mui/material';
 import React, {useState} from 'react';
 import {useRouter} from 'next/navigation';
@@ -21,8 +21,10 @@ import {format, parseISO} from "date-fns";
 import {LocalizationProvider} from "@mui/x-date-pickers/LocalizationProvider";
 import {DatePicker} from "@mui/x-date-pickers";
 import {LOGIN_REDIRECT} from "@/constants";
+import PasswordField from "@/components/utils/PasswordField";
 
 type FieldErrors = {
+    username?: string[],
     email?: string[];
     password?: string[];
     firstName?: string[];
@@ -30,10 +32,12 @@ type FieldErrors = {
     middleName?: string[];
     birthDate?: string[];
     gender?: string[];
+    tutor?: string[];
 };
 
 export default function RegisterPage() {
     const router = useRouter();
+    const [username, setUsername] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [firstName, setFirstName] = useState('');
@@ -41,6 +45,7 @@ export default function RegisterPage() {
     const [middleName, setMiddleName] = useState('');
     const [birthDate, setBirthDate] = useState('');
     const [gender, setGender] = useState('');
+    const [tutor, setTutor] = useState<boolean>(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -53,14 +58,15 @@ export default function RegisterPage() {
             const res = await axios.post(
                 `${AUTH_API_BASE}/register`,
                 {
-                    email,
-                    password,
-                    firstName,
-                    lastName,
-                    middleName: middleName || null,
+                    username: username.trim(),
+                    email: email.trim(),
+                    password: password,
+                    firstName: firstName.trim(),
+                    lastName: lastName.trim(),
+                    middleName: middleName.trim() || null,
                     birthDate: birthDate || null,
                     gender: gender || 'UNKNOWN',
-                    avatarUrl: null
+                    tutor: tutor
                 },
                 {withCredentials: true}
             );
@@ -75,8 +81,11 @@ export default function RegisterPage() {
             if (data?.error === 'VALIDATION_ERROR' && data.fieldErrors) {
                 setFieldErrors(data.fieldErrors as FieldErrors);
                 setError('Исправьте ошибки в форме.');
-            } else {
-                setError('Не удалось зарегистрироваться. Возможно, email уже используется.');
+            } else if (data?.error === 'AUTH_USER_EXISTS') {
+                setError(data?.message);
+            }
+            else {
+                setError('Что-то пошло не так.');
             }
         } finally {
             setLoading(false);
@@ -86,6 +95,11 @@ export default function RegisterPage() {
     const handleGenderChange = (event: SelectChangeEvent) => {
         setGender(event.target.value);
     };
+
+    const handleTutorChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setTutor(event.target.checked);
+    };
+
 
     return (
         <Box
@@ -98,13 +112,12 @@ export default function RegisterPage() {
                 p: 2,
             }}
         >
-            <Paper
-                elevation={6}
+            <Card
+                elevation={0}
                 sx={{
                     width: '100%',
                     maxWidth: 480,
                     p: 4,
-                    borderRadius: 3,
                 }}
             >
                 <Typography variant="h4" component="h1" gutterBottom>
@@ -119,28 +132,15 @@ export default function RegisterPage() {
                             </Alert>
                         )}
 
-                        <TextField
-                            label="Email"
-                            type="email"
-                            fullWidth
-                            required
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            autoComplete="email"
-                            error={!!fieldErrors.email}
-                            helperText={fieldErrors.email?.[0] ?? ''}
-                        />
 
                         <TextField
-                            label="Пароль"
-                            type="password"
+                            label="Фамилия"
                             fullWidth
                             required
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            autoComplete="new-password"
-                            error={!!fieldErrors.password}
-                            helperText={fieldErrors.password?.[0] ?? ''}
+                            value={lastName}
+                            onChange={(e) => setLastName(e.target.value)}
+                            error={!!fieldErrors.lastName}
+                            helperText={fieldErrors.lastName?.[0] ?? ''}
                         />
 
                         <TextField
@@ -151,16 +151,6 @@ export default function RegisterPage() {
                             onChange={(e) => setFirstName(e.target.value)}
                             error={!!fieldErrors.firstName}
                             helperText={fieldErrors.firstName?.[0] ?? ''}
-                        />
-
-                        <TextField
-                            label="Фамилия"
-                            fullWidth
-                            required
-                            value={lastName}
-                            onChange={(e) => setLastName(e.target.value)}
-                            error={!!fieldErrors.lastName}
-                            helperText={fieldErrors.lastName?.[0] ?? ''}
                         />
 
                         <TextField
@@ -207,6 +197,61 @@ export default function RegisterPage() {
                             )}
                         </FormControl>
 
+                        {/*<TextField*/}
+                        {/*    label="Email"*/}
+                        {/*    type="email"*/}
+                        {/*    fullWidth*/}
+                        {/*    value={email}*/}
+                        {/*    onChange={(e) => setEmail(e.target.value)}*/}
+                        {/*    autoComplete="email"*/}
+                        {/*    error={!!fieldErrors.email}*/}
+                        {/*    helperText={fieldErrors.email?.[0] ?? ''}*/}
+                        {/*/>*/}
+
+                        <TextField
+                            label="Логин"
+                            type="text"
+                            fullWidth
+                            required
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
+                            error={!!fieldErrors.username}
+                            helperText={fieldErrors.username?.[0] ?? ''}
+                        />
+
+                        <PasswordField
+                            password={password}
+                            setPassword={setPassword}
+                            fieldErrors={fieldErrors}
+                        />
+
+                        {/* Новый чекбокс для роли учителя */}
+                        <FormControl
+                            error={!!fieldErrors.tutor}
+                            component="fieldset"
+                            variant="standard"
+                        >
+                            <FormControlLabel
+                                control={
+                                    <Checkbox
+                                        checked={tutor}
+                                        onChange={handleTutorChange}
+                                        color="primary"
+                                    />
+                                }
+                                label={
+                                    <Typography variant="body1">
+                                        Зарегистрироваться как преподаватель
+                                    </Typography>
+                                }
+                            />
+                            {fieldErrors.tutor && (
+                                <FormHelperText error>
+                                    {fieldErrors.tutor[0]}
+                                </FormHelperText>
+                            )}
+                        </FormControl>
+
                         <Button
                             type="submit"
                             variant="contained"
@@ -233,7 +278,7 @@ export default function RegisterPage() {
                         </Button>
                     </Stack>
                 </Box>
-            </Paper>
+            </Card>
         </Box>
     );
 }

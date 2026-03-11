@@ -12,7 +12,7 @@ import {
 } from "@mui/material";
 import {toLocaleDateTime} from "@/utils/dateTimeUtils";
 import {AccessTime, ExpandLess, ExpandMore, Grading} from "@mui/icons-material";
-import {useState} from "react";
+import {useCallback, useState} from "react";
 import FileButton from "@/components/utils/FileButton";
 import SubmissionGrade from "@/app/(app)/course/[courseId]/task/[taskId]/components/submissions/SubmissionGrade";
 import SubmissionGrading from "@/app/(app)/course/[courseId]/task/[taskId]/components/submissions/SubmissionGrading";
@@ -20,13 +20,16 @@ import SubmissionStudent from "@/app/(app)/course/[courseId]/task/[taskId]/compo
 
 const Submissions = ({taskData}: { taskData: TaskWithAccess }) => {
 
-    const isTutor = taskData.isTutor;
     const isGradable = taskData.task.requiresGrading;
     const [expanded, setExpanded] = useState<Record<string, boolean>>({});
     const [editingId, setEditingId] = useState<string | null>(null);
 
+    const canGradeTask = useCallback(() => {
+        return taskData.permissions.includes('TASK_GRADE');
+    }, [taskData.permissions]);
+
     const canGradeSubmission = (submission: TaskSubmission) =>
-        isTutor && submission.status !== 'GRADED' && isGradable;
+        canGradeTask() && submission.status !== 'GRADED' && isGradable;
 
     const isEditingSubmission = (submission: TaskSubmission) =>
         editingId === submission.id;
@@ -43,6 +46,7 @@ const Submissions = ({taskData}: { taskData: TaskWithAccess }) => {
                 return (
                     <Card
                         key={submission.id}
+                        elevation={0}
                         sx={{
                             position: 'relative',
                             '&:hover': {boxShadow: 4}
@@ -53,7 +57,7 @@ const Submissions = ({taskData}: { taskData: TaskWithAccess }) => {
                         }}>
                             <Stack direction="row" justifyContent="space-between" alignItems="center">
                                 <Stack direction="column" spacing={2} alignItems="start">
-                                    {isTutor && (
+                                    {canGradeTask() && (
                                         <SubmissionStudent student={submission.student}/>
                                     )}
                                     <Chip
@@ -99,6 +103,7 @@ const Submissions = ({taskData}: { taskData: TaskWithAccess }) => {
                                             color="text.primary"
                                             sx={{
                                                 whiteSpace: 'pre-wrap',
+                                                wordWrap: 'break-word',
                                                 lineHeight: 1.6,
                                                 p: 1.5,
                                                 backgroundColor: 'background.paper',

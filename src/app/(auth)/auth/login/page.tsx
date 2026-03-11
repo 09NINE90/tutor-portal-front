@@ -2,30 +2,30 @@
 
 import {
     Box,
-    Paper,
     Typography,
     TextField,
     Button,
     Stack,
-    Alert,
+    Alert, Card
 } from '@mui/material';
 import React, {useEffect, useState} from 'react';
-import {useRouter, useSearchParams} from 'next/navigation';
+import {useRouter} from 'next/navigation';
 import axios from 'axios';
 import {AUTH_API_BASE} from '@/app/config';
 import {getAccessToken, setAccessToken} from "@/app/lib/apiFactory";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import {LOGIN_REDIRECT} from "@/constants";
+import PasswordField from "@/components/utils/PasswordField";
 
 type FieldErrors = {
-    email?: string[];
+    login?: string[];
     password?: string[];
 };
 
 export default function LoginPage() {
     const router = useRouter();
 
-    const [email, setEmail] = useState('');
+    const [login, setLogin] = useState('');
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -38,7 +38,7 @@ export default function LoginPage() {
         try {
             const res = await axios.post(
                 `${AUTH_API_BASE}/login`,
-                {email, password},
+                {login: login.trim(), password: password},
                 {withCredentials: true}
             );
             setAccessToken(res.data.accessToken ?? null);
@@ -84,21 +84,17 @@ export default function LoginPage() {
                 p: 2,
             }}
         >
-            <Paper
-                elevation={6}
+            <Card
+                elevation={0}
                 sx={{
                     width: '100%',
                     maxWidth: 420,
                     p: 4,
-                    borderRadius: 3,
                 }}
             >
                 <Typography variant="h4" component="h1" gutterBottom>
                     Вход
                 </Typography>
-                {/*<Typography variant="body2" color="text.secondary" mb={3}>*/}
-                {/*    Введите свои данные, чтобы войти в Teacher Portal.*/}
-                {/*</Typography>*/}
 
                 <Box component="form" onSubmit={handleSubmit} noValidate>
                     <Stack spacing={2.5}>
@@ -110,27 +106,21 @@ export default function LoginPage() {
                         )}
 
                         <TextField
-                            label="Email"
-                            type="email"
+                            label="Логин"
+                            type="text"
                             fullWidth
                             required
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
+                            value={login}
+                            onChange={(e) => setLogin(e.target.value)}
                             autoComplete="email"
-                            error={!!fieldErrors.email}
-                            helperText={fieldErrors.email?.[0] ?? ''}
+                            error={!!fieldErrors.login}
+                            helperText={fieldErrors.login?.[0] ?? ''}
                         />
 
-                        <TextField
-                            label="Пароль"
-                            type="password"
-                            fullWidth
-                            required
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            autoComplete="new-password"
-                            error={!!fieldErrors.password}
-                            helperText={fieldErrors.password?.[0] ?? ''}
+                        <PasswordField
+                            password={password}
+                            setPassword={setPassword}
+                            fieldErrors={fieldErrors}
                         />
 
                         <Button
@@ -159,7 +149,7 @@ export default function LoginPage() {
                         </Button>
                     </Stack>
                 </Box>
-            </Paper>
+            </Card>
         </Box>
     );
 }

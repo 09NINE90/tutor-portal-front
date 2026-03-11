@@ -9,7 +9,7 @@ import {
     Switch,
     Alert,
     Typography,
-    LinearProgress, Slider
+    LinearProgress,
 } from '@mui/material';
 import {DateTimePicker} from '@mui/x-date-pickers/DateTimePicker';
 import {AdapterDateFns} from '@mui/x-date-pickers/AdapterDateFns';
@@ -23,8 +23,9 @@ import {normalizeApiError} from "@/utils/normalizeApiError";
 import type {ApiError} from "@/types/apiError.interface";
 import {format, parseISO} from "date-fns";
 import {formatDueAtUTC} from "@/utils/dateTimeUtils";
-import {getPointByValue} from "@/utils/textUtils";
-import CustomSlider from "@/components/utils/CustomSlider";
+import {TASK_DESC_LIMIT, TASK_TITLE_LIMIT} from "@/constants";
+import toast from "react-hot-toast";
+import ScoreField from "@/components/utils/ScoreField";
 
 interface Props {
     courseId: string;
@@ -84,7 +85,7 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
             return;
         }
 
-        if (step !== 'IDLE') return;
+        if (step !== 'IDLE' && step !== 'CREATING_TASK_ERROR') return;
 
         setError(null);
         setUploadProgress(0);
@@ -106,6 +107,8 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
             const taskResponse = await taskApi.post<TaskDto>(`/${courseId}`, payload);
             setTaskId(taskResponse.data.id);
             setUploadProgress(40);
+
+            toast.success(`Задание создано!`)
         } catch (err) {
             setError(normalizeApiError(err));
             setStep('CREATING_TASK_ERROR');
@@ -155,7 +158,6 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
                 </Alert>
             )}
 
-
             {loading && (
                 <Box sx={{width: '100%'}}>
                     <Typography variant="body2" sx={{mb: 1}}>
@@ -179,23 +181,41 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
                 </Alert>
             )}
             <TextField
-                label="Заголовок"
+                label={
+                    form.title.length > 0 ?
+                        `Заголовок (${form.title.length}/${TASK_TITLE_LIMIT})` :
+                        `Заголовок (${TASK_TITLE_LIMIT} символов)`
+                }
                 type="text"
                 fullWidth
                 required
                 value={form.title}
                 disabled={loading || !isStartForm}
-                onChange={(e) => setForm({...form, title: e.target.value})}
+                onChange={(e) => {
+                    const value = e.target.value;
+                    if (value.length <= TASK_TITLE_LIMIT) {
+                        setForm({...form, title: value})
+                    }
+                }}
             />
 
             <TextField
-                label="Текст задания"
+                label={
+                    form.content.length > 0 ?
+                        `Текст задания (${form.content.length}/${TASK_DESC_LIMIT})` :
+                        `Текст задания (${TASK_DESC_LIMIT} символов)`
+                }
                 multiline
-                rows={4}
+                rows={3}
                 fullWidth
                 required
                 value={form.content}
-                onChange={(e) => setForm({...form, content: e.target.value})}
+                onChange={(e) => {
+                    const value = e.target.value;
+                    if (value.length <= TASK_DESC_LIMIT) {
+                        setForm({...form, content: value})
+                    }
+                }}
                 disabled={loading || !isStartForm}
                 placeholder="Напишите задание или объявление..."
             />
@@ -269,14 +289,14 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
                             }}
                         />
                         {isAssignment && form.requiresGrading && (
-                        <Stack direction="column" spacing={2} alignItems="start">
-                            <Typography color="text.primary">Максимум: {getPointByValue(form.maxScore ?? 1)}</Typography>
-                            <CustomSlider
-                                value={form.maxScore}
-                                setValue={(newValue) => setForm({...form, maxScore: newValue as number})}
-                                label={getPointByValue(form.maxScore ?? 1)}
-                            />
-                        </Stack>
+                            <Stack direction="row" spacing={2} alignItems="center" py={1} width={'100%'}>
+                                <Typography color="text.primary">Максимум: </Typography>
+                                <ScoreField
+                                    value={form.maxScore}
+                                    maxValue={100}
+                                    setValue={(newValue) => setForm({...form, maxScore: newValue as number})}
+                                />
+                            </Stack>
                         )}
                     </Stack>
                 </Stack>

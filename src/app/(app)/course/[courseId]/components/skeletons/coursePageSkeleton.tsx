@@ -18,18 +18,19 @@ export default function CoursePageSkeleton() {
                     width: 120,
                     position: 'absolute',
                     display: isMobile ? 'none' : 'block',
-                    borderRadius: 1
+                    borderRadius: 1,
+                    bgcolor: 'background.paper',
                 }}
             />
 
             <Box sx={{maxWidth: {xs: '100%', sm: '80%'}, mx: 'auto', px: {xs: 2, md: 4}}}>
                 {/* Скелетон карточки курса */}
                 <Card elevation={0}
-                      sx={{borderRadius: 3, overflow: 'hidden', bgcolor: 'background.paper', boxShadow: 2}}>
+                      sx={{overflow: 'hidden', bgcolor: 'background.paper', boxShadow: 2}}>
                     {/* Скелетон изображения */}
                     <Skeleton
                         variant="rectangular"
-                        sx={{height: {xs: 200, md: 320}}}
+                        sx={{height: {xs: 200, md: 320, bgcolor: 'background.paper',}}}
                     />
 
                     {/* Скелетон контента */}

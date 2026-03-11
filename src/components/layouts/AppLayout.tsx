@@ -24,6 +24,7 @@ import {navItems} from "../routes/navItems";
 import LogoutIcon from '@mui/icons-material/Logout';
 import {logoutUser} from "@/app/lib/apiClient";
 import {PORTAL_TITLE} from "@/constants";
+import Footer from "@/components/utils/Footer";
 
 interface Props {
     children: React.ReactNode;
@@ -66,12 +67,13 @@ export function AppLayout({children}: Props) {
         <Box sx={{display: 'flex', flexDirection: 'column', minHeight: '100vh'}}>
             <HideOnScroll>
                 <AppBar
+                    elevation={0}
                     position="fixed"
                     sx={{
                         zIndex: (theme) => theme.zIndex.drawer + 1,
                         backgroundColor: 'background.paper',
                         color: 'text.primary',
-                        boxShadow: 3,
+                        boxShadow: '0 4px 20px 0 rgba(0,0,0,0.4)',
                         maxHeight: '100vh'
                     }}
                 >
@@ -86,7 +88,7 @@ export function AppLayout({children}: Props) {
                              onClick={handleLogoClick}
                         >
                             <Image
-                                src="/logo_2.png"
+                                src="/logo.svg"
                                 width={40}
                                 height={40}
                                 alt="Logo"
@@ -168,7 +170,7 @@ export function AppLayout({children}: Props) {
             >
                 {children}
             </Box>
-
+            <Footer/>
             {isMobile && <MobileNavBar/>}
         </Box>
     );

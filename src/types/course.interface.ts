@@ -7,7 +7,7 @@ export type EnrollmentStatus =
     | 'NO_ACCESS';
 
 export interface ICoursePage {
-    isTutor: boolean;
+    permissions: string[];
     status: EnrollmentStatus | null;
     course: ICourse;
 }
@@ -24,7 +24,7 @@ export interface IDashboardCoursesResponse {
     totalElements: number;
     currentPage: number;
     pageSize: number;
-    isTutor: boolean;
+    permissions: string[];
     courses: ICourse[];
 }
 
@@ -38,6 +38,33 @@ export interface ICourseMembers {
     enrollmentStatus: string;
     statusLabel: string;
 }
+
+export interface CreateInviteLinkRqDto {
+    maxUses: number | null;
+    expiresDays: number
+}
+
+export const emptyCreateInviteLink: CreateInviteLinkRqDto = {
+    maxUses: 30,
+    expiresDays: 30,
+}
+
+export interface InviteLinkRsDto {
+    token: string;
+    inviteLink: string;
+    expiresAt: Date | null;
+    usesCount: number;
+    maxUses: number | null;
+}
+
+export const emptyInviteLink: InviteLinkRsDto = {
+    token: '',
+    inviteLink: '',
+    expiresAt: null,
+    usesCount: 0,
+    maxUses: null,
+}
+
 
 export const emptyCourse: ICourse = {
     id: '',

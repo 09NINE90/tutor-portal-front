@@ -18,8 +18,8 @@ const AddUserModal = ({
     return (
         <Modal
             open={open}
-            width={{xs: '95vw', sm: 500, md: 700, lg: 900}}
-            height={{xs: '75vh', sm: 550, md: 650, lg: 750}}
+            width={{xs: '95vw', sm: 500, md: 700}}
+            height={530}
             onClose={() => setOpen(false)}
             title="Пригласить ученика"
         >
