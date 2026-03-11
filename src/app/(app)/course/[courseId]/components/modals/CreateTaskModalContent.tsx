@@ -85,7 +85,7 @@ export default function CreateTaskModalContent({courseId, onClose, onSuccess}: P
             return;
         }
 
-        if (step !== 'IDLE') return;
+        if (step !== 'IDLE' && step !== 'CREATING_TASK_ERROR') return;
 
         setError(null);
         setUploadProgress(0);
