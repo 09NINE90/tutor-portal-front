@@ -203,7 +203,7 @@ function ImageUploadArea({image, onImageChange, disabled, uploading, handleImage
                     transition: 'all 0.2s',
                     position: 'relative',
                     overflow: 'hidden',
-                    height: {xs: 200, md: 300},
+                    height: {xs: 200, md: 260},
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',

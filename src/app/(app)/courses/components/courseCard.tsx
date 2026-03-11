@@ -31,7 +31,7 @@ export default function CourseCard({course, animatedCourses}: Props) {
         <Fade
             in={animatedCourses[course.id] || false}
             timeout={{enter: 600, exit: 300}}
-            style={{height: '100%'}}
+            style={{height: 350}}
         >
             <Card
                 elevation={0}

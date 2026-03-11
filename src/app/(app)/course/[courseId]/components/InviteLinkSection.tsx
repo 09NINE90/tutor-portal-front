@@ -70,7 +70,8 @@ const InviteLinkSection = ({
                     variant="body2"
                     noWrap
                     color="info"
-                    sx={{flex: 1, fontFamily: 'monospace'}}
+                    onClick={handleCopy}
+                    sx={{flex: 1, cursor: 'pointer'}}
                 >
                     {inviteLink?.inviteLink}
                 </Typography>

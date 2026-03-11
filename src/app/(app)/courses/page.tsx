@@ -8,8 +8,17 @@ import type {IDashboardCoursesResponse} from "@/types/course.interface";
 import CourseGridSkeleton from "@/app/(app)/courses/components/courseGridSkeleton";
 import ModalCourse from "@/app/(app)/courses/components/modalCourse";
 import {coursesApi} from "@/app/lib/apiClient";
-import {Box, Button, Fade, Pagination, Stack, Typography, useMediaQuery} from "@mui/material";
+import {
+    Box,
+    Button,
+    Fade,
+    Pagination,
+    Stack,
+    Typography,
+    useMediaQuery
+} from "@mui/material";
 import {theme} from "@theme/theme";
+import SortFilterCourses from "@/app/(app)/courses/components/SortFilterCourses";
 
 export default function Page() {
     const pageSize = 12;
@@ -22,18 +31,19 @@ export default function Page() {
     });
     const [error, setError] = useState<any>(null);
     const [loading, setLoading] = useState(true);
+    const [sortBy, setSortBy] = useState<'lastViewDesc' | 'createdDesc'>('lastViewDesc');
     const [currentPage, setCurrentPage] = useState(1);
 
     const canCreateCourse = useCallback(() => {
         return dashboardData.permissions.includes('COURSE_CREATE');
     }, [dashboardData.permissions]);
 
-    const fetchCourses = useCallback(async (pageNum: number = currentPage) => {
+    const fetchCourses = useCallback(async (pageNum: number = currentPage, sort: string = sortBy) => {
         setError(null);
         setLoading(true);
         try {
             const res = await coursesApi.get<IDashboardCoursesResponse>(
-                `/dashboard?page_number=${pageNum - 1}&page_size=${pageSize}`
+                `/dashboard?page_number=${pageNum - 1}&page_size=${pageSize}&sort=${sort}`
             );
             setDashboardData(res.data);
         } catch (err) {
@@ -41,24 +51,30 @@ export default function Page() {
         } finally {
             setLoading(false);
         }
-    }, [pageSize, currentPage]);
+    }, [pageSize]);
 
     const handlePageChange = useCallback((_: React.ChangeEvent<unknown>, page: number) => {
         setCurrentPage(page);
         window.scrollTo({top: 0, behavior: 'smooth'});
-    }, []);
+    }, [sortBy]);
 
     const refreshCourses = useCallback(() => {
-        fetchCourses(1);
+        fetchCourses(1, sortBy);
+    }, []);
+
+    const handleSort = useCallback((
+        _: React.MouseEvent<HTMLElement>,
+        newSort: 'lastViewDesc' | 'createdDesc' | null
+    ) => {
+        if (newSort !== null) {
+            setSortBy(newSort);
+            setCurrentPage(1);
+        }
     }, []);
 
     useEffect(() => {
-        fetchCourses(currentPage);
-    }, [currentPage]);
-
-    useEffect(() => {
-        fetchCourses(1);
-    }, []);
+        fetchCourses(currentPage, sortBy);
+    }, [currentPage, sortBy]);
 
     useEffect(() => {
         setAnimatedCourses({})
@@ -99,23 +115,29 @@ export default function Page() {
             width: '100%'
         }}>
             <Box sx={{display: 'flex', flexDirection: 'column', flex: 1, p: 2, gap: 2}}>
-                <Stack direction="row" spacing={2} sx={{alignItems: 'center'}}>
-                    {canCreateCourse() && (
-                        <Fade in={canCreateCourse()} timeout={{enter: 600, exit: 300}}>
-                            <Button variant="contained"
-                                    onClick={() => setOpenCreateModal(true)}
-                                    sx={{width: 'fit-content'}}
-                            >
-                                Создать курс
-                            </Button>
+                <Stack direction="row" spacing={2} sx={{alignItems: 'center', justifyContent: 'space-between'}}>
+                    <SortFilterCourses
+                        isMobile={isMobile}
+                        sortBy={sortBy}
+                        handleSort={handleSort}
+                    />
+                    <Stack direction="row" spacing={1} sx={{alignItems: 'center'}}>
+                        <Fade in={dashboardData.totalElements > 0} timeout={{enter: 600, exit: 300}}>
+                            <Typography variant="body1" color='textPrimary'>
+                                {canCreateCourse() ? 'Создано' : 'Доступно'} курсов ({dashboardData.totalElements})
+                            </Typography>
                         </Fade>
-                    )}
-                    <Fade in={dashboardData.totalElements > 0} timeout={{enter: 600, exit: 300}}>
-                        <Typography variant="body1" color='textPrimary'>
-                            {canCreateCourse() ? 'Создано' : 'Доступно'} курсов {dashboardData.totalElements}
-                        </Typography>
-                    </Fade>
-
+                        {canCreateCourse() && (
+                            <Fade in={canCreateCourse()} timeout={{enter: 600, exit: 300}}>
+                                <Button
+                                    variant="contained"
+                                    onClick={() => setOpenCreateModal(true)}
+                                >
+                                    Создать
+                                </Button>
+                            </Fade>
+                        )}
+                    </Stack>
                 </Stack>
                 <Grid container spacing={2}>
                     {dashboardData.courses.map(course => (

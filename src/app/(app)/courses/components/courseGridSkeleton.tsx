@@ -12,17 +12,11 @@ export default function CourseGridSkeleton() {
             width: '100%'
         }}>
             <Box sx={{display: 'flex', flexDirection: 'column', flex: 1, p: 2, gap: 2}}>
-                <Stack direction="row" spacing={2} sx={{alignItems: 'center'}}>
+                <Stack direction="row" spacing={2} sx={{alignItems: 'center', justifyContent: 'space-between'}}>
                     <Skeleton
                         variant="text"
-                        width="20%"
-                        height={40}
-                        animation="wave"
-                    />
-                    <Skeleton
-                        variant="text"
-                        width="30%"
-                        height={40}
+                        width="100%"
+                        height={55}
                         animation="wave"
                     />
                 </Stack>
