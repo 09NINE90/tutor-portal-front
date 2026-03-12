@@ -68,7 +68,7 @@ const SubmissionGrading = ({
 
     return (
         <Collapse in={true} timeout="auto">
-            <Box sx={{mt: 3, p: 3, backgroundColor: 'warning.50', borderRadius: 2}}>
+            <Box sx={{mt: 3, backgroundColor: 'warning.50', borderRadius: 2}}>
                 <Typography variant="h6" gutterBottom>Оценить сдачу</Typography>
                 <Stack spacing={2}>
                     <Stack direction="row" spacing={2} alignItems="center" py={1} width={'100%'}>
@@ -108,7 +108,7 @@ const SubmissionGrading = ({
                                 startIcon={<Send/>}
                                 onClick={handleGradeSubmit}
                                 loading={loading}
-                                disabled={gradeValue === 0 || loading}
+                                disabled={gradeValue === 0 || loading || gradeValue > taskData.task.maxScore}
                         >
                             Подтвердить оценку
                         </Button>
