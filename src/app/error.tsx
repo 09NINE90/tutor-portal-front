@@ -88,7 +88,7 @@ export default function Error({
                 <Stack direction="row" spacing={1} alignItems="center">
                     <ErrorOutline fontSize="small"/>
                     <Typography variant="body2">
-                        Ошибка {status}
+                        Ошибка {status || 500}
                     </Typography>
                 </Stack>
             </Box>

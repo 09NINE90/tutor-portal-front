@@ -108,7 +108,7 @@ const SubmissionGrading = ({
                                 startIcon={<Send/>}
                                 onClick={handleGradeSubmit}
                                 loading={loading}
-                                disabled={gradeValue === 0 || loading || gradeValue > taskData.task.maxScore}
+                                disabled={(taskData.task.maxScore && taskData.task.maxScore < gradeValue) || loading || gradeValue === 0}
                         >
                             Подтвердить оценку
                         </Button>
