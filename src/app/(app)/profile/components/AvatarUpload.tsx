@@ -1,9 +1,10 @@
 'use client';
 
 import React, {useCallback, useEffect, useRef, useState} from 'react';
-import {Avatar, Box, Paper, Skeleton, Typography} from "@mui/material";
+import {Avatar, Box, IconButton, Paper, Skeleton, Typography} from "@mui/material";
 import {CloudUpload} from "@mui/icons-material";
 import AvatarConfirmDialog from "./AvatarConfirmDialog";
+import EditIcon from "@mui/icons-material/Edit";
 
 interface AvatarUploadProps {
     avatarUrl: string | null;
@@ -138,6 +139,33 @@ export default function AvatarUpload({
                 >
                     {firstNameInitial}
                 </Avatar>
+
+                <IconButton
+                    size="small"
+                    sx={{
+                        position: 'absolute',
+                        bottom: 0,
+                        right: 0,
+                        width: 28,
+                        height: 28,
+                        bgcolor: 'primary.main',
+                        color: 'white',
+                        boxShadow: 2,
+                        transition: 'all 0.2s ease',
+                        '&:hover': {
+                            bgcolor: 'primary.dark',
+                            transform: 'scale(1.1)',
+                            boxShadow: 3
+                        },
+                        zIndex: 5,
+                        border: 2,
+                        borderColor: 'background.paper',
+                        ml: '-8px',
+                        mt: '-8px'
+                    }}
+                >
+                    <EditIcon fontSize="small" sx={{fontSize: '1rem'}} />
+                </IconButton>
 
                 <Paper className="upload-overlay" sx={{
                     position: 'absolute',
