@@ -13,7 +13,7 @@ import React, {useState} from 'react';
 import {useRouter} from 'next/navigation';
 import axios from 'axios';
 import {AUTH_API_BASE} from '@/app/config';
-import {setAccessToken} from "@/app/lib/apiFactory";
+import {setAuthData} from "@/app/api/apiFactory";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import {AdapterDateFns} from "@mui/x-date-pickers/AdapterDateFns";
 import {ru} from "date-fns/locale";
@@ -70,7 +70,7 @@ export default function RegisterPage() {
                 },
                 {withCredentials: true}
             );
-            setAccessToken(res.data.accessToken ?? null);
+            setAuthData(res.data.accessToken ?? null, res.data.permissions || null);
 
             const redirectPath = localStorage.getItem(LOGIN_REDIRECT) || '/courses';
             localStorage.removeItem(LOGIN_REDIRECT);
@@ -83,8 +83,7 @@ export default function RegisterPage() {
                 setError('Исправьте ошибки в форме.');
             } else if (data?.error === 'AUTH_USER_EXISTS') {
                 setError(data?.message);
-            }
-            else {
+            } else {
                 setError('Что-то пошло не так.');
             }
         } finally {

@@ -13,7 +13,7 @@ import type {TaskByPageDto} from "@/types/task.interface";
 import type {ApiError} from "@/types/apiError.interface";
 import React, {useCallback, useEffect, useState} from "react";
 import CreateTaskModal from "@/app/(app)/course/[courseId]/components/modals/CreateTaskModal";
-import {tasksApi} from "@/app/lib/apiClient";
+import {tasksApi} from "@/app/api/apiClient";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import {usePathname, useRouter, useSearchParams} from "next/navigation";
 import {theme} from "@theme/theme";

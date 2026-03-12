@@ -16,7 +16,7 @@ import {AdapterDateFns} from '@mui/x-date-pickers/AdapterDateFns';
 import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
 import {ru} from 'date-fns/locale';
 import React, {useEffect, useState,} from 'react';
-import {taskApi} from '@/app/lib/apiClient';
+import {taskApi} from '@/app/api/apiClient';
 import {type CreateTaskRqDto, emptyCreateTaskRqDto, type TaskDto, type TaskType} from '@/types/task.interface';
 import {FileUploadArea} from "@/app/(app)/course/[courseId]/components/FileUploadArea";
 import {normalizeApiError} from "@/utils/normalizeApiError";

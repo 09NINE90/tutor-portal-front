@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {courseApi} from "@/app/lib/apiClient";
+import {courseApi} from "@/app/api/apiClient";
 import type {ICourseMembers} from "@/types/course.interface";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import type {ApiError} from "@/types/apiError.interface";

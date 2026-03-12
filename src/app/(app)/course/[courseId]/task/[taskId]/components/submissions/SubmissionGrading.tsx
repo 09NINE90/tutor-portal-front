@@ -2,7 +2,7 @@ import {Alert, Box, Button, Collapse, Stack, TextField, Typography} from "@mui/m
 import {Send} from "@mui/icons-material";
 import type {TaskSubmission, TaskWithAccess} from "@/types/task.interface";
 import React, {useState} from "react";
-import {taskSubmissionApi} from "@/app/lib/apiClient";
+import {taskSubmissionApi} from "@/app/api/apiClient";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import type {ApiError} from "@/types/apiError.interface";
 import toast from "react-hot-toast";

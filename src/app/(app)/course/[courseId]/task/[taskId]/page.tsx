@@ -3,8 +3,8 @@
 import PageContainer from "@/components/PageContainer";
 import {useParams} from "next/navigation";
 import {Box, Card, CardContent, Divider, Stack, Typography} from "@mui/material";
-import React, {useCallback, useEffect, useState} from "react";
-import {taskApi} from "@/app/lib/apiClient";
+import React, {useEffect, useState} from "react";
+import {taskApi} from "@/app/api/apiClient";
 import {
     emptyTaskWithAccess,
     type TaskWithAccess
@@ -16,6 +16,7 @@ import TaskPageSkeleton from "@/app/(app)/course/[courseId]/task/[taskId]/compon
 import SubmitTask from "@/app/(app)/course/[courseId]/task/[taskId]/components/SubmitTask";
 import {isTask} from "@/utils/taskUtils";
 import Submissions from "@/app/(app)/course/[courseId]/task/[taskId]/components/submissions/Submissions";
+import {getPermissions} from "@/app/api/apiFactory";
 
 const TaskPage = () => {
     const params = useParams();
@@ -27,9 +28,9 @@ const TaskPage = () => {
     const [pageData, setPageData] = useState<TaskWithAccess>(emptyTaskWithAccess);
     const [hasSubmission, setHasSubmission] = useState<boolean>(false);
 
-    const canSubmitTask = useCallback(() => {
-        return pageData.permissions.includes('TASK_SUBMIT');
-    }, [pageData.permissions]);
+    const canSubmitTask = () => {
+        return getPermissions().includes('TASK_SUBMIT');
+    };
 
     const refreshTask = async () => {
         if (!taskId || !courseId) return;

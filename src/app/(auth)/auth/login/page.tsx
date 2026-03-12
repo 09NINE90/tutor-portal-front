@@ -12,7 +12,7 @@ import React, {useEffect, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import axios from 'axios';
 import {AUTH_API_BASE} from '@/app/config';
-import {getAccessToken, setAccessToken} from "@/app/lib/apiFactory";
+import {getAccessToken, setAuthData} from "@/app/api/apiFactory";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import {LOGIN_REDIRECT} from "@/constants";
 import PasswordField from "@/components/utils/PasswordField";
@@ -41,7 +41,7 @@ export default function LoginPage() {
                 {login: login.trim(), password: password},
                 {withCredentials: true}
             );
-            setAccessToken(res.data.accessToken ?? null);
+            setAuthData(res.data.accessToken ?? null, res.data.permissions || null);
 
             const redirectPath = localStorage.getItem(LOGIN_REDIRECT) || '/courses';
             localStorage.removeItem(LOGIN_REDIRECT);

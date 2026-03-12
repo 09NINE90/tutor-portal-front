@@ -1,4 +1,4 @@
-import {createApiClient, setAccessToken} from './apiFactory';
+import {createApiClient, deleteAuthData} from './apiFactory';
 import {
     AUTH_API_BASE,
     COURSE_API_BASE,
@@ -24,7 +24,7 @@ export async function logoutUser() {
         {withCredentials: true}
     );
     if (resp.status === 204) {
-        setAccessToken(null);
+        deleteAuthData();
         return true
     }
     return false;

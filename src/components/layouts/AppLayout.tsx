@@ -22,7 +22,7 @@ import Link from 'next/link';
 import {Link as MuiLink} from '@mui/material';
 import {navItems} from "../routes/navItems";
 import LogoutIcon from '@mui/icons-material/Logout';
-import {logoutUser} from "@/app/lib/apiClient";
+import {logoutUser} from "@/app/api/apiClient";
 import {PORTAL_TITLE} from "@/constants";
 import Footer from "@/components/utils/Footer";
 

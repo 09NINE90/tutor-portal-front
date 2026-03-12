@@ -7,7 +7,6 @@ export interface TaskByPageDto {
 }
 
 export interface TaskWithAccess {
-    permissions: string[];
     task: TaskDto;
     submissions: TaskSubmission[];
 }
@@ -86,7 +85,6 @@ export const emptyCreateTaskRqDto: CreateTaskRqDto = {
 
 
 export const emptyTaskWithAccess: TaskWithAccess = {
-    permissions: [],
     task: {
         id: '',
         title: '',

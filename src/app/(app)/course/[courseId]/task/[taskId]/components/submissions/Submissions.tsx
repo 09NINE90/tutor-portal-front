@@ -12,11 +12,12 @@ import {
 } from "@mui/material";
 import {toLocaleDateTime} from "@/utils/dateTimeUtils";
 import {AccessTime, ExpandLess, ExpandMore, Grading} from "@mui/icons-material";
-import {useCallback, useState} from "react";
+import {useState} from "react";
 import FileButton from "@/components/utils/FileButton";
 import SubmissionGrade from "@/app/(app)/course/[courseId]/task/[taskId]/components/submissions/SubmissionGrade";
 import SubmissionGrading from "@/app/(app)/course/[courseId]/task/[taskId]/components/submissions/SubmissionGrading";
 import SubmissionStudent from "@/app/(app)/course/[courseId]/task/[taskId]/components/submissions/SubmissionStudent";
+import {getPermissions} from "@/app/api/apiFactory";
 
 const Submissions = ({taskData}: { taskData: TaskWithAccess }) => {
 
@@ -24,9 +25,9 @@ const Submissions = ({taskData}: { taskData: TaskWithAccess }) => {
     const [expanded, setExpanded] = useState<Record<string, boolean>>({});
     const [editingId, setEditingId] = useState<string | null>(null);
 
-    const canGradeTask = useCallback(() => {
-        return taskData.permissions.includes('TASK_GRADE');
-    }, [taskData.permissions]);
+    const canGradeTask = () => {
+        return getPermissions().includes('TASK_GRADE');
+    };
 
     const canGradeSubmission = (submission: TaskSubmission) =>
         canGradeTask() && submission.status !== 'GRADED' && isGradable;
