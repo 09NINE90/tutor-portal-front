@@ -1,6 +1,6 @@
 import {Alert, Box, Button, Collapse, Stack, TextField, Typography} from "@mui/material";
 import {Send} from "@mui/icons-material";
-import type {TaskSubmission, TaskWithAccess} from "@/types/task.interface";
+import type {TaskSubmission, TaskPageData} from "@/types/task.interface";
 import React, {useState} from "react";
 import {taskSubmissionApi} from "@/app/api/apiClient";
 import {normalizeApiError} from "@/utils/normalizeApiError";
@@ -9,7 +9,7 @@ import toast from "react-hot-toast";
 import ScoreField from "@/components/utils/ScoreField";
 
 interface Props {
-    taskData: TaskWithAccess;
+    taskData: TaskPageData;
     submission: TaskSubmission;
     setEditingId: (id: string | null) => void;
 }
@@ -91,7 +91,7 @@ const SubmissionGrading = ({
                         fullWidth
                     />
                     {error && (
-                        <Alert severity="error">
+                        <Alert severity="error" variant='outlined'>
                             {error.message}
                         </Alert>
                     )}

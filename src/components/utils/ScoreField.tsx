@@ -1,14 +1,17 @@
 import {TextField, Typography} from "@mui/material";
 import React from "react";
+import {getPointByValueTextOnly} from "@/utils/textUtils";
 
 interface Props {
+    width?: string | number | Record<string, string | number>;
+    size?: "small" | "medium";
     value: number | null;
     maxValue?: number;
     setValue: (value: number) => void;
-    
+
 }
 
-const ScoreField = ({value, maxValue = 100, setValue}: Props) => {
+const ScoreField = ({width = 150, size = "small", value, maxValue = 100, setValue}: Props) => {
 
     const normalizeNumber = (input: string | number): number => {
         const str = String(input).trim();
@@ -27,7 +30,8 @@ const ScoreField = ({value, maxValue = 100, setValue}: Props) => {
     return (
         <TextField
             type="number"
-            size="small"
+            size={size}
+            label={value !== null && value > maxValue ? `Максимум ${maxValue}` : null}
             value={value?.toString()}
             onChange={(e) => handleSetValue(e.target.value)}
             placeholder="0"
@@ -36,22 +40,13 @@ const ScoreField = ({value, maxValue = 100, setValue}: Props) => {
                     {
                         endAdornment:
                             <Typography variant="caption" color="text.secondary">
-                                баллов
+                                {getPointByValueTextOnly(value)}
                             </Typography>
                     }
             }}
             sx={{
-                width: 110,
-                '& .MuiFormHelperText-root': {
-                    width: '100%',
-                    mt: 1,
-                    mb: 0,
-                    position: 'absolute',
-                    bottom: 10,
-                    left: 105,
-                }
+                width: {width},
             }}
-            helperText={value !== null && value > maxValue && `Максимум ${maxValue}`}
             error={value !== null && value > maxValue}
         />
     );

@@ -1,4 +1,4 @@
-import type {TaskSubmission, TaskWithAccess} from "@/types/task.interface";
+import type {TaskSubmission, TaskPageData} from "@/types/task.interface";
 import {
     Box, Button,
     Card,
@@ -19,7 +19,7 @@ import SubmissionGrading from "@/app/(app)/course/[courseId]/task/[taskId]/compo
 import SubmissionStudent from "@/app/(app)/course/[courseId]/task/[taskId]/components/submissions/SubmissionStudent";
 import {getPermissions} from "@/app/api/apiFactory";
 
-const Submissions = ({taskData}: { taskData: TaskWithAccess }) => {
+const Submissions = ({taskData}: { taskData: TaskPageData }) => {
 
     const isGradable = taskData.task.requiresGrading;
     const [expanded, setExpanded] = useState<Record<string, boolean>>({});

@@ -4,13 +4,17 @@ import React from "react";
 import {useRouter} from "next/navigation";
 import {theme} from "@theme/theme";
 
-const PageContainer = ({showBack = true, children}: any) => {
+const PageContainer = ({showBack = true, backLink = null,children}: any) => {
 
     const router = useRouter();
     const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
     const handleBack = () => {
-        router.back();
+        if (!backLink){
+            router.back();
+            return;
+        }
+        router.push(backLink);
     };
 
     return (

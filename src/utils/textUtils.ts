@@ -1,5 +1,9 @@
-const declension = (value: number, forms: [string, string, string]): string => {
-    const absValue = Math.abs(value);
+const declension = (value: number | null, forms: [string, string, string]): string => {
+    let currentValue = 0;
+    if (value) {
+        currentValue = value
+    }
+    const absValue = Math.abs(currentValue);
     const num = Math.floor(absValue);
     const lastDigit = num % 10;
     const lastTwoDigits = num % 100;
@@ -20,16 +24,16 @@ const declension = (value: number, forms: [string, string, string]): string => {
     }
 };
 
-export const getPointByValue = (value: number) =>
+export const getPointByValue = (value: number | null) =>
     `${value} ${declension(value, ['балл', 'балла', 'баллов'])}`;
 
-export const getPointByValueTextOnly = (value: number) =>
+export const getPointByValueTextOnly = (value: number | null) =>
     `${declension(value, ['балл', 'балла', 'баллов'])}`;
 
-export const getFileByValue = (value: number) =>
+export const getFileByValue = (value: number | null) =>
     `${value} ${declension(value, ['файл', 'файла', 'файлов'])}`;
 
-const getMinutesByValue = (value: number) =>
+const getMinutesByValue = (value: number | null) =>
     `${value} ${declension(value, ['минута', 'минуты', 'минут'])}`;
 
 export const isLongText = (body: string, maxLines: number = 3): boolean => {

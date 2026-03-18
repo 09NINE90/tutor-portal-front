@@ -147,7 +147,7 @@ const Modal: React.FC<ModalProps> = ({
                         sx={{
                             p: 3,
                             flex: 1,
-                            overflow: 'auto'
+                            overflow: 'auto',
                         }}
                     >
                         {children}

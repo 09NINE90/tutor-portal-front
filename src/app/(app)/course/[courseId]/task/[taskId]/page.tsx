@@ -1,32 +1,33 @@
 'use client';
 
 import PageContainer from "@/components/PageContainer";
-import {useParams} from "next/navigation";
-import {Box, Card, CardContent, Divider, Stack, Typography} from "@mui/material";
+import {useParams, useRouter} from "next/navigation";
+import {Box, Button, Card, CardContent, Divider, Stack, Typography} from "@mui/material";
 import React, {useEffect, useState} from "react";
 import {taskApi} from "@/app/api/apiClient";
 import {
-    emptyTaskWithAccess,
-    type TaskWithAccess
+    emptyTaskPageData,
+    type TaskPageData
 } from "@/types/task.interface";
 import FileButton from "@/components/utils/FileButton";
 import DueAtText from "@/app/(app)/course/[courseId]/task/[taskId]/components/DueAtText";
 import MaxScoreText from "@/app/(app)/course/[courseId]/task/[taskId]/components/MaxScoreText";
 import TaskPageSkeleton from "@/app/(app)/course/[courseId]/task/[taskId]/components/skeletons/TaskPageSkeleton";
 import SubmitTask from "@/app/(app)/course/[courseId]/task/[taskId]/components/SubmitTask";
-import {isTask} from "@/utils/taskUtils";
+import {isTask, isTest} from "@/utils/taskUtils";
 import Submissions from "@/app/(app)/course/[courseId]/task/[taskId]/components/submissions/Submissions";
 import {getPermissions} from "@/app/api/apiFactory";
+import TestAnswers from "@/app/(app)/course/[courseId]/task/[taskId]/components/TestAnswers";
 
 const TaskPage = () => {
     const params = useParams();
     const courseId = params.courseId as string;
     const taskId = params.taskId as string;
+    const router = useRouter();
 
     const [error, setError] = useState<any>(null);
     const [loading, setLoading] = useState(true);
-    const [pageData, setPageData] = useState<TaskWithAccess>(emptyTaskWithAccess);
-    const [hasSubmission, setHasSubmission] = useState<boolean>(false);
+    const [pageData, setPageData] = useState<TaskPageData>(emptyTaskPageData);
 
     const canSubmitTask = () => {
         return getPermissions().includes('TASK_SUBMIT');
@@ -38,11 +39,10 @@ const TaskPage = () => {
         try {
             setError(null);
             setLoading(true);
-            const res = await taskApi.get<TaskWithAccess>(
+            const res = await taskApi.get<TaskPageData>(
                 `/course/${courseId}/tasks/${taskId}`
             );
             setPageData(res.data);
-            setHasSubmission(res.data.submissions.length > 0);
         } catch (err) {
             setError(err);
         } finally {
@@ -60,6 +60,9 @@ const TaskPage = () => {
 
     if (error) throw error;
     if (loading) return <TaskPageSkeleton/>;
+
+    const hasSubmission: boolean = pageData.submissions.length > 0 && isTask(pageData.task);
+    const hasTestAnswer: boolean = pageData.usersTestResults.length > 0 && isTest(pageData.task);
 
     return (
         <PageContainer>
@@ -112,6 +115,14 @@ const TaskPage = () => {
                                 </Stack>
                             </Stack>
                         )}
+                        {canSubmitTask() && pageData.task.testId && (
+                            <Button
+                                variant='contained'
+                                onClick={() => router.push(`/course/${courseId}/test/${pageData.task.testId}`)}
+                            >
+                                Перейти в тест
+                            </Button>
+                        )}
                     </CardContent>
                 </Card>
                 {canSubmitTask() && isTask(pageData.task) && !hasSubmission && (
@@ -123,6 +134,9 @@ const TaskPage = () => {
                 )}
                 {hasSubmission && (
                     <Submissions taskData={pageData}/>
+                )}
+                {hasTestAnswer && (
+                    <TestAnswers taskData={pageData}/>
                 )}
             </Box>
         </PageContainer>
