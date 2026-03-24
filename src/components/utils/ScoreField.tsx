@@ -45,7 +45,7 @@ const ScoreField = ({width = 150, size = "small", value, maxValue = 100, setValu
                     }
             }}
             sx={{
-                width: {width},
+                width: width,
             }}
             error={value !== null && value > maxValue}
         />

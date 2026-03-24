@@ -69,6 +69,8 @@ export type TaskType = 'ANNOUNCEMENT' | 'ASSIGNMENT_TEXT' | 'ASSIGNMENT_TEST';
 
 export type QuestionType = 'SINGLE' | 'MULTIPLE' | 'OPEN';
 
+export type AnswerStatus = "CURRENT" | "INCORRECT" | "PARTIAL" | "UNKNOWN";
+
 export interface TestQuestion {
     text: string;
     type: QuestionType;
@@ -96,7 +98,7 @@ export interface TestForPassingDto {
 export interface QuestionForPassingDto {
     id: number;
     text: string;
-    type: 'OPEN' | 'SINGLE' | 'MULTIPLE';
+    type: QuestionType;
     points: number;
     answers: AnswerForPassingDto[];
 }
@@ -108,19 +110,22 @@ export interface AnswerForPassingDto {
 
 export interface UserAnswer {
     questionId: number;
-    type: 'OPEN' | 'SINGLE' | 'MULTIPLE';
+    type: QuestionType;
     answerIds?: number[];
     answerText?: string;    
 }
 
 
 export interface QuestionResultDto {
+    id: number;
+    questionType: QuestionType;
     questionTitle: string;
-    isCorrect: boolean;
     earnedPoints: number;
     maxPoints: number;
     currentAnswer: string;
     selectedAnswer: string;
+    answerStatus: AnswerStatus;
+    userAnswerId: number | null;
 }
 
 export interface TestResultRsDto {
