@@ -66,7 +66,7 @@ export default function RegisterPage() {
                     middleName: middleName.trim() || null,
                     birthDate: birthDate || null,
                     gender: gender || 'UNKNOWN',
-                    tutor: tutor
+                    tutor: false
                 },
                 {withCredentials: true}
             );
@@ -224,32 +224,32 @@ export default function RegisterPage() {
                             fieldErrors={fieldErrors}
                         />
 
-                        {/* Новый чекбокс для роли учителя */}
-                        <FormControl
-                            error={!!fieldErrors.tutor}
-                            component="fieldset"
-                            variant="standard"
-                        >
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={tutor}
-                                        onChange={handleTutorChange}
-                                        color="primary"
-                                    />
-                                }
-                                label={
-                                    <Typography variant="body1">
-                                        Зарегистрироваться как преподаватель
-                                    </Typography>
-                                }
-                            />
-                            {fieldErrors.tutor && (
-                                <FormHelperText error>
-                                    {fieldErrors.tutor[0]}
-                                </FormHelperText>
-                            )}
-                        </FormControl>
+                        {/*/!* Новый чекбокс для роли учителя *!/*/}
+                        {/*<FormControl*/}
+                        {/*    error={!!fieldErrors.tutor}*/}
+                        {/*    component="fieldset"*/}
+                        {/*    variant="standard"*/}
+                        {/*>*/}
+                        {/*    <FormControlLabel*/}
+                        {/*        control={*/}
+                        {/*            <Checkbox*/}
+                        {/*                checked={tutor}*/}
+                        {/*                onChange={handleTutorChange}*/}
+                        {/*                color="primary"*/}
+                        {/*            />*/}
+                        {/*        }*/}
+                        {/*        label={*/}
+                        {/*            <Typography variant="body1">*/}
+                        {/*                Зарегистрироваться как преподаватель*/}
+                        {/*            </Typography>*/}
+                        {/*        }*/}
+                        {/*    />*/}
+                        {/*    {fieldErrors.tutor && (*/}
+                        {/*        <FormHelperText error>*/}
+                        {/*            {fieldErrors.tutor[0]}*/}
+                        {/*        </FormHelperText>*/}
+                        {/*    )}*/}
+                        {/*</FormControl>*/}
 
                         <Button
                             type="submit"
