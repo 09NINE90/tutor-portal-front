@@ -87,12 +87,15 @@ const CourseMembersList = ({courseId, canInviteUser}: Props) => {
                 display: 'flex',
                 flexDirection: 'column'
             }}>
-                <Typography
-                    variant="h6"
-                    sx={{mb: 2, color: 'text.primary', flexShrink: 0}}
-                >
-                    Участники ({totalCount})
-                </Typography>
+                {courseMembers.length !== 0 && (
+                    <Typography
+                        variant="h6"
+                        sx={{mb: 2, color: 'text.primary', flexShrink: 0}}
+                    >
+                        Участники ({totalCount})
+                    </Typography>
+                )}
+
                 {courseMembers.length === 0 ? (
                     <Box sx={{
                         flex: 1,
