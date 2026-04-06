@@ -89,15 +89,23 @@ export default function CourseTasksList({courseId, canCreateTask}: Props) {
 
     if (error) {
         return (
-            <Box>
+            <Box sx={{display: 'flex', justifyContent: 'center', width: '100%', minHeight: {xs: 200, lg: 400}}}>
                 <Card
                     elevation={0}
-                    sx={{textAlign: 'center', py: 6}}
+                    sx={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        textAlign: 'center',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        width: '100%',
+                        py: 6
+                    }}
                 >
-                    <Typography color="text.secondary" variant="h6">
+                    <Typography variant="h6" color="text.secondary">
                         Произошла ошибка получения заданий
                     </Typography>
-                    <Typography color="text.secondary" sx={{mt: 1}}>
+                    <Typography variant="body1" color="text.secondary" sx={{mt: 1}}>
                         {error.message}
                     </Typography>
                 </Card>
