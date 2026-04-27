@@ -9,8 +9,22 @@ import {theme} from "@theme/theme";
 import {darkTheme} from "@theme/darkTheme";
 
 export const metadata: Metadata = {
+    metadataBase: new URL('https://tutor.razum0ff.ru'),
     title: PORTAL_TITLE,
     description: 'Образовательная платформа для курсов и репетиторства',
+    manifest: '/manifest.json',
+    applicationName: PORTAL_TITLE,
+    keywords: [
+        'образование онлайн',
+        'репетитор онлайн',
+        'курсы онлайн',
+        'обучение с репетитором',
+        'образовательная платформа',
+        'индивидуальное обучение',
+        'razumoff',
+        'razum0ff',
+        'tutor'
+    ].join(', '),
     openGraph: {
         title: PORTAL_TITLE,
         description: 'Образовательная платформа для курсов и репетиторства',
@@ -26,10 +40,18 @@ export const metadata: Metadata = {
         locale: 'ru_RU',
         type: 'website',
     },
+    icons: {
+        icon: [
+            { url: '/favicon.ico' },
+            { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+        ],
+        apple: '/icon-512.png',
+    },
     twitter: {
         card: 'summary_large_image',
         title: PORTAL_TITLE,
         description: 'Образовательная платформа для курсов и репетиторства',
+        images: ['/icon-512.png'],
     },
     robots: {
         index: true,
@@ -40,7 +62,6 @@ export const metadata: Metadata = {
         title: PORTAL_TITLE,
         statusBarStyle: 'black-translucent',
     },
-    applicationName: PORTAL_TITLE,
     formatDetection: {
         telephone: false,
     },
@@ -48,16 +69,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-    width: "device-width",
+    width: 'device-width',
     initialScale: 1,
-    maximumScale: 1,
-    userScalable: false,
     themeColor: [
-        {media: "(prefers-color-scheme: light)", color: theme.palette.background.paper},
-        {media: "(prefers-color-scheme: dark)", color: darkTheme.palette.background.paper},
+        { media: '(prefers-color-scheme: light)', color: theme.palette.background.paper },
+        { media: '(prefers-color-scheme: dark)', color: darkTheme.palette.background.paper },
     ],
     colorScheme: 'light dark',
-}
+};
 
 export default function RootLayout({
                                        children,
@@ -67,12 +86,6 @@ export default function RootLayout({
     return (
         <html lang="ru">
         <head>
-            <title>{PORTAL_TITLE}</title>
-            <link rel="icon" href="https://tutor.razum0ff.ru/favicon.ico"/>
-            <link rel="icon" type="image/png" sizes="96x96" href="https://tutor.razum0ff.ru/favicon-96x96.png"/>
-            <link rel="apple-touch-icon" href="https://tutor.razum0ff.ru/icon-192.png"/>
-            <link rel="manifest" href="/public/manifest.json"/>
-
             {/* Яндекс.Метрика */}
             <Script id="yandex-metrika" strategy="afterInteractive">
                 {`

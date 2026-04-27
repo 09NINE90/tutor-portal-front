@@ -1,8 +1,8 @@
 import {Box, Button, useMediaQuery} from "@mui/material";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import React from "react";
 import {useRouter} from "next/navigation";
 import {theme} from "@theme/theme";
+import ArrowLeftIcon from "@/components/icons/ArrowLeftIcon";
 
 const PageContainer = ({showBack = true, backLink = null,children}: any) => {
 
@@ -27,7 +27,7 @@ const PageContainer = ({showBack = true, backLink = null,children}: any) => {
         >
             <Button
                 onClick={handleBack}
-                startIcon={<ArrowBackIcon/>}
+                startIcon={<ArrowLeftIcon/>}
                 sx={{
                     ml: 3,
                     display: isMobile || !showBack ? 'none' : null,

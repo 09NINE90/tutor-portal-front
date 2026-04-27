@@ -5,7 +5,6 @@ import {
     Box,
     Button,
     Container,
-    Divider,
     Grid,
     Paper,
     Stack,
@@ -71,16 +70,16 @@ const LandingPage = () => {
                         </Stack>
 
                         <Typography
-                                variant="h4"
-                                color="text.secondary"
-                                sx={{
+                            variant="h4"
+                            color="text.secondary"
+                            sx={{
                                 fontWeight: 400,
                                 maxWidth: 600,
                                 lineHeight: 1.5,
                                 mx: 'auto'
                             }}
-                            >
-                               Работайте с группами и индивидуально!
+                        >
+                            Работайте с группами и индивидуально!
                         </Typography>
 
                         <Stack direction={{xs: 'column', md: 'row'}} spacing={3}>
@@ -183,7 +182,7 @@ const LandingPage = () => {
             {/*</Box>*/}
 
             {/* Как это работает */}
-            <Box sx={{py: 12, bgcolor: 'primary.main'}}>
+            <Box sx={{py: 12, bgcolor: 'background.paper'}}>
                 <Container maxWidth="lg">
                     <Typography
                         variant="h3"

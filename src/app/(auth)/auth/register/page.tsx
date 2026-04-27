@@ -6,8 +6,11 @@ import {
     TextField,
     Button,
     Stack,
-    Alert, FormHelperText, InputLabel, Select, FormControl, MenuItem, type SelectChangeEvent, FormControlLabel,
-    Checkbox, Card
+    Alert, type SelectChangeEvent,
+    MenuItem,
+    Select, FormHelperText,
+    FormControl,
+    InputLabel
 } from '@mui/material';
 import React, {useState} from 'react';
 import {useRouter} from 'next/navigation';
@@ -15,13 +18,13 @@ import axios from 'axios';
 import {AUTH_API_BASE} from '@/app/config';
 import {setAuthData} from "@/app/api/apiFactory";
 import {normalizeApiError} from "@/utils/normalizeApiError";
-import {AdapterDateFns} from "@mui/x-date-pickers/AdapterDateFns";
-import {ru} from "date-fns/locale";
-import {format, parseISO} from "date-fns";
-import {LocalizationProvider} from "@mui/x-date-pickers/LocalizationProvider";
-import {DatePicker} from "@mui/x-date-pickers";
 import {LOGIN_REDIRECT} from "@/constants";
 import PasswordField from "@/components/utils/PasswordField";
+import AuthContainer from "@/app/(auth)/auth/components/AuthContainer";
+import {DatePicker, LocalizationProvider} from "@mui/x-date-pickers";
+import {ru} from "date-fns/locale";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import {format, parseISO} from "date-fns";
 
 type FieldErrors = {
     username?: string[],
@@ -100,30 +103,14 @@ export default function RegisterPage() {
     };
 
 
-    return (
-        <Box
-            sx={{
-                minHeight: '100vh',
-                bgcolor: 'background.default',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                p: 2,
-            }}
-        >
-            <Card
-                elevation={0}
-                sx={{
-                    width: '100%',
-                    maxWidth: 480,
-                    p: 4,
-                }}
-            >
-                <Typography variant="h4" component="h1" gutterBottom>
+    const registerForm = () => {
+        return (
+            <>
+                <Typography variant="h4" color="textPrimary" gutterBottom>
                     Регистрация
                 </Typography>
 
-                <Box component="form" onSubmit={handleSubmit} noValidate>
+                <Box component="form" onSubmit={handleSubmit} noValidate width={"100%"}>
                     <Stack spacing={2.5}>
                         {error && (
                             <Alert severity="error" variant="outlined">
@@ -277,7 +264,13 @@ export default function RegisterPage() {
                         </Button>
                     </Stack>
                 </Box>
-            </Card>
-        </Box>
+            </>
+        );
+    }
+
+    return (
+        <AuthContainer>
+            {registerForm()}
+        </AuthContainer>
     );
 }
