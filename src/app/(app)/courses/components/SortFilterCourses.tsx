@@ -1,6 +1,7 @@
 import {IconButton, Menu, MenuItem, ToggleButton, ToggleButtonGroup} from "@mui/material";
-import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import React, {useState} from "react";
+import FunnelIcon from "@/components/icons/FunnelIcon";
+import {theme} from "@theme/theme";
 
 interface Props {
     isMobile: boolean;
@@ -31,7 +32,7 @@ const SortFilterCourses = ({isMobile, sortBy, handleSort}: Props) => {
                         bgcolor: 'primary.main',
                     }}
                 >
-                    <FilterAltIcon fontSize='medium' sx={{color: 'white'}}/>
+                    <FunnelIcon color={theme.palette.text.primary}/>
                 </IconButton>
                 <Menu
                     anchorEl={sortAnchorEl}

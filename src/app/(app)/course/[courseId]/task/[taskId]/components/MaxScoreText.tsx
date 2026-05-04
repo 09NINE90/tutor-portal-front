@@ -1,5 +1,5 @@
 import type {TaskDto} from "@/types/task.interface";
-import {isNumberValid, isTask} from "@/utils/taskUtils";
+import {isTask} from "@/utils/taskUtils";
 import {Typography} from "@mui/material";
 import React from "react";
 
@@ -7,7 +7,7 @@ const MaxScoreText = ({task}: { task: TaskDto }) => {
 
     if (!task) return null;
 
-    if (task.requiresGrading) {
+    if (task.requiresGrading || task.maxScore) {
         return (
             <Typography variant="body1" color="textPrimary">
                 Максимальный балл: {task.maxScore}

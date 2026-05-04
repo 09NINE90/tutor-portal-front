@@ -6,22 +6,25 @@ import {
     TextField,
     Button,
     Stack,
-    Alert, FormHelperText, InputLabel, Select, FormControl, MenuItem, type SelectChangeEvent, FormControlLabel,
-    Checkbox, Card
+    Alert, type SelectChangeEvent,
+    MenuItem,
+    Select, FormHelperText,
+    FormControl,
+    InputLabel
 } from '@mui/material';
 import React, {useState} from 'react';
 import {useRouter} from 'next/navigation';
 import axios from 'axios';
 import {AUTH_API_BASE} from '@/app/config';
-import {setAccessToken} from "@/app/lib/apiFactory";
+import {setAuthData} from "@/app/api/apiFactory";
 import {normalizeApiError} from "@/utils/normalizeApiError";
-import {AdapterDateFns} from "@mui/x-date-pickers/AdapterDateFns";
-import {ru} from "date-fns/locale";
-import {format, parseISO} from "date-fns";
-import {LocalizationProvider} from "@mui/x-date-pickers/LocalizationProvider";
-import {DatePicker} from "@mui/x-date-pickers";
 import {LOGIN_REDIRECT} from "@/constants";
 import PasswordField from "@/components/utils/PasswordField";
+import AuthContainer from "@/app/(auth)/auth/components/AuthContainer";
+import {DatePicker, LocalizationProvider} from "@mui/x-date-pickers";
+import {ru} from "date-fns/locale";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import {format, parseISO} from "date-fns";
 
 type FieldErrors = {
     username?: string[],
@@ -66,11 +69,11 @@ export default function RegisterPage() {
                     middleName: middleName.trim() || null,
                     birthDate: birthDate || null,
                     gender: gender || 'UNKNOWN',
-                    tutor: tutor
+                    tutor: false
                 },
                 {withCredentials: true}
             );
-            setAccessToken(res.data.accessToken ?? null);
+            setAuthData(res.data.accessToken ?? null, res.data.permissions || null);
 
             const redirectPath = localStorage.getItem(LOGIN_REDIRECT) || '/courses';
             localStorage.removeItem(LOGIN_REDIRECT);
@@ -83,8 +86,7 @@ export default function RegisterPage() {
                 setError('Исправьте ошибки в форме.');
             } else if (data?.error === 'AUTH_USER_EXISTS') {
                 setError(data?.message);
-            }
-            else {
+            } else {
                 setError('Что-то пошло не так.');
             }
         } finally {
@@ -101,30 +103,14 @@ export default function RegisterPage() {
     };
 
 
-    return (
-        <Box
-            sx={{
-                minHeight: '100vh',
-                bgcolor: 'background.default',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                p: 2,
-            }}
-        >
-            <Card
-                elevation={0}
-                sx={{
-                    width: '100%',
-                    maxWidth: 480,
-                    p: 4,
-                }}
-            >
-                <Typography variant="h4" component="h1" gutterBottom>
+    const registerForm = () => {
+        return (
+            <>
+                <Typography variant="h4" color="textPrimary" gutterBottom>
                     Регистрация
                 </Typography>
 
-                <Box component="form" onSubmit={handleSubmit} noValidate>
+                <Box component="form" onSubmit={handleSubmit} noValidate width={"100%"}>
                     <Stack spacing={2.5}>
                         {error && (
                             <Alert severity="error" variant="outlined">
@@ -225,32 +211,32 @@ export default function RegisterPage() {
                             fieldErrors={fieldErrors}
                         />
 
-                        {/* Новый чекбокс для роли учителя */}
-                        <FormControl
-                            error={!!fieldErrors.tutor}
-                            component="fieldset"
-                            variant="standard"
-                        >
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={tutor}
-                                        onChange={handleTutorChange}
-                                        color="primary"
-                                    />
-                                }
-                                label={
-                                    <Typography variant="body1">
-                                        Зарегистрироваться как преподаватель
-                                    </Typography>
-                                }
-                            />
-                            {fieldErrors.tutor && (
-                                <FormHelperText error>
-                                    {fieldErrors.tutor[0]}
-                                </FormHelperText>
-                            )}
-                        </FormControl>
+                        {/*/!* Новый чекбокс для роли учителя *!/*/}
+                        {/*<FormControl*/}
+                        {/*    error={!!fieldErrors.tutor}*/}
+                        {/*    component="fieldset"*/}
+                        {/*    variant="standard"*/}
+                        {/*>*/}
+                        {/*    <FormControlLabel*/}
+                        {/*        control={*/}
+                        {/*            <Checkbox*/}
+                        {/*                checked={tutor}*/}
+                        {/*                onChange={handleTutorChange}*/}
+                        {/*                color="primary"*/}
+                        {/*            />*/}
+                        {/*        }*/}
+                        {/*        label={*/}
+                        {/*            <Typography variant="body1">*/}
+                        {/*                Зарегистрироваться как преподаватель*/}
+                        {/*            </Typography>*/}
+                        {/*        }*/}
+                        {/*    />*/}
+                        {/*    {fieldErrors.tutor && (*/}
+                        {/*        <FormHelperText error>*/}
+                        {/*            {fieldErrors.tutor[0]}*/}
+                        {/*        </FormHelperText>*/}
+                        {/*    )}*/}
+                        {/*</FormControl>*/}
 
                         <Button
                             type="submit"
@@ -278,7 +264,13 @@ export default function RegisterPage() {
                         </Button>
                     </Stack>
                 </Box>
-            </Card>
-        </Box>
+            </>
+        );
+    }
+
+    return (
+        <AuthContainer>
+            {registerForm()}
+        </AuthContainer>
     );
 }

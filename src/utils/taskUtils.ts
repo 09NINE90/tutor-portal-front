@@ -5,5 +5,9 @@ export const isNumberValid = (currentNumber?: number): boolean => {
 };
 
 export const isTask = (task: TaskDto): boolean => {
-    return task.type !== 'ANNOUNCEMENT';
+    return task.type === 'ASSIGNMENT_TEXT';
+}
+
+export const isTest = (task: TaskDto): boolean => {
+    return task.type === 'ASSIGNMENT_TEST';
 }

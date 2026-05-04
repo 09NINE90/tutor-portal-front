@@ -7,6 +7,8 @@ import React from "react";
 import InfoChip from "@/components/utils/infoChip";
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import FileButton from "@/components/utils/FileButton";
+import {getPointByValue} from "@/utils/textUtils";
+import {getPermissions} from "@/app/api/apiFactory";
 
 interface Props {
     isExpanded: boolean;
@@ -21,6 +23,10 @@ const PostCard = ({
                   }: Props) => {
 
     const router = useRouter();
+
+    const canSubmitTask = () => {
+        return getPermissions().includes('TASK_SUBMIT');
+    };
 
     const handleClick = (e: React.MouseEvent) => {
         e.preventDefault();
@@ -147,11 +153,19 @@ const PostCard = ({
                     {task.dueAt && (
                         <InfoChip text={`Сдать до ${toLocaleDateTime(task.dueAt)}`}/>
                     )}
-                    {task.requiresGrading && (
-                        <InfoChip text={`Максимум: ${task.maxScore} баллов`}/>
+                    {(task.requiresGrading || task.maxScore) && (
+                        <InfoChip text={`Максимум: ${getPointByValue(task.maxScore || null)}`}/>
                     )}
                 </Stack>
 
+                {canSubmitTask() && task.testId && (
+                    <Button
+                        variant='contained'
+                        onClick={() => router.push(`/course/${courseId}/test/${task.testId}`)}
+                    >
+                        Перейти в тест
+                    </Button>
+                )}
                 {task.files && task.files.length > 0 && (
                     <Stack direction={{xs: 'column', sm: 'row'}} useFlexGap flexWrap="wrap" spacing={1}
                            sx={{mt: 2, justifyContent: 'end'}}>

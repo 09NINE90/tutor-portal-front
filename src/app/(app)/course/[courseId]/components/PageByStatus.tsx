@@ -1,15 +1,13 @@
 import type {EnrollmentStatus, ICourse} from "@/types/course.interface";
 import {
-    Box,
     Button,
     Card,
     CardActions,
-    CardContent,
     Typography,
     Alert
 } from "@mui/material";
 import React, {useState} from "react";
-import {courseApi} from "@/app/lib/apiClient";
+import {courseApi} from "@/app/api/apiClient";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import type {ApiError} from "@/types/apiError.interface";
 

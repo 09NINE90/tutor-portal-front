@@ -12,8 +12,7 @@ import {
 import type {TaskByPageDto} from "@/types/task.interface";
 import type {ApiError} from "@/types/apiError.interface";
 import React, {useCallback, useEffect, useState} from "react";
-import CreateTaskModal from "@/app/(app)/course/[courseId]/components/modals/CreateTaskModal";
-import {tasksApi} from "@/app/lib/apiClient";
+import {tasksApi} from "@/app/api/apiClient";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import {usePathname, useRouter, useSearchParams} from "next/navigation";
 import {theme} from "@theme/theme";
@@ -29,7 +28,6 @@ export default function CourseTasksList({courseId, canCreateTask}: Props) {
     const pageSize = 10;
     const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
-    const [createTaskOpen, setCreateTaskOpen] = useState(false);
     const [error, setError] = useState<ApiError | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
     const [pageData, setPageData] = useState<TaskByPageDto | null>(null);
@@ -68,13 +66,6 @@ export default function CourseTasksList({courseId, canCreateTask}: Props) {
         window.scrollTo({top: 0, behavior: 'smooth'});
     }, [fetchTasks, pathname, searchParams, router]);
 
-    const refreshTasks = useCallback(() => {
-        const params = new URLSearchParams(searchParams.toString());
-        params.delete('page');
-        router.replace(`${pathname}?${params.toString()}`, {scroll: false});
-        fetchTasks(1);
-    }, [fetchTasks, pathname, searchParams, router]);
-
     const toggleTaskExpand = useCallback((taskId: string) => {
         setExpandedTasks(prev => ({
             ...prev,
@@ -84,27 +75,37 @@ export default function CourseTasksList({courseId, canCreateTask}: Props) {
 
     useEffect(() => {
         if (courseId) {
+            window.scrollTo({top: 0, behavior: 'smooth'});
             fetchTasks(getCurrentPage());
         }
     }, [courseId, fetchTasks, getCurrentPage]);
 
     useEffect(() => {
         if (courseId && !loading) {
+            window.scrollTo({top: 0, behavior: 'smooth'});
             fetchTasks(getCurrentPage());
         }
     }, [searchParams]);
 
     if (error) {
         return (
-            <Box>
+            <Box sx={{display: 'flex', justifyContent: 'center', width: '100%', minHeight: {xs: 200, lg: 400}}}>
                 <Card
                     elevation={0}
-                    sx={{textAlign: 'center', py: 6}}
+                    sx={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        textAlign: 'center',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        width: '100%',
+                        py: 6
+                    }}
                 >
-                    <Typography color="text.secondary" variant="h6">
+                    <Typography variant="h6" color="text.secondary">
                         Произошла ошибка получения заданий
                     </Typography>
-                    <Typography color="text.secondary" sx={{mt: 1}}>
+                    <Typography variant="body1" color="text.secondary" sx={{mt: 1}}>
                         {error.message}
                     </Typography>
                 </Card>
@@ -165,7 +166,7 @@ export default function CourseTasksList({courseId, canCreateTask}: Props) {
 
                             <Button
                                 variant="contained"
-                                onClick={() => setCreateTaskOpen(true)}
+                                onClick={() => router.push(`/course/${courseId}/create-task`)}
                                 sx={{
                                     px: 2,
                                     width: {xs: "100%", sm: "auto"},
@@ -177,12 +178,6 @@ export default function CourseTasksList({courseId, canCreateTask}: Props) {
                         </>
                     )}
                 </Card>
-                <CreateTaskModal
-                    open={createTaskOpen}
-                    setOpen={setCreateTaskOpen}
-                    courseId={courseId}
-                    refreshTasks={refreshTasks}
-                />
             </Box>
 
         )
@@ -199,7 +194,7 @@ export default function CourseTasksList({courseId, canCreateTask}: Props) {
                 {canCreateTask && (
                     <Button
                         variant="contained"
-                        onClick={() => setCreateTaskOpen(true)}
+                        onClick={() => router.push(`/course/${courseId}/create-task`)}
                         sx={{
                             px: 2,
                             fontSize: '1.1rem'
@@ -240,12 +235,6 @@ export default function CourseTasksList({courseId, canCreateTask}: Props) {
                     />
                 </Box>
             )}
-            <CreateTaskModal
-                open={createTaskOpen}
-                setOpen={setCreateTaskOpen}
-                courseId={courseId}
-                refreshTasks={refreshTasks}
-            />
         </Box>
     )
 }

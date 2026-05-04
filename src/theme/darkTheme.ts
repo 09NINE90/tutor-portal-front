@@ -22,42 +22,43 @@ export const darkTheme = createTheme({
     palette: {
         mode: 'dark',
         primary: {
-            main: '#9B8AAC',  // Мягкий лавандовый
-            light: '#CCBADE',
-            dark: '#6C5D7C',
+            main: '#3CB37A',   // Сочный нефрит (светится на темном)
+            light: '#7AE0A8',  // Яркий акцент
+            dark: '#237B51',   // Для глубины
         },
         secondary: {
-            main: '#FAC0C0',  // Пудровый
-            light: '#FFF2F2',
-            dark: '#C78F8F',
+            main: '#F0C45A',   // Теплое золото (не лимонное)
+            light: '#FFE299',
+            dark: '#C4922E',
         },
         error: {
-            main: '#E0A5A5',
-            light: '#FFD6D6',
-            dark: '#AD7676',
+            main: '#E08472',   // Приглушенный коралл
+            light: '#FFB5A5',
+            dark: '#AA5341',
         },
         warning: {
-            main: '#FAE0C0',
-            light: '#FFFFF2',
-            dark: '#C6AE8F',
+            main: '#F5BC82',   // Мягкий янтарь
+            light: '#FFE0B3',
+            dark: '#C18236',
         },
         info: {
-            main: '#C0E0F0',
-            light: '#F2FFFF',
-            dark: '#8FAEC0',
+            main: '#60B0C2',   // Спокойная бирюза
+            light: '#AEE4F2',
+            dark: '#328096',
         },
         success: {
-            main: '#C0E0C0',
-            light: '#F2FFF2',
-            dark: '#8FAD8F',
+            main: '#67B887',   // Мятно-зеленый
+            light: '#B0E8C8',
+            dark: '#3C8060',
         },
         background: {
-            default: '#1A1A1A',
-            paper: '#2A2A2A',
+            default: '#111A16', // Очень темный зеленовато-черный (не чистый #000)
+            paper: '#1E2A24',   // Карточки чуть светлее, с оттенком леса
         },
         text: {
-            primary: '#F0F0F0',
-            secondary: '#B0B0B0',
+            primary: '#EDF2EF', // Почти белый с легчайшим зеленым
+            secondary: '#A8B8B0',
+            disabled: '#5F6F67',
         },
     },
     typography: {

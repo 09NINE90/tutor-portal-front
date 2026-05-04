@@ -1,7 +1,7 @@
 'use client';
 
 import React, {useCallback, useEffect, useState} from 'react';
-import {usersApi} from '@/app/lib/apiClient';
+import {usersApi} from '@/app/api/apiClient';
 import {
     Box, Button, Card, Fade,
     Divider,

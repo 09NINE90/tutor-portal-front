@@ -7,7 +7,7 @@ import EmptyState from "@/app/(app)/courses/components/emptyCourses";
 import type {IDashboardCoursesResponse} from "@/types/course.interface";
 import CourseGridSkeleton from "@/app/(app)/courses/components/courseGridSkeleton";
 import ModalCourse from "@/app/(app)/courses/components/modalCourse";
-import {coursesApi} from "@/app/lib/apiClient";
+import {coursesApi} from "@/app/api/apiClient";
 import {
     Box,
     Button,
@@ -19,6 +19,7 @@ import {
 } from "@mui/material";
 import {theme} from "@theme/theme";
 import SortFilterCourses from "@/app/(app)/courses/components/SortFilterCourses";
+import {getPermissions} from "@/app/api/apiFactory";
 
 export default function Page() {
     const pageSize = 12;
@@ -27,16 +28,16 @@ export default function Page() {
 
     const [openCreateModal, setOpenCreateModal] = useState(false);
     const [dashboardData, setDashboardData] = useState<IDashboardCoursesResponse>({
-        totalPages: 0, totalElements: 0, currentPage: 0, pageSize: 12, courses: [], permissions: []
+        totalPages: 0, totalElements: 0, currentPage: 0, pageSize: 12, courses: []
     });
     const [error, setError] = useState<any>(null);
     const [loading, setLoading] = useState(true);
     const [sortBy, setSortBy] = useState<'lastViewDesc' | 'createdDesc'>('lastViewDesc');
     const [currentPage, setCurrentPage] = useState(1);
 
-    const canCreateCourse = useCallback(() => {
-        return dashboardData.permissions.includes('COURSE_CREATE');
-    }, [dashboardData.permissions]);
+    const canCreateCourse = () => {
+        return getPermissions().includes('COURSE_CREATE');
+    };
 
     const fetchCourses = useCallback(async (pageNum: number = currentPage, sort: string = sortBy) => {
         setError(null);

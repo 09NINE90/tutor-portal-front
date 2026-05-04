@@ -1,15 +1,15 @@
 import {Alert, Box, Button, Collapse, Stack, TextField, Typography} from "@mui/material";
 import {Send} from "@mui/icons-material";
-import type {TaskSubmission, TaskWithAccess} from "@/types/task.interface";
+import type {TaskSubmission, TaskPageData} from "@/types/task.interface";
 import React, {useState} from "react";
-import {taskSubmissionApi} from "@/app/lib/apiClient";
+import {taskSubmissionApi} from "@/app/api/apiClient";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import type {ApiError} from "@/types/apiError.interface";
 import toast from "react-hot-toast";
 import ScoreField from "@/components/utils/ScoreField";
 
 interface Props {
-    taskData: TaskWithAccess;
+    taskData: TaskPageData;
     submission: TaskSubmission;
     setEditingId: (id: string | null) => void;
 }
@@ -68,7 +68,7 @@ const SubmissionGrading = ({
 
     return (
         <Collapse in={true} timeout="auto">
-            <Box sx={{mt: 3, p: 3, backgroundColor: 'warning.50', borderRadius: 2}}>
+            <Box sx={{mt: 3, backgroundColor: 'warning.50', borderRadius: 2}}>
                 <Typography variant="h6" gutterBottom>Оценить сдачу</Typography>
                 <Stack spacing={2}>
                     <Stack direction="row" spacing={2} alignItems="center" py={1} width={'100%'}>
@@ -91,7 +91,7 @@ const SubmissionGrading = ({
                         fullWidth
                     />
                     {error && (
-                        <Alert severity="error">
+                        <Alert severity="error" variant='outlined'>
                             {error.message}
                         </Alert>
                     )}
@@ -108,7 +108,7 @@ const SubmissionGrading = ({
                                 startIcon={<Send/>}
                                 onClick={handleGradeSubmit}
                                 loading={loading}
-                                disabled={gradeValue === 0 || loading}
+                                disabled={(taskData.task.maxScore && taskData.task.maxScore < gradeValue) || loading || gradeValue === 0}
                         >
                             Подтвердить оценку
                         </Button>

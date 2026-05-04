@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useState} from "react";
 import {useDebouncedCallback} from 'use-debounce';
-import {courseApi, coursesApi, usersApi} from "@/app/lib/apiClient";
+import {courseApi, coursesApi, usersApi} from "@/app/api/apiClient";
 import {
     Alert,
     Autocomplete,

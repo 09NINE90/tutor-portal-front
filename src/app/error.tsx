@@ -17,7 +17,7 @@ import {LOGIN_REDIRECT, PORTAL_TITLE} from "@/constants";
 import {useEffect} from "react";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import {toLocaleDateTime} from "@/utils/dateTimeUtils";
-import {deleteAccessToken} from "@/app/lib/apiFactory";
+import {deleteAuthData} from "@/app/api/apiFactory";
 
 export default function Error({
                                   error,
@@ -41,7 +41,7 @@ export default function Error({
     };
 
     const reLogin = () => {
-        deleteAccessToken()
+        deleteAuthData()
         localStorage.setItem(LOGIN_REDIRECT, pathname || '/courses');
         router.push('/auth/login');
     }
@@ -88,7 +88,7 @@ export default function Error({
                 <Stack direction="row" spacing={1} alignItems="center">
                     <ErrorOutline fontSize="small"/>
                     <Typography variant="body2">
-                        Ошибка {status}
+                        Ошибка {status || 500}
                     </Typography>
                 </Stack>
             </Box>

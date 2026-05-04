@@ -1,4 +1,4 @@
-export const PORTAL_TITLE: string = "Rupetitor.ru"
+export const PORTAL_TITLE: string = "RAZUMoff"
 export const ACCEPTED_FILES_FOR_CREATE_TASK: string = ".pdf,.docx,.doc,.pptx,.jpg,.jpeg,.png,.zip,.svg,.webp,.txt,.md"
 export const LOGIN_REDIRECT = 'loginRedirect';
 

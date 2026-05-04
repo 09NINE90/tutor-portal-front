@@ -7,7 +7,6 @@ export type EnrollmentStatus =
     | 'NO_ACCESS';
 
 export interface ICoursePage {
-    permissions: string[];
     status: EnrollmentStatus | null;
     course: ICourse;
 }
@@ -24,7 +23,6 @@ export interface IDashboardCoursesResponse {
     totalElements: number;
     currentPage: number;
     pageSize: number;
-    permissions: string[];
     courses: ICourse[];
 }
 

@@ -4,7 +4,7 @@ import {useParams, useSearchParams} from 'next/navigation';
 import {useRouter} from 'next/navigation';
 import type {ApiError} from "@/types/apiError.interface";
 import {normalizeApiError} from "@/utils/normalizeApiError";
-import {coursesApi} from "@/app/lib/apiClient";
+import {coursesApi} from "@/app/api/apiClient";
 import {LOGIN_REDIRECT} from "@/constants";
 import {Alert, Box, Button, CircularProgress, Typography} from "@mui/material";
 

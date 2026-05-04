@@ -5,8 +5,8 @@ import {
     Box,
     useMediaQuery
 } from "@mui/material";
-import React, {useCallback, useEffect, useState} from "react";
-import {courseApi} from "@/app/lib/apiClient";
+import React, {useEffect, useState} from "react";
+import {courseApi} from "@/app/api/apiClient";
 import {emptyCourse, type EnrollmentStatus, type ICourse, type ICoursePage} from "@/types/course.interface";
 import {theme} from "@theme/theme";
 import CoursePageSkeleton from "@/app/(app)/course/[courseId]/components/skeletons/coursePageSkeleton";
@@ -15,6 +15,7 @@ import CourseMembersList from "@/app/(app)/course/[courseId]/components/CourseMe
 import CourseTitleBlock from "@/app/(app)/course/[courseId]/components/CourseTitleBlock";
 import PageContainer from "@/components/PageContainer";
 import PageByStatus from "@/app/(app)/course/[courseId]/components/PageByStatus";
+import {getPermissions} from "@/app/api/apiFactory";
 
 const CoursePage = () => {
     const params = useParams();
@@ -22,22 +23,21 @@ const CoursePage = () => {
     const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
     const [course, setCourse] = useState<ICourse>(emptyCourse);
-    const [permissions, setPermissions] = useState<string[]>([]);
     const [courseStatus, setCourseStatus] = useState<EnrollmentStatus | null>(null);
     const [error, setError] = useState<any>(null);
     const [loading, setLoading] = useState(true);
 
-    const canCreateTask = useCallback(() => {
-        return permissions.includes('TASK_CREATE');
-    }, [permissions]);
+    const canCreateTask = () => {
+        return getPermissions().includes('TASK_CREATE');
+    };
 
-    const canInviteUser = useCallback(() => {
-        return permissions.includes('COURSE_INVITE_SEND');
-    }, [permissions]);
+    const canInviteUser = () => {
+        return getPermissions().includes('COURSE_INVITE_SEND');
+    };
 
-    const isInvitedUser = useCallback(() => {
-        return permissions.includes('COURSE_READ_ENROLLED');
-    }, [permissions]);
+    const isInvitedUser = () => {
+        return getPermissions().includes('COURSE_READ_ENROLLED');
+    };
 
     const refreshCourse = async () => {
         if (!id) return;
@@ -46,7 +46,6 @@ const CoursePage = () => {
         try {
             const res = await courseApi.get<ICoursePage>(`/${id}`);
             setCourseStatus(res.data.status);
-            setPermissions(res.data.permissions);
             setCourse(res.data.course);
             await courseApi.put(`/${id}`);
         } catch (err) {

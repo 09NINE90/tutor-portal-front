@@ -8,14 +8,12 @@ import {
 } from '@mui/material';
 import {usePathname, useRouter} from "next/navigation";
 import {navItems} from "@/components/routes/navItems";
-import {
-    MenuBook as CoursesIcon,
-    Person as ProfileIcon,
-} from '@mui/icons-material';
+import UsersIcon from "@/components/icons/UsersIcon";
+import LayoutIcon from "@/components/icons/LayoutIcon";
 
 const iconMap = {
-    courses: <CoursesIcon/>,
-    profile: <ProfileIcon/>,
+    courses: <LayoutIcon/>,
+    profile: <UsersIcon/>,
 } as const;
 
 export function MobileNavBar() {

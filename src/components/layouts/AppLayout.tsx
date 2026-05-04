@@ -14,17 +14,18 @@ import {
     IconButton
 } from '@mui/material';
 import {MobileNavBar} from "@/components/layouts/MobileNavBar";
-import Image from 'next/image'
 import {usePathname, useRouter} from "next/navigation";
 import {useThemeCustom} from "@/components/ThemeRegistry/EmotionCache";
-import {Brightness4, Brightness7} from "@mui/icons-material";
 import Link from 'next/link';
 import {Link as MuiLink} from '@mui/material';
 import {navItems} from "../routes/navItems";
-import LogoutIcon from '@mui/icons-material/Logout';
-import {logoutUser} from "@/app/lib/apiClient";
+import {logoutUser} from "@/app/api/apiClient";
 import {PORTAL_TITLE} from "@/constants";
 import Footer from "@/components/utils/Footer";
+import LogoIcon from "@/components/icons/LogoIcon";
+import MoonIcon from "@/components/icons/MoonIcon";
+import SunIcon from "@/components/icons/SunIcon";
+import SignOutIcon from "@/components/icons/SignOutIcon";
 
 interface Props {
     children: React.ReactNode;
@@ -87,13 +88,10 @@ export function AppLayout({children}: Props) {
                         }}
                              onClick={handleLogoClick}
                         >
-                            <Image
-                                src="/logo.svg"
-                                width={40}
-                                height={40}
-                                alt="Logo"
-                            />
-                            <Typography variant="h5" component="div" sx={{flexGrow: 1}}>
+                            <Box sx={{display: 'flex', color: 'text.primary', width: 30, alignItems: 'center'}}>
+                                <LogoIcon size={'inherit'}/>
+                            </Box>
+                            <Typography variant="h5" sx={{flexGrow: 1}}>
                                 {PORTAL_TITLE}
                             </Typography>
                         </Box>
@@ -136,8 +134,11 @@ export function AppLayout({children}: Props) {
                                     }
                                 }}
                             >
-                                {mode === 'light' ? <Brightness4 sx={{color: 'text.primary'}}/> :
-                                    <Brightness7 sx={{color: 'text.primary'}}/>}
+                                {mode === 'light' ?
+                                    <MoonIcon color={theme.palette.text.primary}/>
+                                    :
+                                    <SunIcon color={theme.palette.text.primary}/>
+                                }
                             </IconButton>
                         </Tooltip>
                         <Tooltip title="Выйти">
@@ -150,7 +151,7 @@ export function AppLayout({children}: Props) {
                                     }
                                 }}
                             >
-                                <LogoutIcon sx={{color: 'text.primary', transform: 'rotate(180deg)'}}/>
+                                <SignOutIcon color={theme.palette.text.primary}/>
                             </IconButton>
                         </Tooltip>
                     </Toolbar>
@@ -171,7 +172,10 @@ export function AppLayout({children}: Props) {
                 {children}
             </Box>
             <Footer/>
-            {isMobile && <MobileNavBar/>}
+            {
+                isMobile && <MobileNavBar/>
+            }
         </Box>
-    );
+    )
+        ;
 }

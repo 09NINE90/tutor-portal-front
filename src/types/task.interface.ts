@@ -6,17 +6,18 @@ export interface TaskByPageDto {
     tasks: TaskDto[];
 }
 
-export interface TaskWithAccess {
-    permissions: string[];
+export interface TaskPageData {
     task: TaskDto;
     submissions: TaskSubmission[];
+    usersTestResults: TestResultRsDto[];
 }
 
 export interface TaskDto {
     id: string;
+    testId?: number;
     title: string;
     body: string;
-    type: 'ANNOUNCEMENT' | 'ASSIGNMENT_TEXT' | 'ASSIGNMENT_WITH_FILES';
+    type: TaskType;
     typeRu: string;
     createdAt: Date;
     dueAt?: Date;
@@ -39,6 +40,7 @@ export interface CreateTaskRqDto {
     dueAt?: string;
     maxScore: number | null;
     requiresGrading: boolean;
+    testQuestions?: TestQuestion[] | null;
 }
 
 export interface TaskSubmission {
@@ -63,11 +65,76 @@ export interface StudentProfile {
     avatarUrl: string;
 }
 
-export type TaskType = 'ANNOUNCEMENT' | 'ASSIGNMENT_TEXT' | 'ASSIGNMENT_WITH_FILES';
+export type TaskType = 'ANNOUNCEMENT' | 'ASSIGNMENT_TEXT' | 'ASSIGNMENT_TEST';
+
+export type QuestionType = 'SINGLE' | 'MULTIPLE' | 'OPEN';
+
+export type AnswerStatus = "CURRENT" | "INCORRECT" | "PARTIAL" | "UNKNOWN";
+
+export interface TestQuestion {
+    text: string;
+    type: QuestionType;
+    points: number;
+    answers: AnswerOption[];
+}
+
+export type AnswerOption = {
+    id: string;
+    text: string;
+    isCorrect: boolean;
+};
 
 export interface TaskAnswer {
     taskId: string;
     textAnswer: string;
+}
+
+export interface TestForPassingDto {
+    id: number;
+    title: string;
+    questions: QuestionForPassingDto[];
+}
+
+export interface QuestionForPassingDto {
+    id: number;
+    text: string;
+    type: QuestionType;
+    points: number;
+    answers: AnswerForPassingDto[];
+}
+
+export interface AnswerForPassingDto {
+    id: number;
+    text: string;
+}
+
+export interface UserAnswer {
+    questionId: number;
+    type: QuestionType;
+    answerIds?: number[];
+    answerText?: string;    
+}
+
+
+export interface QuestionResultDto {
+    id: number;
+    questionType: QuestionType;
+    questionTitle: string;
+    earnedPoints: number;
+    maxPoints: number;
+    currentAnswer: string;
+    selectedAnswer: string;
+    answerStatus: AnswerStatus;
+    userAnswerId: number | null;
+}
+
+export interface TestResultRsDto {
+    totalScore: number;
+    userId: string;
+    maxScore: number;
+    percentage: number;
+    student: StudentProfile
+    questionResults: QuestionResultDto[];
 }
 
 export const emptyTaskAnswer: TaskAnswer = {
@@ -85,8 +152,7 @@ export const emptyCreateTaskRqDto: CreateTaskRqDto = {
 };
 
 
-export const emptyTaskWithAccess: TaskWithAccess = {
-    permissions: [],
+export const emptyTaskPageData: TaskPageData = {
     task: {
         id: '',
         title: '',
@@ -99,5 +165,6 @@ export const emptyTaskWithAccess: TaskWithAccess = {
         requiresGrading: false,
         files: undefined
     },
-    submissions: []
+    submissions: [],
+    usersTestResults: []
 };

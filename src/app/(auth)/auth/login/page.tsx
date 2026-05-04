@@ -6,16 +6,18 @@ import {
     TextField,
     Button,
     Stack,
-    Alert, Card
+    Alert, Divider
 } from '@mui/material';
 import React, {useEffect, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import axios from 'axios';
-import {AUTH_API_BASE} from '@/app/config';
-import {getAccessToken, setAccessToken} from "@/app/lib/apiFactory";
+import {AUTH_API_BASE, AUTH_API_HOST} from '@/app/config';
+import {getAccessToken, setAuthData} from "@/app/api/apiFactory";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import {LOGIN_REDIRECT} from "@/constants";
 import PasswordField from "@/components/utils/PasswordField";
+import OauthButton from "@/app/(auth)/auth/components/OauthButton";
+import AuthContainer from "@/app/(auth)/auth/components/AuthContainer";
 
 type FieldErrors = {
     login?: string[];
@@ -41,7 +43,7 @@ export default function LoginPage() {
                 {login: login.trim(), password: password},
                 {withCredentials: true}
             );
-            setAccessToken(res.data.accessToken ?? null);
+            setAuthData(res.data.accessToken ?? null, res.data.permissions || null);
 
             const redirectPath = localStorage.getItem(LOGIN_REDIRECT) || '/courses';
             localStorage.removeItem(LOGIN_REDIRECT);
@@ -73,30 +75,14 @@ export default function LoginPage() {
         }
     }, []);
 
-    return (
-        <Box
-            sx={{
-                minHeight: '100vh',
-                bgcolor: 'background.default',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                p: 2,
-            }}
-        >
-            <Card
-                elevation={0}
-                sx={{
-                    width: '100%',
-                    maxWidth: 420,
-                    p: 4,
-                }}
-            >
-                <Typography variant="h4" component="h1" gutterBottom>
+    const loginForm = () => {
+        return (
+            <>
+                <Typography variant="h4" color="textPrimary" gutterBottom>
                     Вход
                 </Typography>
 
-                <Box component="form" onSubmit={handleSubmit} noValidate>
+                <Box component="form" onSubmit={handleSubmit} noValidate width={"100%"}>
                     <Stack spacing={2.5}>
 
                         {error && (
@@ -126,7 +112,6 @@ export default function LoginPage() {
                         <Button
                             type="submit"
                             variant="contained"
-                            color="primary"
                             fullWidth
                             disabled={loading}
                         >
@@ -147,9 +132,31 @@ export default function LoginPage() {
                         >
                             Нет аккаунта? Зарегистрироваться
                         </Button>
+
+                        <Divider sx={{my: 3, color: 'text.secondary'}}>
+                            или войти через
+                        </Divider>
+                        <Stack direction="row" spacing={2} justifyContent={'center'}>
+                            <OauthButton
+                                link={`${AUTH_API_HOST}/oauth2/authorization/yandex`}
+                                icon_src={"/ya.svg"}
+                                icon_alt={"Yandex"}
+                            />
+                            <OauthButton
+                                link={`${AUTH_API_HOST}/oauth2/authorization/google`}
+                                icon_src={"/Google_logo.png"}
+                                icon_alt={"Google"}
+                            />
+                        </Stack>
                     </Stack>
                 </Box>
-            </Card>
-        </Box>
+            </>
+        );
+    }
+
+    return (
+        <AuthContainer>
+            {loginForm()}
+        </AuthContainer>
     );
 }

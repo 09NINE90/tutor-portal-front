@@ -3,26 +3,37 @@
 import axios, {type AxiosInstance} from 'axios';
 import {AUTH_API_BASE} from '@/app/config';
 
-let accessToken: string | null =
-    typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null;
-
-export function setAccessToken(token: string | null) {
-    accessToken = token;
-    if (token) localStorage.setItem('accessToken', token);
-    else localStorage.removeItem('accessToken');
+interface AuthData {
+    accessToken: string | null;
+    permissions: string[] | null;
 }
 
-export const getAccessToken = () => {
-    return localStorage.getItem('accessToken') ? localStorage.getItem('accessToken') : null
-}
+const AUTH_DATA_KEY = 'authData';
 
-export const deleteAccessToken = () => {
-    if (localStorage.getItem('accessToken') != null) {
-        localStorage.removeItem('accessToken');
+export const setAuthData = (token: string | null, permissions: string[] | null) => {
+    const data: AuthData = {accessToken: token, permissions: permissions};
+
+    if (token && permissions) {
+        localStorage.setItem(AUTH_DATA_KEY, JSON.stringify(data));
+    } else {
+        localStorage.removeItem(AUTH_DATA_KEY);
     }
-}
+};
 
-export function createApiClient(baseURL: string): AxiosInstance {
+export const getAuthData = (): AuthData => {
+    try {
+        const data = localStorage.getItem(AUTH_DATA_KEY);
+        return data ? JSON.parse(data) : {accessToken: null, permissions: null};
+    } catch {
+        return {accessToken: null, permissions: null};
+    }
+};
+
+export const getAccessToken = () => getAuthData().accessToken;
+export const getPermissions = () => getAuthData().permissions || [];
+export const deleteAuthData = () => localStorage.removeItem(AUTH_DATA_KEY);
+
+export const createApiClient = (baseURL: string): AxiosInstance => {
     const api = axios.create({
         baseURL,
         withCredentials: true,
@@ -30,6 +41,7 @@ export function createApiClient(baseURL: string): AxiosInstance {
 
     api.interceptors.request.use(
         config => {
+            const accessToken = getAccessToken();
             if (accessToken) {
                 config.headers = config.headers ?? {};
                 config.headers.Authorization = `Bearer ${accessToken}`;
@@ -53,15 +65,14 @@ export function createApiClient(baseURL: string): AxiosInstance {
         failedRequestsQueue = [];
     };
 
-    async function refreshAccessToken() {
-        const resp = await axios.post(
+    const refreshAccessToken = async () => {
+        const res = await axios.post(
             `${AUTH_API_BASE}/refresh`,
             {},
             {withCredentials: true}
         );
-        const newToken: string | null = resp.data?.accessToken ?? null;
-        setAccessToken(newToken);
-        return newToken;
+        setAuthData(res.data.accessToken ?? null, res.data.permissions || null);
+        return res.data.accessToken ?? null;
     }
 
     api.interceptors.response.use(
@@ -106,7 +117,10 @@ export function createApiClient(baseURL: string): AxiosInstance {
                 return api(originalRequest);
             } catch (refreshError) {
                 processQueue(refreshError, null);
-                setAccessToken(null);
+                deleteAuthData();
+                if (typeof window !== 'undefined' && window.location.pathname !== '/auth/login') {
+                    window.location.href = '/auth/login';
+                }
                 return Promise.reject(refreshError);
             } finally {
                 isRefreshing = false;

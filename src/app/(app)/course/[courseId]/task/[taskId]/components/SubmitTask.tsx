@@ -3,7 +3,7 @@ import { FileUploadArea } from "../../../components/FileUploadArea";
 import ConfirmForm from "@/components/utils/ConfirmForm";
 import {useState} from "react";
 import {emptyTaskAnswer, type TaskAnswer} from "@/types/task.interface";
-import {taskSubmissionApi} from "@/app/lib/apiClient";
+import {taskSubmissionApi} from "@/app/api/apiClient";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 
 interface SubmitTaskProps {

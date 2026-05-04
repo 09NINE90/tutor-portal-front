@@ -27,42 +27,43 @@ export const theme = createTheme({
     palette: {
         mode: 'light',
         primary: {
-            main: '#6C5B7B',  // Лавандово-серый
-            light: '#9B88AA',
-            dark: '#40314E',
+            main: '#0F6B4A',   // Благородный изумруд (темнее и сочнее)
+            light: '#4CA184',  // Мятно-зеленый для ховера
+            dark: '#084F36',   // Глубокий лесной
         },
         secondary: {
-            main: '#F8A5A5',  // Пудрово-розовый
-            light: '#FFD7D7',
-            dark: '#C37575',
+            main: '#E9B741',   // Золотисто-горчичный (теплый контраст)
+            light: '#FFD970',  // Мягкое золото
+            dark: '#B8871A',   // Приглушенный янтарь
         },
         error: {
-            main: '#E08989',
-            light: '#FFB9B9',
-            dark: '#AD5B5B',
+            main: '#D6685C',   // Терракотово-красный (не кричащий)
+            light: '#FF9F94',
+            dark: '#A33D32',
         },
         warning: {
-            main: '#FAD0A8',  // Персиковый
-            light: '#FFFFDA',
-            dark: '#C69F78',
+            main: '#F0B27A',   // Теплый персик (хорошо с зеленым)
+            light: '#FFE0B5',
+            dark: '#C47D41',
         },
         info: {
-            main: '#4891af',  // Небесный
-            light: '#DAFFFF',
-            dark: '#779FB3',
+            main: '#3E9BAF',   // Бирюзово-синий (освежает)
+            light: '#9FE2F2',
+            dark: '#1E6F80',
         },
         success: {
-            main: '#B0D0B0',  // Мятный
-            light: '#E2FFE2',
-            dark: '#809F80',
+            main: '#4E9F6B',   // Спокойный травяной
+            light: '#95D9AE',
+            dark: '#2D6E42',
         },
         background: {
-            default: '#FAFAFA',
-            paper: '#FFFFFF',
+            default: '#F7F9F8', // Почти белый с холодным подтоном
+            paper: '#FFFFFF',   // Абсолютно белый для карточек
         },
         text: {
-            primary: '#3D3D3D',
-            secondary: '#707070',
+            primary: '#1F2A24', // Очень темный серо-зеленый (мягче черного)
+            secondary: '#5F6C66',
+            disabled: '#A1AEA8',
         },
         // Кастомный цвет
         example: {
