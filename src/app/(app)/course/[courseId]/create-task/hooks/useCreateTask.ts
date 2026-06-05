@@ -64,7 +64,7 @@ const useCreateTask = (courseId: string) => {
                 headers: {'Content-Type': 'multipart/form-data'}
             });
             setUploadProgress(100);
-            toast.success('Файлы загружены!', { id: toastId });
+            toast.success('Файлы загружены!', {id: toastId});
         } catch (err) {
             setError(normalizeApiError(err));
             throw err;
@@ -103,6 +103,9 @@ const useCreateTask = (courseId: string) => {
                             text: q.text.trim(),
                             type: q.type,
                             points: q.points,
+                            exampleAnswerStructure: q.type === 'OPEN' && q.exampleAnswerStructure !== null
+                                ? q.exampleAnswerStructure.trim()
+                                : null,
                             answers: q.type === 'OPEN'
                                 ? []
                                 : q.answers.map(a => ({

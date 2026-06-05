@@ -23,6 +23,7 @@ const TestTaskForm = ({ questions, onUpdate }: Props) => {
         const newQuestions = [...questions, {
             text: '',
             type: 'SINGLE' as QuestionType,
+            exampleAnswerStructure: '',
             points: 1,
             answers: [{
                 id: crypto.randomUUID(),
@@ -106,6 +107,15 @@ const TestTaskForm = ({ questions, onUpdate }: Props) => {
                             />
                         </Stack>
                     </Stack>
+
+                    {question.type === 'OPEN' && (
+                        <TextField
+                            label="Ответ должен содержать"
+                            value={question.exampleAnswerStructure}
+                            onChange={(e) => updateTestQuestion(qIndex, 'exampleAnswerStructure', e.target.value)}
+                            required
+                        />
+                    )}
 
                     {question.type !== 'OPEN' && question.answers && (
                         <AnswerOptionsList

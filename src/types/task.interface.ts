@@ -71,10 +71,13 @@ export type QuestionType = 'SINGLE' | 'MULTIPLE' | 'OPEN';
 
 export type AnswerStatus = "CURRENT" | "INCORRECT" | "PARTIAL" | "UNKNOWN";
 
+export type OpenAnswerStatus = "AI_VERIFIED" | "NOT_VERIFIED" | "TUTOR_VERIFIED" | null;
+
 export interface TestQuestion {
     text: string;
     type: QuestionType;
     points: number;
+    exampleAnswerStructure: string | null;
     answers: AnswerOption[];
 }
 
@@ -125,6 +128,9 @@ export interface QuestionResultDto {
     currentAnswer: string;
     selectedAnswer: string;
     answerStatus: AnswerStatus;
+    openAnswerStatus: OpenAnswerStatus;
+    openAnswerStatusLabel: string;
+    feedback: string;
     userAnswerId: number | null;
 }
 
