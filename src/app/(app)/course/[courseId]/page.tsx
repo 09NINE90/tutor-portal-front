@@ -55,6 +55,12 @@ const CoursePage = () => {
         }
     }
 
+    const handleCourseUpdate = (updatedCourse: ICourse) => {
+        console.log("Курс обновлен:", updatedCourse);
+        setCourse(updatedCourse);
+    };
+
+
     useEffect(() => {
         refreshCourse();
     }, []);
@@ -90,6 +96,7 @@ const CoursePage = () => {
                 <CourseTitleBlock
                     isMobile={isMobile}
                     course={course}
+                    onCourseUpdate={handleCourseUpdate}
                 />
                 <Box sx={{
                     display: 'flex',

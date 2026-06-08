@@ -296,6 +296,10 @@ export default function ProfilePage() {
                                                 top: 20,
                                                 right: 30,
                                                 cursor: 'pointer',
+                                                transition: 'all 0.2s ease-in-out',
+                                                '&:hover': {
+                                                    scale: 1.2,
+                                                }
                                             }}
                                         >
                                             <EditIcon sx={{color: 'text.primary'}}/>

@@ -22,6 +22,12 @@ export const useTestPassing = (courseId: string, testId: number) => {
             setIsLoading(true);
             setError(null);
 
+            const statusResponse = await tasksApi.get(`/tests/${testId}/status?courseId=${courseId}`);
+            if (statusResponse.data.alreadyPassed) {
+                router.push(`/course/${courseId}/test/${testId}/result`);
+                return;
+            }
+
             const response = await tasksApi.get(`/tests/${testId}?courseId=${courseId}`);
             setTest(response.data);
             const initialAnswers: Record<number, UserAnswer> = {};
@@ -37,13 +43,9 @@ export const useTestPassing = (courseId: string, testId: number) => {
             setIsLoading(false);
         } catch (err) {
             const apiError = normalizeApiError(err);
-            if (apiError && apiError.error === "TEST_ALREADY_PASSED") {
-                router.push(`/course/${courseId}/test/${testId}/result`);
-            } else {
-                setError(apiError);
-                toast.error('Не удалось загрузить тест');
-                setIsLoading(false);
-            }
+            setError(apiError);
+            toast.error('Не удалось загрузить тест');
+            setIsLoading(false);
         }
     }, [testId]);
 
