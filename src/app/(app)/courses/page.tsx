@@ -44,7 +44,7 @@ export default function Page() {
         setLoading(true);
         try {
             const res = await coursesApi.get<IDashboardCoursesResponse>(
-                `/dashboard?page_number=${pageNum - 1}&page_size=${pageSize}&sort=${sort}`
+                `/users/dashboard?page_number=${pageNum - 1}&page_size=${pageSize}&sort=${sort}`
             );
             setDashboardData(res.data);
         } catch (err) {

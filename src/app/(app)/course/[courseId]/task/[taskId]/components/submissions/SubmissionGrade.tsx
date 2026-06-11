@@ -1,8 +1,7 @@
 import {Box, Stack, Typography} from "@mui/material";
 import {Grading} from "@mui/icons-material";
-import {toLocaleDateTime} from "@/utils/dateTimeUtils";
 import type {TaskSubmission} from "@/types/task.interface";
-import {getPointByValue, getPointByValueTextOnly} from "@/utils/textUtils";
+import {getPointByValue} from "@/utils/textUtils";
 import {useMemo} from "react";
 
 interface Props {

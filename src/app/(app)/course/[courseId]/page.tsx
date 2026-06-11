@@ -6,7 +6,7 @@ import {
     useMediaQuery
 } from "@mui/material";
 import React, {useEffect, useState} from "react";
-import {courseApi} from "@/app/api/apiClient";
+import {coursesApi} from "@/app/api/apiClient";
 import {emptyCourse, type EnrollmentStatus, type ICourse, type ICoursePage} from "@/types/course.interface";
 import {theme} from "@theme/theme";
 import CoursePageSkeleton from "@/app/(app)/course/[courseId]/components/skeletons/coursePageSkeleton";
@@ -44,10 +44,10 @@ const CoursePage = () => {
         setError(null);
         setLoading(true);
         try {
-            const res = await courseApi.get<ICoursePage>(`/${id}`);
+            const res = await coursesApi.get<ICoursePage>(`/${id}`);
             setCourseStatus(res.data.status);
             setCourse(res.data.course);
-            await courseApi.put(`/${id}`);
+            await coursesApi.put(`/${id}/view`);
         } catch (err) {
             setError(err);
         } finally {

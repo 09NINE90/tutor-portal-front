@@ -1,6 +1,6 @@
 import {Box, Button, TextField, IconButton, Typography, Skeleton, InputAdornment} from "@mui/material";
 import React, {useState, useCallback} from "react";
-import {courseApi} from "@/app/api/apiClient";
+import {coursesApi} from "@/app/api/apiClient";
 import ImageIcon from '@mui/icons-material/Image';
 import CloseIcon from '@mui/icons-material/Close';
 import {COURSE_DESC_LIMIT, COURSE_NAME_LIMIT} from "@/constants";
@@ -49,7 +49,7 @@ export default function CreateCourseModalContent({
         }
 
         try {
-            await courseApi.post('/create', formData, {
+            await coursesApi.post('', formData, {
                 headers: {'Content-Type': 'multipart/form-data'}
             });
 

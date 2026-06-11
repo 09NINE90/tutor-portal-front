@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useState} from "react";
 import {useDebouncedCallback} from 'use-debounce';
-import {courseApi, coursesApi, usersApi} from "@/app/api/apiClient";
+import {coursesApi, usersApi} from "@/app/api/apiClient";
 import {
     Alert,
     Autocomplete,
@@ -51,8 +51,7 @@ const AddUserModalContent = ({onClose, onSuccess, courseId}: Props) => {
     const fetchInviteLink = useCallback(async () => {
         try {
             setLoadingLink(true);
-            const res = await coursesApi
-                .get<InviteLinkRsDto>(`/${courseId}/invite-links`);
+            const res = await coursesApi.get<InviteLinkRsDto>(`/${courseId}/invite-links/active`);
             setInviteLink(res.data ?? null);
         } catch (err) {
             setError(normalizeApiError(err))
@@ -114,7 +113,7 @@ const AddUserModalContent = ({onClose, onSuccess, courseId}: Props) => {
             setInviteLoading(true);
             const formData = new FormData();
             formData.append('id', selectedUser.id);
-            await courseApi.post(`/${courseId}/invite`, formData, {
+            await coursesApi.post(`/${courseId}/members/invites`, formData, {
                 headers: {'Content-Type': 'multipart/form-data'}
             });
 

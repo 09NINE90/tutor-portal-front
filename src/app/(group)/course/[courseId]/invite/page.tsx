@@ -40,7 +40,7 @@ export default function CourseInvitePage() {
             try {
                 setStatus('joining');
                 setError(null);
-                const res = await coursesApi.post(`${courseId}/join`, {token: token})
+                const res = await coursesApi.post(`${courseId}/invite-links/join`, {token: token})
 
                 setStatus('success');
                 router.push(`/course/${courseId}`);

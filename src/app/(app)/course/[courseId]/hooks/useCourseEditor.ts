@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { courseApi } from "@/app/api/apiClient";
+import {coursesApi} from "@/app/api/apiClient";
 import toast from "react-hot-toast";
 import type { ICourse } from "@/types/course.interface";
 
@@ -34,7 +34,7 @@ export const useCourseEditor = (course: ICourse, onCourseUpdate?: (updatedCourse
     }, [course]);
 
     const updateCourseText = async () => {
-        const response = await courseApi.patch(`/update/${course.id}`, {
+        const response = await coursesApi.patch(`/${course.id}`, {
             title: courseName,
             description: courseDescription,
             deleteImage: imageToDelete && !uploadedImage
@@ -48,7 +48,7 @@ export const useCourseEditor = (course: ICourse, onCourseUpdate?: (updatedCourse
         const formData = new FormData();
         formData.append('image', uploadedImage.file);
 
-        const response = await courseApi.patch(`/update/${course.id}/image`, formData);
+        const response = await coursesApi.patch(`/${course.id}/image`, formData);
         return response.data;
     };
 

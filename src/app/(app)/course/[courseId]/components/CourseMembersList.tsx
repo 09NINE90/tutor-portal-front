@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {courseApi} from "@/app/api/apiClient";
+import {coursesApi} from "@/app/api/apiClient";
 import type {ICourseMembers} from "@/types/course.interface";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import type {ApiError} from "@/types/apiError.interface";
@@ -30,7 +30,7 @@ const CourseMembersList = ({courseId, canInviteUser}: Props) => {
         try {
             setLoading(true);
             setError(null);
-            const res = await courseApi.get<ICourseMembers[]>(`/${courseId}/members`);
+            const res = await coursesApi.get<ICourseMembers[]>(`/${courseId}/members`);
             setCourseMembers(res.data);
         } catch (err) {
             setError(normalizeApiError(err));

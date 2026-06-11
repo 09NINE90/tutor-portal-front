@@ -7,7 +7,7 @@ import {
     Alert
 } from "@mui/material";
 import React, {useState} from "react";
-import {courseApi} from "@/app/api/apiClient";
+import {coursesApi} from "@/app/api/apiClient";
 import {normalizeApiError} from "@/utils/normalizeApiError";
 import type {ApiError} from "@/types/apiError.interface";
 
@@ -25,7 +25,7 @@ const PageByStatus = ({status, setCourseStatus, course}: PageByStatusProps) => {
     const confirmInvite = async () => {
         try {
             setLoading(true);
-            await courseApi.post(`/${course.id}/invite/confirm`)
+            await coursesApi.post(`/${course.id}/members/invites/confirm`)
             setCourseStatus('ACTIVE');
         } catch (e) {
             setError(normalizeApiError(e));
